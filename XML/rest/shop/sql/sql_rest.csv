@@ -89,7 +89,6 @@ shop_genre,shop_genre.sql,ID,root,root,ID IN (@KEY),,,ORACLE
     word_names_fg_m,word_names.sql,WID,WID,shop_genre,WID IN (@KEY),,word_names_fg,ORACLE
     word_names_fg_l,word_names.sql,WID,PID,shop_genre,WID IN (@KEY),,word_names_fg,ORACLE
 giftcard,giftcard.sql,SID,root,root,SID IN (@KEY),,,ORACLE
-shop_latest_news,shop_latest_news.sql,SHOP_ID,root,root,SHOP_ID IN (@KEY),,,ORACLE
 business_hour,business_hour.sql,SHOP_ID,root,root,SHOP_ID IN (@KEY),,,ORACLE
 shop_parking,shop_parking.sql,SHOP_ID,root,root,SHOP_ID IN (@KEY),,,ORACLE
 menu_base_info,menu_base_info.sql,SHOP_ID,root,root,SHOP_ID IN (@KEY),,,ORACLE

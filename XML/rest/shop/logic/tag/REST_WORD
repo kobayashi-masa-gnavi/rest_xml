@@ -621,14 +621,16 @@ if($logic_name == 'REST_WORD'){
 	if($svf16402 == 1 || $svf16403 == 1 || $svf16404 == 1 || $svf16405 == 1 || $svf16406 == 1){
 		$line .= "SVF16401" . " ";
 	}
-	if($svf16402 == 1 && 
-		($shop_latest_news['STATUS'] == 3 && 
-		 ($shop_latest_news['THEME_ID'] == '50' ||
-		  $shop_latest_news['THEME_ID'] == '60' ||
-		  $shop_latest_news['THEME_ID'] == '70') &&
-		 $shop_latest_news['LUNCH_PUBLIC_FLG'] == 1)){
-		$line .= "SVF16407" . " ";
-	}
+	
+	//2014/07 SVF16407はDBからの取得のみへ変更
+	//if($svf16402 == 1 && 
+	//	($shop_latest_news['STATUS'] == 3 && 
+	//	 ($shop_latest_news['THEME_ID'] == '50' ||
+	//	  $shop_latest_news['THEME_ID'] == '60' ||
+	//	  $shop_latest_news['THEME_ID'] == '70') &&
+	//	 $shop_latest_news['LUNCH_PUBLIC_FLG'] == 1)){
+	//	$line .= "SVF16407" . " ";
+	//}
 
 
 	#20110909 WORDの重複を除去
