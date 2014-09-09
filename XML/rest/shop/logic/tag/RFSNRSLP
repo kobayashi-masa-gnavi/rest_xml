@@ -1,0 +1,57 @@
+<?php
+//***************************************************************************************//
+//●タグそのものの独自実装のプログラムについて                                           //
+//      XMLTree.class.phpのクラス内部関数tag_sp_logicでそのまま使用されるＰＨＰです      //
+//      ＸＭＬロードマップの独自実装名でタグに付けた名前を                               //
+//      そのままファイル名にし、$logic_name とファイル名を比較して通してください         //
+//      使用できる変数は以下の通りです                                                   //
+//          $source                     （現在のタグポジションのデータ）                 //
+//          $logic_name                 （ロジックの名前）                               //
+//          $tab                        （現在のクラスの階層スペース）                   //
+//          と、XMLツリークラスの内部変数です                                            //
+//          ($this -> database や $this -> tag など）                                    //
+//                                                                                       //
+//***************************************************************************************//
+if($logic_name == 'RFSNRSLP'){
+	
+	$rf_word = $this -> database['aggregation_all'][$source['ID']];
+	$word_all = $this -> database['word_all'][$source['ID']];
+	
+	$rf_array = array();
+	
+	if(!empty($rf_word)){
+		for($i = 0; $i < count($rf_word); $i++){
+			if(!preg_match("/^RFSNRSLP[0-9]{2}00$/", $rf_word[$i]['WID']) && preg_match("/^RFSNRSLP[0-9]{4}$/", $rf_word[$i]['WID'])){
+				for($j = 0; $j < count($rf_word); $j++){
+					if($rf_word[$i]['PID'] == $rf_word[$j]['WID']){
+						$rf_array[$rf_word[$j]['WID']][] = $rf_word[$i]['WID'];
+					}
+				}
+				
+//				$pre = preg_replace("/00$/", "", $rf_word[$i]['WID']);
+//				for($j = 0; $j < count($rf_word); $j++){
+//					if(preg_match("/^" . $pre . "[0-9]{2}$/", $rf_word[$j]['WID']) && !preg_match("/^" . $pre . "00$/", $rf_word[$j]['WID'])){
+//						$rf_array[$rf_word[$i]['WID']][] = $rf_word[$j]['WID'];
+//					}
+//				}
+			}
+		}
+	}
+	$value = '';
+	if(!empty($rf_array)){
+		foreach($rf_array as $key => $val){
+			
+			$value .= $tab . '<sales_point code="' . $key . '" name="' . $this -> database['aggregation_all_name'][$key][0]['NAME'] . '">' . "\n";
+			
+			for($i = 0; $i < count($val); $i++){
+				$value .= $tab . '    <detail code="' . $val[$i] . '" name="' . $this -> database['aggregation_all_name'][$val[$i]][0]['NAME'] . '" />' . "\n";
+				
+			}
+			
+			$value .= $tab . '</sales_point>' . "\n";
+			
+		}
+	}
+	
+}
+?>

@@ -1,0 +1,40 @@
+<?php
+//***************************************************************************************//
+//●タグそのものの独自実装のプログラムについて                                           //
+//      XMLTree.class.phpのクラス内部関数tag_sp_logicでそのまま使用されるＰＨＰです      //
+//      ＸＭＬロードマップの独自実装名でタグに付けた名前を                               //
+//      そのままファイル名にし、$logic_name とファイル名を比較して通してください         //
+//      使用できる変数は以下の通りです                                                   //
+//          $source                     （現在のタグポジションのデータ）                 //
+//          $logic_name                 （ロジックの名前）                               //
+//          $tab                        （現在のクラスの階層スペース）                   //
+//          と、XMLツリークラスの内部変数です                                            //
+//          ($this -> database や $this -> tag など）                                    //
+//                                                                                       //
+//***************************************************************************************//
+if($logic_name == 'SUICA_CONTENT'){
+	
+	$ID = $source['gid'];
+	
+	$suica = $this -> database['suica'][$ID];
+
+	if(!empty($suica)){
+		//coupon_themeの行の文言のみを取得する処理
+		//'info'の文字列を改行ごとに配列に格納
+		$info_array = explode("\n",$suica[0]['info']);
+
+		foreach($info_array as $key => $val){
+
+			//正規配列に合致するものを取得し、tabごとに配列に格納
+			if(ereg('coupon_theme',$val)){
+
+				$content = explode("\t",$info_array[$key]);
+				//tabより右側の文字列をcontentの値として返す
+				$value = $tab . "<content>". $content[1] . "</content>\n";
+			}
+		}
+
+	}
+
+}
+?>

@@ -1,0 +1,9 @@
+SELECT
+ ID,
+ CUSTOM_NO,
+ TYPE,
+ LINK,
+ REGISTDATE,
+ UPDATEDATE
+ FROM restaurant.custom
+ WHERE (@WHERE)

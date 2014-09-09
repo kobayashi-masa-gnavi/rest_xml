@@ -1,0 +1,60 @@
+<?php
+//***************************************************************************************//
+//●タグそのものの独自実装のプログラムについて                                           //
+//      XMLTree.class.phpのクラス内部関数tag_sp_logicでそのまま使用されるＰＨＰです      //
+//      ＸＭＬロードマップの独自実装名でタグに付けた名前を                               //
+//      そのままファイル名にし、$logic_name とファイル名を比較して通してください         //
+//      使用できる変数は以下の通りです                                                   //
+//          $source                     （現在のタグポジションのデータ）                 //
+//          $logic_name                 （ロジックの名前）                               //
+//          $tab                        （現在のクラスの階層スペース）                   //
+//          と、XMLツリークラスの内部変数です                                            //
+//          ($this -> database や $this -> tag など）                                    //
+//                                                                                       //
+//***************************************************************************************//
+if($logic_name == 'IMAGES_MENUTAB'){
+
+	$ID = $source['ID'];
+	$menutab = $this->database['menutab_base_info'][$ID];
+
+	$value = "";
+	$order = 0;
+	foreach($menutab as $mt){
+		if($mt['MENUTAB_DISP_FLG'] == 1){
+			$no   = $mt['MENUTAB_NO'] - 1;
+			$url1 = $mt['MENUTAB_IMG_REV1'];
+			$url2 = $mt['MENUTAB_IMG_REV2'];
+
+            $conv_enc = mb_regex_encoding();
+            //一時的に変換内部エンコードをEUCへ
+            mb_regex_encoding("EUC-JP");
+			$cp1  = $this->e($mt['MENUTAB_IMG_EXP1']);
+			$cp2  = $this->e($mt['MENUTAB_IMG_EXP2']);
+        	//変換内部エンコードを戻す
+        	if($conv_enc){
+                mb_regex_encoding($conv_enc);
+            }
+            //改行を変換
+    		$cp1 = mb_ereg_replace("\n", chr(0x20), $cp1);
+    		$cp2 = mb_ereg_replace("\n", chr(0x20), $cp2);
+			
+			if(isset($order) && isset($no) && isset($url1)){
+				$value .= $tab."<{$this->tag} order=\"{$order}\" type=\"0\" no=\"{$no}\" url=\"{$url1}\" caption=\"{$cp1}\">";
+				$value .= "1";
+				$value .= "</{$this->tag}>\n";
+			}
+
+			if(isset($order) && isset($no) && isset($url2)){
+				$value .= $tab."<{$this->tag} order=\"{$order}\" type=\"1\" no=\"{$no}\" url=\"{$url2}\" caption=\"{$cp2}\">";
+				$value .= "1";
+				$value .= "</{$this->tag}>\n";
+			}
+			
+			if(isset($order) && isset($no) && (isset($url1)||isset($url2))){
+				$order++;
+			}
+		}
+	}
+	
+}
+?>

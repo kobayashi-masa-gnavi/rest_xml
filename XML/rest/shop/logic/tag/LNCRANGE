@@ -1,0 +1,35 @@
+<?php
+//***************************************************************************************//
+//●タグそのものの独自実装のプログラムについて                                           //
+//      XMLTree.class.phpのクラス内部関数tag_sp_logicでそのまま使用されるＰＨＰです      //
+//      ＸＭＬロードマップの独自実装名でタグに付けた名前を                               //
+//      そのままファイル名にし、$logic_name とファイル名を比較して通してください         //
+//      使用できる変数は以下の通りです                                                   //
+//          $source                     （現在のタグポジションのデータ）                 //
+//          $logic_name                 （ロジックの名前）                               //
+//          $tab                        （現在のクラスの階層スペース）                   //
+//          と、XMLツリークラスの内部変数です                                            //
+//          ($this -> database や $this -> tag など）                                    //
+//                                                                                       //
+//***************************************************************************************//
+if($logic_name == 'LNCRANGE'){
+	
+	$ID = $source['ID'];
+	$shop_all = $this -> database['word_all'][$ID];
+	$word_name = $this -> database['special_word_name'];
+	
+	$order = 0;
+	
+	//print_r($shop_all);
+	//print_r($word_name);
+	
+	if(!empty($shop_all)){
+		for($i = 0; $i < count($shop_all); $i++){
+			if(preg_match("/^LBD[0-9]{3}$/", $shop_all[$i]['WID'])){
+				$value .= $tab . "<lncrange code=\"" . $shop_all[$i]['WID'] . "\" order=\"" . $order . "\">" . $word_name[($shop_all[$i]['WID'])][0]['NAME'] . "</lncrange>\n";
+				$order++;
+			}
+		}
+	}
+}
+?>

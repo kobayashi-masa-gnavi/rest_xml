@@ -1,0 +1,46 @@
+<?php
+//***************************************************************************************//
+//●タグそのものの独自実装のプログラムについて                                           //
+//      XMLTree.class.phpのクラス内部関数tag_sp_logicでそのまま使用されるＰＨＰです      //
+//      ＸＭＬロードマップの独自実装名でタグに付けた名前を                               //
+//      そのままファイル名にし、$logic_name とファイル名を比較して通してください         //
+//      使用できる変数は以下の通りです                                                   //
+//          $source                     （現在のタグポジションのデータ）                 //
+//          $logic_name                 （ロジックの名前）                               //
+//          $tab                        （現在のクラスの階層スペース）                   //
+//          と、XMLツリークラスの内部変数です                                            //
+//          ($this -> database や $this -> tag など）                                    //
+//                                                                                       //
+//***************************************************************************************//
+if($logic_name == 'AREA_ALIASES'){
+	
+	$ID = $source['ID'];
+    $word_all      = $this->database['word_all'][$ID];
+    $area_alias    = $this->database['area_alias'];
+
+	$langs         = array('ALIASJP1','ALIASJP2');
+
+	foreach($word_all as $word){
+		$wid = $word['WID'];
+		
+        if(preg_match("/^AREA([SML])\d+/",$wid,$m)){
+			if($m[1]=="S"){$tag="area";}
+			elseif($m[1]=="M"){$tag="area_m";}
+			elseif($m[1]=="L"){$tag="area_l";}
+			else{next;}
+			
+			$order = 0;
+			foreach($langs as $lang){
+			
+				$name = $area_alias[$wid.'~'.$lang][0]['NAME'];
+				if($name){
+					$v[$tag] .= "            <{$tag} code=\"{$wid}\" lang=\"{$lang}\" order=\"{$order}\">{$name}</{$tag}>\n";
+					$order++;
+				}
+			}
+		}
+    }
+    
+    $value = $v['area_l'].$v['area_m'].$v['area'];
+}
+?>

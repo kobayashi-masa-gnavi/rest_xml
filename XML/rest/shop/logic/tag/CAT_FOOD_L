@@ -1,0 +1,87 @@
+<?php
+//***************************************************************************************//
+//●タグそのものの独自実装のプログラムについて                                           //
+//      XMLTree.class.phpのクラス内部関数tag_sp_logicでそのまま使用されるＰＨＰです      //
+//      ＸＭＬロードマップの独自実装名でタグに付けた名前を                               //
+//      そのままファイル名にし、$logic_name とファイル名を比較して通してください         //
+//      使用できる変数は以下の通りです                                                   //
+//          $source                     （現在のタグポジションのデータ）                 //
+//          $logic_name                 （ロジックの名前）                               //
+//          $tab                        （現在のクラスの階層スペース）                   //
+//          と、XMLツリークラスの内部変数です                                            //
+//          ($this -> database や $this -> tag など）                                    //
+//                                                                                       //
+//***************************************************************************************//
+if($logic_name == 'CAT_FOOD_L'){
+	
+	$ID = $source['ID'];
+	$cat = array();
+	$alsf = '';
+	$alss = '';
+	
+	$aggregation_all = $this -> database['aggregation_all'][$ID];
+	$aggregation_cat_c = $this -> database['aggregation_cat_c'][$ID];
+	
+	
+	if(!empty($aggregation_all)){
+	    for($i = 0; $i < count($aggregation_all); $i++){
+	        if(preg_match("/^CATGA[0-9]{2}/", $aggregation_all[$i]['WID'])){
+	            $cat[] = $aggregation_all[$i]['WID'];
+	        }
+	    }
+	}
+	if(!empty($cat)){
+	    for($i = 0; $i < count($cat); $i++){
+			$cat_name[$cat[$i]] = $this->database['aggregation_all_name'][$cat[$i]][0]['NAME'];
+		}
+	}
+	
+	if(!empty($cat) && !empty($aggregation_cat_c)){
+	    for($j = 0; $j < count($cat); $j++){
+	        for($i = 0; $i < count($aggregation_cat_c); $i++){
+	            if($aggregation_cat_c[$i]['PID'] == $cat[$j] && preg_match("/^CFALSF/", $aggregation_cat_c[$i]['WID'])){
+	                $alsf[$cat[$j]] = $aggregation_cat_c[$i]['WID'];
+	            }
+	            if($aggregation_cat_c[$i]['PID'] == $cat[$j] && preg_match("/^CFALSS/", $aggregation_cat_c[$i]['WID'])){
+	                $alss[$cat[$j]] = $aggregation_cat_c[$i]['WID'];
+	            }
+	        }
+	    }
+	}
+	
+	if(!empty($alsf)){
+	    foreach($alsf as $key => $wid){
+	        $alsf_name[$wid] = $this->database['aggregation_all_name'][$alsf[$key]][0]['NAME'];
+	    }
+	}
+	
+	if(!empty($alss)){
+	    foreach($alss as $key => $wid){
+	        $alss_name[$wid] = $this->database['aggregation_all_name'][$alss[$key]][0]['NAME'];
+	    }
+	}
+	
+	$cattext = '';
+	
+	if(!empty($cat)){
+	    foreach($cat as $key => $wid){
+	        if(!empty($cattext)){
+	            $cattext .= ';';
+	        }
+	        if(empty($alsf_name[$alsf[$wid]])){
+	            $alsf_name[$alsf[$wid]] = 'NULL';
+	        }
+	        if(empty($alss_name[$alss[$wid]])){
+	            $alss_name[$alss[$wid]] = 'NULL';
+	        }
+	        $cattext .= $wid . ":" . $cat_name[$wid] . ":" . $alsf_name[$alsf[$wid]] . ":" . $alss_name[$alss[$wid]];
+	    }
+	}
+	
+	if(empty($cat)){
+		$value = $tab . "<food_l/>\n";
+	} else {
+		$value =  $tab . "<food_l>$cattext</food_l>\n";
+	}
+}
+?>

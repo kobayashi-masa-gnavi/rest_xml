@@ -1,0 +1,8 @@
+項目名,XMLタグ見本,備考,ＤＢポジション（見本）,XMLタグ,タグアトリビュート,タグバリュー,システム内名称,親名称,取得ＤＢ名,取得時検索ＤＢKey,使用カラム名,必須,複数回,正規表現,タグ内必須,ＯＲＤＥＲ補正,現在の時刻変換,独自実装ナンバー
+飲食店シニアのルート,<rest_senior>,,,rest_senior,,,rest_senior,root,,,,●,,,,,,
+店舗番号(G番),    <id>xxxxx</id>,,,id,,&ID,id,rest_senior,shop,ID,,●,,,,,,
+店舗番号(G番)の値,,,,,,,&ID,id,,,ID,●,,,,,,
+ＸＭＬファイル更新日時,    <update_date>xxxxxx</update_date>,,,update_date,,&DATE,update_date,rest_senior,shop_word,ID,,●,,,,,,
+ＸＭＬファイル更新日時の値,,,,,,,&DATE,update_date,,,UPDATEDATE,●,,,,,●,
+ドリルダウン開始タグ,    <sales_points>,,,sales_points,,,sales_points,rest_senior,,,,●,,,,,,
+,"        <sales_point code=""xxx"" name=""xxx"">",,,sales_point,"code=""&CODE"" name=""&NAME""",,sales_point,sales_points,,,ID,,,,,,,RFSNRSLP

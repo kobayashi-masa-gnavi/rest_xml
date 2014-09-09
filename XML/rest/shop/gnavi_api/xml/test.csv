@@ -1,0 +1,9 @@
+項目名,XMLタグ見本,備考,ＤＢポジション（見本）,XMLタグ,タグアトリビュート,タグバリュー,システム内名称,親名称,取得ＤＢ名,取得時検索ＤＢKey,使用カラム名,必須,複数回,正規表現,タグ内必須,ＯＲＤＥＲ補正,現在の時刻変換,独自実装ナンバー
+,<shop>,,,shop,,,shop,root,,,,●,,,,,,
+,    <names>,,,names,,,names,shop,shop,ID,,●,,,,,,
+,        <name>xxxxxx</name>,,,name,,&NAME,name,names,,,,●,,,,,,
+,,,,,,,&NAME,name,,,NAME,●,,,,,,
+,        <name>xxxxxx</name>,,,name_kana,,&AAA,name_kana,names,,,,●,,,,,,
+,,,,,,,&AAA,name_kana,,,NAME_KANA,●,,,,,,
+,        <name>xxxxxx</name>,,,tel,,&BBB,tel,names,,,,●,,,,,,
+,,,,,,,&BBB,tel,,,TEL,●,,,,,,

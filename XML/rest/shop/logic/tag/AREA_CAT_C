@@ -1,0 +1,59 @@
+<?php
+//***************************************************************************************//
+//●タグそのものの独自実装のプログラムについて                                           //
+//      XMLTree.class.phpのクラス内部関数tag_sp_logicでそのまま使用されるＰＨＰです      //
+//      ＸＭＬロードマップの独自実装名でタグに付けた名前を                               //
+//      そのままファイル名にし、$logic_name とファイル名を比較して通してください         //
+//      使用できる変数は以下の通りです                                                   //
+//          $source                     （現在のタグポジションのデータ）                 //
+//          $logic_name                 （ロジックの名前）                               //
+//          $tab                        （現在のクラスの階層スペース）                   //
+//          と、XMLツリークラスの内部変数です                                            //
+//          ($this -> database や $this -> tag など）                                    //
+//                                                                                       //
+//***************************************************************************************//
+if($logic_name == 'AREA_CAT_C'){
+	
+	$ID = $source['ID'];
+	$cat = '';
+	$alsf = '';
+	$alss = '';
+	
+	$aggregation_all = $this -> database['aggregation_all'][$ID];
+	$aggregation_cat_c = $this -> database['aggregation_cat_c'][$ID];
+	
+	
+	if(!empty($aggregation_all)){
+	    for($i = 0; $i < count($aggregation_all); $i++){
+	        if(preg_match("/^CATAC[0-9]{4}$/", $aggregation_all[$i]['WID'])){
+	            $cat = $aggregation_all[$i]['WID'];
+	        }
+	    }
+	}
+	if(!empty($cat)){
+		$cat_name = $this->database['aggregation_all_name'][$cat][0]['NAME'];
+	}
+	
+	if(!empty($cat) && !empty($aggregation_cat_c)){
+	    for($i = 0; $i < count($aggregation_cat_c); $i++){
+	        if($aggregation_cat_c[$i]['PID'] == $cat && preg_match("/^ALSF/", $aggregation_cat_c[$i]['WID'])){
+	            $alsf = $aggregation_cat_c[$i]['WID'];
+	        }
+	    }
+	}
+	
+	$alsf_name = 'NULL';
+	
+	if(!empty($alsf)){
+	    $alsf_name = $this->database['aggregation_all_name'][$alsf][0]['NAME'];
+	}
+	
+	
+	
+	if(empty($cat)){
+		$value = $tab . "<area_cat3/>\n";
+	} else {
+		$value =  $tab . "<area_cat3>$cat:$cat_name:$alsf_name</area_cat3>\n";
+	}
+}
+?>

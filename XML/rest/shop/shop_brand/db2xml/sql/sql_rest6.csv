@@ -1,0 +1,2 @@
+配列名,SQLファイル名,格納分散KEY(継続の場合、取得ＫＥＹの対応カラム）,取得要素KEY,親配列名,WHERE句,格納分散ＫＥＹの継続,データマージ,コネクション
+special_word_name,word_names.sql,WID,WID,root,WID IN (@KEY),,,ORACLE

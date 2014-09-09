@@ -1,0 +1,46 @@
+<?php
+//***************************************************************************************//
+//●タグそのものの独自実装のプログラムについて                                           //
+//      XMLTree.class.phpのクラス内部関数tag_sp_logicでそのまま使用されるＰＨＰです      //
+//      ＸＭＬロードマップの独自実装名でタグに付けた名前を                               //
+//      そのままファイル名にし、$logic_name とファイル名を比較して通してください         //
+//      使用できる変数は以下の通りです                                                   //
+//          $source                     （現在のタグポジションのデータ）                 //
+//          $logic_name                 （ロジックの名前）                               //
+//          $tab                        （現在のクラスの階層スペース）                   //
+//          と、XMLツリークラスの内部変数です                                            //
+//          ($this -> database や $this -> tag など）                                    //
+//                                                                                       //
+//***************************************************************************************//
+if($logic_name == 'MALL_ID'){
+	
+	$SVF1021 = 0;
+	$STA049  = 0;
+	
+	$shop_word = $this -> database['shop_word'][$source['ID']];
+	$mall_info = $this -> database['mall_info'][$source['ID']];
+	
+	if(!empty($shop_word)){
+		for($i = 0; $i < count($shop_word); $i++){
+			
+			if($shop_word[$i]['WID'] == ('SVF1021' . $mall_info[0]['MALL_ID']) && $shop_word[$i]['STATE'] == 'A'){
+				$SVF1021 = 1;
+			}
+			if($shop_word[$i]['WID'] == 'STA049' && $shop_word[$i]['STATE'] == 'A'){
+				$STA049  = 1;
+			}
+		}
+	}
+	
+	if($SVF1021 == 1 && $STA049 == 1){
+		$value = '';
+	} else {
+		if(isset($this->database['mall_info'][$source['ID']])){
+			$value = $tab . "<mall_id>" . $this->database['mall_info'][$source['ID']][0]['MALL_ID'] . "</mall_id>\n";
+		} else {
+			$value = '';
+		}
+	}
+	
+}
+?>

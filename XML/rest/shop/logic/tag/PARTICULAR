@@ -1,0 +1,165 @@
+<?php
+//***************************************************************************************//
+//●タグそのものの独自実装のプログラムについて                                           //
+//      XMLTree.class.phpのクラス内部関数tag_sp_logicでそのまま使用されるＰＨＰです      //
+//      ＸＭＬロードマップの独自実装名でタグに付けた名前を                               //
+//      そのままファイル名にし、$logic_name とファイル名を比較して通してください         //
+//      使用できる変数は以下の通りです                                                   //
+//          $source                     （現在のタグポジションのデータ）                 //
+//          $logic_name                 （ロジックの名前）                               //
+//          $tab                        （現在のクラスの階層スペース）                   //
+//          と、XMLツリークラスの内部変数です                                            //
+//          ($this -> database や $this -> tag など）                                    //
+//                                                                                       //
+//***************************************************************************************//
+if($logic_name == 'PARTICULAR'){
+    $ID = $source['ID'];
+    $word_seo      = $this->database['word_seo'][$ID];
+	$wn_seo        = $this->database['word_names_seo'];
+	$shop_word     = $this->database['shop_word'][$ID];
+    $shop_room     = $this->database['shop_room'][$ID];
+    $shop_parking  = $this->database['shop_parking'][$ID][0];
+
+    $order = 0;
+    $SLP00023 = 0;
+    $EQP10001 = 0;
+    $LNC01002 = 0;
+	$EQP1600  = 0;
+	$SVF014   = 0;
+	$EQP1700  = 0;
+
+
+	/**
+	 * EQP1600の判定 (参考：getLogicWord.php)
+	 */ 
+	foreach($shop_room as $room_source){
+		//個室 ROOM_TYPE_NO判定停止 2013/06/18
+		//if($room_source['ROOM'] > 0 && $room_source['ROOM_TYPE_NO'] > 0){
+		if($room_source['ROOM'] > 0){
+			$EQP1600 = 1;
+		}
+	}
+	
+
+	//2011.11 判定条件が変わったのを機に関数化
+	if(true == $this->is_shop_tmp_use($shop_word)){
+		$use_shop = "shop_tmp";
+	} else {
+		$use_shop = "shop";
+	}
+
+	/**
+	 * SVF014の判定 (参考：getLogicWord.php)
+	 */ 
+	if($shop_parking['PARKING_NUM'] > 0){
+		$SVF014 = 1;
+	}
+
+	/**
+	 * EQP1700の判定 (参考：getLogicWord.php)
+	 */
+	if($this->database[$use_shop][$ID][0]['PARTY_CAPACITY'] >= 50){
+		$EQP1700 = 1;
+	}
+	
+	
+	
+	foreach($word_seo as $word){
+		if($word["WID"]=="SLP00023" and $word['STATE'] == 'A'){
+			$SLP00023 = 1;
+		}elseif($word["WID"]=="EQP10001" and $word['STATE'] == 'A'){
+			$EQP10001 = 1;
+		}elseif($word["WID"]=="LNC01002" and $word['STATE'] == 'A'){
+			$LNC01002 = 1;
+		}
+	}
+
+    $value = "";
+    $RSKWD0012 = 0;
+    $RSKWD0014 = 0;
+    $RSKWD0001 = 0;
+    $RSKWD0017 = 0;
+    $RSKWD0045 = 0;
+    $already_set = array();
+
+	foreach($word_seo as $seo){
+
+		if(preg_match("/^RSKWD/",$seo["AID"])){
+			//重複させない
+			if($already_set[$seo["AID"]]){
+				continue;
+			}
+
+			$value .= $tab.$tab."<particular order=\"".$order."\" ";
+			$value .= "code=\"".$seo["AID"]."\">".$wn_seo[$seo["AID"]."~JP"][0]["NAME"];
+			$value .= "</particular>\n";
+			
+			$already_set[$seo["AID"]] = 1;
+			
+			//以降の例外処理で2重に追加されないようにフラグを持たせておく
+			if($seo["AID"] == "RSKWD0012") $RSKWD0012 = 1;
+			if($seo["AID"] == "RSKWD0014") $RSKWD0014 = 1;
+			if($seo["AID"] == "RSKWD0001") $RSKWD0001 = 1;
+			if($seo["AID"] == "RSKWD0017") $RSKWD0017 = 1;
+			if($seo["AID"] == "RSKWD0045") $RSKWD0045 = 1;
+						
+			$order++;
+		}
+	}
+    
+    //RSKWD0012
+    if($SLP00023 && $EQP10001 && !$RSKWD0012){
+		$value .= $tab.$tab."<particular order=\"".$order."\" ";
+		$value .= "code=\"RSKWD0012\">".$wn_seo["RSKWD0012~JP"][0]["NAME"];
+		$value .= "</particular>\n";
+		$order++;
+	}
+
+    //RSKWD0014
+    if($SLP00023 && $LNC01002 && !$RSKWD0014){
+		$value .= $tab.$tab."<particular order=\"".$order."\" ";
+		$value .= "code=\"RSKWD0014\">".$wn_seo["RSKWD0014~JP"][0]["NAME"];
+		$value .= "</particular>\n";
+		$order++;
+	}
+    
+    //RSKWD0001
+    if($EQP1600 && !$RSKWD0001){
+		$value .= $tab.$tab."<particular order=\"".$order."\" ";
+		$value .= "code=\"RSKWD0001\">".$wn_seo["RSKWD0001~JP"][0]["NAME"];
+		$value .= "</particular>\n";
+		$order++;
+    }
+
+    //RSKWD0017
+    if($SVF014 && !$RSKWD0017){
+		$value .= $tab.$tab."<particular order=\"".$order."\" ";
+		$value .= "code=\"RSKWD0017\">".$wn_seo["RSKWD0017~JP"][0]["NAME"];
+		$value .= "</particular>\n";
+		$order++;
+    }
+
+    //RSKWD0045
+    if($EQP1700 && !$RSKWD0045){
+		$value .= $tab.$tab."<particular order=\"".$order."\" ";
+		$value .= "code=\"RSKWD0045\">".$wn_seo["RSKWD0045~JP"][0]["NAME"];
+		$value .= "</particular>\n";
+		$order++;
+    }
+
+    
+    //==================================
+    // タグの編集
+    //==================================
+    if($value){
+	    $value  = $tab . "<particulars>\n".$value;
+	    $value .= $tab . "</particulars>\n";
+	}else{
+	    $value = "";
+    }
+    
+}
+
+
+
+?>

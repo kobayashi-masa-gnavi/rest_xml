@@ -1,0 +1,93 @@
+<?php
+//***************************************************************************************//
+//●タグそのものの独自実装のプログラムについて                                           //
+//      XMLTree.class.phpのクラス内部関数tag_sp_logicでそのまま使用されるＰＨＰです      //
+//      ＸＭＬロードマップの独自実装名でタグに付けた名前を                               //
+//      そのままファイル名にし、$logic_name とファイル名を比較して通してください         //
+//      使用できる変数は以下の通りです                                                   //
+//          $source                     （現在のタグポジションのデータ）                 //
+//          $logic_name                 （ロジックの名前）                               //
+//          $tab                        （現在のクラスの階層スペース）                   //
+//          と、XMLツリークラスの内部変数です                                            //
+//          ($this -> database や $this -> tag など）                                    //
+//                                                                                       //
+//***************************************************************************************//
+if($logic_name == 'EQP_ROOM'){
+	
+	$ID = $source['ID'];
+	
+	$shop_word = $this -> database['shop_word'][$source['ID']];
+	$word = $this -> database['word_all'][$ID];
+	$EQP1600 = 0;
+	$EQP1601 = 0;
+	$EQP1602 = 0;
+	$EQP1603 = 0;
+	$EQP18000 = 0;
+	$EQP1600_w = 0;
+	$EQP1601_w = 0;
+	$EQP1602_w = 0;
+	$EQP1603_w = 0;
+	$EQP18000_w = 0;
+	
+	
+	if(!empty($shop_word)){
+		for($i = 0; $i < count($shop_word); $i++){
+			
+			if($shop_word[$i]['WID'] == 'EQP1600' && $shop_word[$i]['STATE'] == 'A'){
+				$EQP1600 = 1;
+			}
+			if($shop_word[$i]['WID'] == 'EQP1601' && $shop_word[$i]['STATE'] == 'A'){
+				$EQP1601 = 1;
+			}
+			if($shop_word[$i]['WID'] == 'EQP1602' && $shop_word[$i]['STATE'] == 'A'){
+				$EQP1602 = 1;
+			}
+			if($shop_word[$i]['WID'] == 'EQP1603' && $shop_word[$i]['STATE'] == 'A'){
+				$EQP1603 = 1;
+			}
+			if($shop_word[$i]['WID'] == 'EQP18000' && $shop_word[$i]['STATE'] == 'A'){
+				$EQP18000 = 1;
+			}
+		}
+	}
+	if(!empty($word)){
+		for($i = 0; $i < count($word); $i++){
+			
+			if($word[$i]['WID'] == 'EQP1600'){
+				$EQP1600_w = 1;
+			}
+			if($word[$i]['WID'] == 'EQP1601'){
+				$EQP1601_w = 1;
+			}
+			if($word[$i]['WID'] == 'EQP1602'){
+				$EQP1602_w = 1;
+			}
+			if($word[$i]['WID'] == 'EQP1603'){
+				$EQP1603_w = 1;
+			}
+			if($word[$i]['WID'] == 'EQP18000'){
+				$EQP18000_w = 1;
+			}
+		}
+	}
+	
+	$value = '';
+	
+	if($EQP1600 == 0 && $EQP1600_w == 1){
+		$value .= $tab . "<equipment order=\"0\" code=\"EQP1600\">" . $this -> database['special_word_name']['EQP1600'][0]['NAME'] . "</equipment>\n";
+	}
+	if($EQP1601 == 0 && $EQP1601_w == 1){
+		$value .= $tab . "<equipment order=\"0\" code=\"EQP1601\">" . $this -> database['special_word_name']['EQP1601'][0]['NAME'] . "</equipment>\n";
+	}
+	if($EQP1602 == 0 && $EQP1602_w == 1){
+		$value .= $tab . "<equipment order=\"0\" code=\"EQP1602\">" . $this -> database['special_word_name']['EQP1602'][0]['NAME'] . "</equipment>\n";
+	}
+	if($EQP1603 == 0 && $EQP1603_w == 1){
+		$value .= $tab . "<equipment order=\"0\" code=\"EQP1603\">" . $this -> database['special_word_name']['EQP1603'][0]['NAME'] . "</equipment>\n";
+	}
+	if($EQP18000 == 0 && $EQP18000_w == 1){
+		$value .= $tab . "<equipment order=\"0\" code=\"EQP18000\">" . $this -> database['special_word_name']['EQP18000'][0]['NAME'] . "</equipment>\n";
+	}
+	
+}
+?>

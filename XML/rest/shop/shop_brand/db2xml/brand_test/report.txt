@@ -1,0 +1,1470 @@
+
+=======  TEST START  (61 tests)  =======
+
+
+test_menu_id_url();1/61
+  <id url=xxx> のurlがrestaurant.shop_tmpのdirectoryの値であること
+  idがテストテンポ番号であること
+i900507,1,1,1,1,0,0,0,0
+   [expected]:url_test  [value]:url_test    OK
+   [expected]:i900507  [value]:i900507    OK
+
+
+
+test_menu_updatedate();2/61
+  <update_date>が現在の時間であることを確認
+i900507,1,1,1,1,0,0,0,0
+   [expected]:test pass  [value]:test pass    OK
+
+
+
+test_menu_menutax();3/61
+  <menu_tax>が空タグであること
+i900507,1,1,1,1,0,0,0,0
+   [expected]:  [value]:    OK
+
+
+
+test_menu_menutab_no();4/61
+  <menutab no=xx >のnoがbrandmenutab.TAB_NOから1を引いた値であること
+i900507,1,1,1,1,0,0,0,0
+   [expected]:7  [value]:7    OK
+
+
+
+test_menu_menutab_order();5/61
+  <menutab order=xx >のorderがbrandmenutab.TAB_ORDERから1を引いた値であること
+i900507,1,1,1,1,0,0,0,0
+   [expected]:0  [value]:0    OK
+
+
+
+test_menu_menutab_type();6/61
+  <menutab type=xx >のtypeがbrandmenutab.TAB_TYPE=0の時A  TAB_TYPE=1の時Bであること
+i900507,1,1,1,1,0,0,0,0
+   [expected]:A  [value]:A    OK
+i900507,1,1,1,1,0,0,0,0
+   [expected]:B  [value]:B    OK
+
+
+
+test_menu_menutab_name();7/61
+  <menutab>の<name>がbrandmenutab.TITLEの値であること
+i900507,1,1,1,1,0,0,0,0
+   [expected]:title_test  [value]:title_test    OK
+
+
+
+test_menu_menutab_image();8/61
+  <menutab>の<image url=xxx>  urlがbrandmenutab.CUSTOM_IMGで値が1固定であること
+i900507,1,1,1,1,0,0,0,0
+   [expected]:custom_img_test  [value]:custom_img_test    OK
+   [expected]:1  [value]:1    OK
+
+
+
+test_menu_menutab_pr();9/61
+  <menutab>の<pr>が空タグであること
+i900507,1,1,1,1,0,0,0,0
+   [expected]:  [value]:    OK
+
+
+
+test_menu_menutab_attention();10/61
+  <menutab>の<attention1～3>がbrandmenutab.ATTENTION1～3の値であること
+i900507,1,1,1,1,0,0,0,0
+   [expected]:attention1_test  [value]:attention1_test    OK
+   [expected]:attention2_test  [value]:attention2_test    OK
+   [expected]:attention3_test  [value]:attention3_test    OK
+
+
+
+test_menu_menutab_menu();11/61
+  <menutab>の<menu order=xxx type=xxx>
+  orderがbrandmenu.MENU_ORDERから１を引いた値であること
+  typeがbrandmenu.MENU_TYPEの値であること
+i900507,1,1,1,1,0,0,0,0
+   [expected]:29  [value]:29    OK
+   [expected]:3  [value]:3    OK
+
+
+
+test_menu_menutab_menu_type1();12/61
+  brandmenu.MENU_TYPE=1の場合<menu>の中に<menu>が出力される 
+i900507,1,1,1,1,0,0,0,0
+   [expected]:1  [value]:1    OK
+
+
+
+test_menu_menutab_menu_type1_name();13/61
+  brandmenu.MENU_TYPE=1の場合
+  <menu>の中に<name>が存在し、brandmenu.NAMEの値であること
+i900507,1,1,1,1,0,0,0,0
+   [expected]:  [value]:    OK
+   [expected]:1  [value]:1    OK
+   [expected]:name_test  [value]:name_test    OK
+
+
+
+test_menu_menutab_menu_type1_desc();14/61
+  brandmenu.MENU_TYPE=1の場合
+  <menu>の中に<desc>が存在し、brandmenu.MENU_COMMENTの値であること
+i900507,1,1,1,1,0,0,0,0
+   [expected]:  [value]:    OK
+   [expected]:1  [value]:1    OK
+   [expected]:menu_comment_test  [value]:menu_comment_test    OK
+
+
+
+test_menu_menutab_menu_type1_caution();15/61
+  brandmenu.MENU_TYPE=1の場合
+  <caution>がbrandmenu.CAUTIONの値であること
+i900507,1,1,1,1,0,0,0,0
+   [expected]:caution_test  [value]:caution_test    OK
+
+
+
+test_menu_menutab_menu_type1_image();16/61
+  brandmenu.MENU_TYPE=1の場合
+  <image url=xxx> urlがbrandmenu.PHOTOの値で 値は1であること
+i900507,1,1,1,1,0,0,0,0
+   [expected]:image_url_test  [value]:image_url_test    OK
+   [expected]:1  [value]:1    OK
+
+
+
+test_menu_menutab_menu_type1_price_order1();17/61
+  brandmenu.MENU_TYPE=1の場合
+  <price order=0> 下記の値が入ること
+  <menu_item>  brandmenu.MENU1_ITEM
+  <menu_price1> brandmenu.MENU1_PRICE1
+  <menu_price2> brandmenu.MENU1_PRICE2
+  <menu_between> brandmenu.MENU1_FROM
+  <menu_price3> brandmenu.MENU1_CAUTION
+i900507,1,1,1,1,0,0,0,0
+   [expected]:0  [value]:0    OK
+   [expected]:m1_item  [value]:m1_item    OK
+   [expected]:11  [value]:11    OK
+   [expected]:12  [value]:12    OK
+   [expected]:1  [value]:1    OK
+   [expected]:m1_caution  [value]:m1_caution    OK
+
+
+
+test_menu_menutab_menu_type1_price_order2();18/61
+  brandmenu.MENU_TYPE=1の場合
+  <price order=1> 下記の値が入ること
+  <menu_item>  brandmenu.MENU2_ITEM
+  <menu_price1> brandmenu.MENU2_PRICE1
+  <menu_price2> brandmenu.MENU2_PRICE2
+  <menu_between> brandmenu.MENU2_FROM
+  <menu_price3> brandmenu.MENU2_CAUTION
+i900507,1,1,1,1,0,0,0,0
+   [expected]:1  [value]:1    OK
+   [expected]:m2_item  [value]:m2_item    OK
+   [expected]:21  [value]:21    OK
+   [expected]:22  [value]:22    OK
+   [expected]:2  [value]:2    OK
+   [expected]:m2_caution  [value]:m2_caution    OK
+
+
+
+test_menu_menutab_menu_type1_price_order3();19/61
+  brandmenu.MENU_TYPE=1の場合
+  <price order=2> 下記の値が入ること
+  <menu_item>  brandmenu.MENU3_ITEM
+  <menu_price1> brandmenu.MENU3_PRICE1
+  <menu_price2> brandmenu.MENU3_PRICE2
+  <menu_between> brandmenu.MENU3_FROM
+  <menu_price3> brandmenu.MENU3_CAUTION
+i900507,1,1,1,1,0,0,0,0
+   [expected]:2  [value]:2    OK
+   [expected]:m3_item  [value]:m3_item    OK
+   [expected]:31  [value]:31    OK
+   [expected]:32  [value]:32    OK
+   [expected]:3  [value]:3    OK
+   [expected]:m3_caution  [value]:m3_caution    OK
+
+
+
+test_menu_menutab_menu_type1_calorie();20/61
+  brandmenu.MENU_TYPE=1の場合
+  <calorie>がbrandmenu.CALORIEの値であること
+i900507,1,1,1,1,0,0,0,0
+   [expected]:234  [value]:234    OK
+
+
+
+test_menu_menutab_menu_type2();21/61
+  brandmenu.MENU_TYPE=2の場合
+  <menu>の中に<title>のみが出力されること
+  <title>がbrandmenu.NAMEの値であること 
+i900507,1,1,1,1,0,0,0,0
+   [expected]:1  [value]:1    OK
+   [expected]:name_test  [value]:name_test    OK
+
+
+
+test_menu_menutab_menu_type3();22/61
+  brandmenu.MENU_TYPE=3の場合
+  <menu>の中に<desc>のみが出力されること
+  <title>がbrandmenu.NAMEの値であること 
+i900507,1,1,1,1,0,0,0,0
+   [expected]:1  [value]:1    OK
+   [expected]:name_test  [value]:name_test    OK
+
+
+
+test_menu_menutab_many();23/61
+  <menutab>のnoが0から8の場合にmenutabが複数出力されること
+  
+i900507,1,1,1,1,0,0,0,0
+   [expected]:0  [value]:0    OK
+   [expected]:title1  [value]:title1    OK
+   [expected]:custom_img1  [value]:custom_img1    OK
+   [expected]:1  [value]:1    OK
+   [expected]:  [value]:    OK
+   [expected]:attention1-1  [value]:attention1-1    OK
+   [expected]:attention2-1  [value]:attention2-1    OK
+   [expected]:attention3-1  [value]:attention3-1    OK
+   [expected]:1  [value]:1    OK
+   [expected]:title2  [value]:title2    OK
+   [expected]:custom_img2  [value]:custom_img2    OK
+   [expected]:1  [value]:1    OK
+   [expected]:  [value]:    OK
+   [expected]:attention1-2  [value]:attention1-2    OK
+   [expected]:attention2-2  [value]:attention2-2    OK
+   [expected]:attention3-2  [value]:attention3-2    OK
+   [expected]:2  [value]:2    OK
+   [expected]:title3  [value]:title3    OK
+   [expected]:custom_img3  [value]:custom_img3    OK
+   [expected]:1  [value]:1    OK
+   [expected]:  [value]:    OK
+   [expected]:attention1-3  [value]:attention1-3    OK
+   [expected]:attention2-3  [value]:attention2-3    OK
+   [expected]:attention3-3  [value]:attention3-3    OK
+   [expected]:3  [value]:3    OK
+   [expected]:title4  [value]:title4    OK
+   [expected]:custom_img4  [value]:custom_img4    OK
+   [expected]:1  [value]:1    OK
+   [expected]:  [value]:    OK
+   [expected]:attention1-4  [value]:attention1-4    OK
+   [expected]:attention2-4  [value]:attention2-4    OK
+   [expected]:attention3-4  [value]:attention3-4    OK
+   [expected]:4  [value]:4    OK
+   [expected]:title5  [value]:title5    OK
+   [expected]:custom_img5  [value]:custom_img5    OK
+   [expected]:1  [value]:1    OK
+   [expected]:  [value]:    OK
+   [expected]:attention1-5  [value]:attention1-5    OK
+   [expected]:attention2-5  [value]:attention2-5    OK
+   [expected]:attention3-5  [value]:attention3-5    OK
+   [expected]:5  [value]:5    OK
+   [expected]:title6  [value]:title6    OK
+   [expected]:custom_img6  [value]:custom_img6    OK
+   [expected]:1  [value]:1    OK
+   [expected]:  [value]:    OK
+   [expected]:attention1-6  [value]:attention1-6    OK
+   [expected]:attention2-6  [value]:attention2-6    OK
+   [expected]:attention3-6  [value]:attention3-6    OK
+   [expected]:6  [value]:6    OK
+   [expected]:title7  [value]:title7    OK
+   [expected]:custom_img7  [value]:custom_img7    OK
+   [expected]:1  [value]:1    OK
+   [expected]:  [value]:    OK
+   [expected]:attention1-7  [value]:attention1-7    OK
+   [expected]:attention2-7  [value]:attention2-7    OK
+   [expected]:attention3-7  [value]:attention3-7    OK
+   [expected]:7  [value]:7    OK
+   [expected]:title8  [value]:title8    OK
+   [expected]:custom_img8  [value]:custom_img8    OK
+   [expected]:1  [value]:1    OK
+   [expected]:  [value]:    OK
+   [expected]:attention1-8  [value]:attention1-8    OK
+   [expected]:attention2-8  [value]:attention2-8    OK
+   [expected]:attention3-8  [value]:attention3-8    OK
+
+
+
+test_menu_menu_many();24/61
+  <menu>のorderが0から29の場合にmenuが複数出力されること
+  
+i900507,1,1,1,1,0,0,0,0
+   [expected]:0  [value]:0    OK
+   [expected]:name1  [value]:name1    OK
+   [expected]:menu_comment1  [value]:menu_comment1    OK
+   [expected]:caution1  [value]:caution1    OK
+   [expected]:photo1  [value]:photo1    OK
+   [expected]:1  [value]:1    OK
+   [expected]:0  [value]:0    OK
+   [expected]:m1_item1  [value]:m1_item1    OK
+   [expected]:11  [value]:11    OK
+   [expected]:101  [value]:101    OK
+   [expected]:m1_caution1  [value]:m1_caution1    OK
+   [expected]:1  [value]:1    OK
+   [expected]:m2_item1  [value]:m2_item1    OK
+   [expected]:21  [value]:21    OK
+   [expected]:201  [value]:201    OK
+   [expected]:m2_caution1  [value]:m2_caution1    OK
+   [expected]:2  [value]:2    OK
+   [expected]:m3_item1  [value]:m3_item1    OK
+   [expected]:31  [value]:31    OK
+   [expected]:301  [value]:301    OK
+   [expected]:m3_caution1  [value]:m3_caution1    OK
+   [expected]:1001  [value]:1001    OK
+   [expected]:1  [value]:1    OK
+   [expected]:name2  [value]:name2    OK
+   [expected]:menu_comment2  [value]:menu_comment2    OK
+   [expected]:caution2  [value]:caution2    OK
+   [expected]:photo2  [value]:photo2    OK
+   [expected]:1  [value]:1    OK
+   [expected]:0  [value]:0    OK
+   [expected]:m1_item2  [value]:m1_item2    OK
+   [expected]:12  [value]:12    OK
+   [expected]:102  [value]:102    OK
+   [expected]:m1_caution2  [value]:m1_caution2    OK
+   [expected]:1  [value]:1    OK
+   [expected]:m2_item2  [value]:m2_item2    OK
+   [expected]:22  [value]:22    OK
+   [expected]:202  [value]:202    OK
+   [expected]:m2_caution2  [value]:m2_caution2    OK
+   [expected]:2  [value]:2    OK
+   [expected]:m3_item2  [value]:m3_item2    OK
+   [expected]:32  [value]:32    OK
+   [expected]:302  [value]:302    OK
+   [expected]:m3_caution2  [value]:m3_caution2    OK
+   [expected]:1002  [value]:1002    OK
+   [expected]:2  [value]:2    OK
+   [expected]:name3  [value]:name3    OK
+   [expected]:menu_comment3  [value]:menu_comment3    OK
+   [expected]:caution3  [value]:caution3    OK
+   [expected]:photo3  [value]:photo3    OK
+   [expected]:1  [value]:1    OK
+   [expected]:0  [value]:0    OK
+   [expected]:m1_item3  [value]:m1_item3    OK
+   [expected]:13  [value]:13    OK
+   [expected]:103  [value]:103    OK
+   [expected]:m1_caution3  [value]:m1_caution3    OK
+   [expected]:1  [value]:1    OK
+   [expected]:m2_item3  [value]:m2_item3    OK
+   [expected]:23  [value]:23    OK
+   [expected]:203  [value]:203    OK
+   [expected]:m2_caution3  [value]:m2_caution3    OK
+   [expected]:2  [value]:2    OK
+   [expected]:m3_item3  [value]:m3_item3    OK
+   [expected]:33  [value]:33    OK
+   [expected]:303  [value]:303    OK
+   [expected]:m3_caution3  [value]:m3_caution3    OK
+   [expected]:1003  [value]:1003    OK
+   [expected]:3  [value]:3    OK
+   [expected]:name4  [value]:name4    OK
+   [expected]:menu_comment4  [value]:menu_comment4    OK
+   [expected]:caution4  [value]:caution4    OK
+   [expected]:photo4  [value]:photo4    OK
+   [expected]:1  [value]:1    OK
+   [expected]:0  [value]:0    OK
+   [expected]:m1_item4  [value]:m1_item4    OK
+   [expected]:14  [value]:14    OK
+   [expected]:104  [value]:104    OK
+   [expected]:m1_caution4  [value]:m1_caution4    OK
+   [expected]:1  [value]:1    OK
+   [expected]:m2_item4  [value]:m2_item4    OK
+   [expected]:24  [value]:24    OK
+   [expected]:204  [value]:204    OK
+   [expected]:m2_caution4  [value]:m2_caution4    OK
+   [expected]:2  [value]:2    OK
+   [expected]:m3_item4  [value]:m3_item4    OK
+   [expected]:34  [value]:34    OK
+   [expected]:304  [value]:304    OK
+   [expected]:m3_caution4  [value]:m3_caution4    OK
+   [expected]:1004  [value]:1004    OK
+   [expected]:4  [value]:4    OK
+   [expected]:name5  [value]:name5    OK
+   [expected]:menu_comment5  [value]:menu_comment5    OK
+   [expected]:caution5  [value]:caution5    OK
+   [expected]:photo5  [value]:photo5    OK
+   [expected]:1  [value]:1    OK
+   [expected]:0  [value]:0    OK
+   [expected]:m1_item5  [value]:m1_item5    OK
+   [expected]:15  [value]:15    OK
+   [expected]:105  [value]:105    OK
+   [expected]:m1_caution5  [value]:m1_caution5    OK
+   [expected]:1  [value]:1    OK
+   [expected]:m2_item5  [value]:m2_item5    OK
+   [expected]:25  [value]:25    OK
+   [expected]:205  [value]:205    OK
+   [expected]:m2_caution5  [value]:m2_caution5    OK
+   [expected]:2  [value]:2    OK
+   [expected]:m3_item5  [value]:m3_item5    OK
+   [expected]:35  [value]:35    OK
+   [expected]:305  [value]:305    OK
+   [expected]:m3_caution5  [value]:m3_caution5    OK
+   [expected]:1005  [value]:1005    OK
+   [expected]:5  [value]:5    OK
+   [expected]:name6  [value]:name6    OK
+   [expected]:menu_comment6  [value]:menu_comment6    OK
+   [expected]:caution6  [value]:caution6    OK
+   [expected]:photo6  [value]:photo6    OK
+   [expected]:1  [value]:1    OK
+   [expected]:0  [value]:0    OK
+   [expected]:m1_item6  [value]:m1_item6    OK
+   [expected]:16  [value]:16    OK
+   [expected]:106  [value]:106    OK
+   [expected]:m1_caution6  [value]:m1_caution6    OK
+   [expected]:1  [value]:1    OK
+   [expected]:m2_item6  [value]:m2_item6    OK
+   [expected]:26  [value]:26    OK
+   [expected]:206  [value]:206    OK
+   [expected]:m2_caution6  [value]:m2_caution6    OK
+   [expected]:2  [value]:2    OK
+   [expected]:m3_item6  [value]:m3_item6    OK
+   [expected]:36  [value]:36    OK
+   [expected]:306  [value]:306    OK
+   [expected]:m3_caution6  [value]:m3_caution6    OK
+   [expected]:1006  [value]:1006    OK
+   [expected]:6  [value]:6    OK
+   [expected]:name7  [value]:name7    OK
+   [expected]:menu_comment7  [value]:menu_comment7    OK
+   [expected]:caution7  [value]:caution7    OK
+   [expected]:photo7  [value]:photo7    OK
+   [expected]:1  [value]:1    OK
+   [expected]:0  [value]:0    OK
+   [expected]:m1_item7  [value]:m1_item7    OK
+   [expected]:17  [value]:17    OK
+   [expected]:107  [value]:107    OK
+   [expected]:m1_caution7  [value]:m1_caution7    OK
+   [expected]:1  [value]:1    OK
+   [expected]:m2_item7  [value]:m2_item7    OK
+   [expected]:27  [value]:27    OK
+   [expected]:207  [value]:207    OK
+   [expected]:m2_caution7  [value]:m2_caution7    OK
+   [expected]:2  [value]:2    OK
+   [expected]:m3_item7  [value]:m3_item7    OK
+   [expected]:37  [value]:37    OK
+   [expected]:307  [value]:307    OK
+   [expected]:m3_caution7  [value]:m3_caution7    OK
+   [expected]:1007  [value]:1007    OK
+   [expected]:7  [value]:7    OK
+   [expected]:name8  [value]:name8    OK
+   [expected]:menu_comment8  [value]:menu_comment8    OK
+   [expected]:caution8  [value]:caution8    OK
+   [expected]:photo8  [value]:photo8    OK
+   [expected]:1  [value]:1    OK
+   [expected]:0  [value]:0    OK
+   [expected]:m1_item8  [value]:m1_item8    OK
+   [expected]:18  [value]:18    OK
+   [expected]:108  [value]:108    OK
+   [expected]:m1_caution8  [value]:m1_caution8    OK
+   [expected]:1  [value]:1    OK
+   [expected]:m2_item8  [value]:m2_item8    OK
+   [expected]:28  [value]:28    OK
+   [expected]:208  [value]:208    OK
+   [expected]:m2_caution8  [value]:m2_caution8    OK
+   [expected]:2  [value]:2    OK
+   [expected]:m3_item8  [value]:m3_item8    OK
+   [expected]:38  [value]:38    OK
+   [expected]:308  [value]:308    OK
+   [expected]:m3_caution8  [value]:m3_caution8    OK
+   [expected]:1008  [value]:1008    OK
+   [expected]:8  [value]:8    OK
+   [expected]:name9  [value]:name9    OK
+   [expected]:menu_comment9  [value]:menu_comment9    OK
+   [expected]:caution9  [value]:caution9    OK
+   [expected]:photo9  [value]:photo9    OK
+   [expected]:1  [value]:1    OK
+   [expected]:0  [value]:0    OK
+   [expected]:m1_item9  [value]:m1_item9    OK
+   [expected]:19  [value]:19    OK
+   [expected]:109  [value]:109    OK
+   [expected]:m1_caution9  [value]:m1_caution9    OK
+   [expected]:1  [value]:1    OK
+   [expected]:m2_item9  [value]:m2_item9    OK
+   [expected]:29  [value]:29    OK
+   [expected]:209  [value]:209    OK
+   [expected]:m2_caution9  [value]:m2_caution9    OK
+   [expected]:2  [value]:2    OK
+   [expected]:m3_item9  [value]:m3_item9    OK
+   [expected]:39  [value]:39    OK
+   [expected]:309  [value]:309    OK
+   [expected]:m3_caution9  [value]:m3_caution9    OK
+   [expected]:1009  [value]:1009    OK
+   [expected]:9  [value]:9    OK
+   [expected]:name10  [value]:name10    OK
+   [expected]:menu_comment10  [value]:menu_comment10    OK
+   [expected]:caution10  [value]:caution10    OK
+   [expected]:photo10  [value]:photo10    OK
+   [expected]:1  [value]:1    OK
+   [expected]:0  [value]:0    OK
+   [expected]:m1_item10  [value]:m1_item10    OK
+   [expected]:20  [value]:20    OK
+   [expected]:110  [value]:110    OK
+   [expected]:m1_caution10  [value]:m1_caution10    OK
+   [expected]:1  [value]:1    OK
+   [expected]:m2_item10  [value]:m2_item10    OK
+   [expected]:30  [value]:30    OK
+   [expected]:210  [value]:210    OK
+   [expected]:m2_caution10  [value]:m2_caution10    OK
+   [expected]:2  [value]:2    OK
+   [expected]:m3_item10  [value]:m3_item10    OK
+   [expected]:40  [value]:40    OK
+   [expected]:310  [value]:310    OK
+   [expected]:m3_caution10  [value]:m3_caution10    OK
+   [expected]:1010  [value]:1010    OK
+   [expected]:10  [value]:10    OK
+   [expected]:name11  [value]:name11    OK
+   [expected]:menu_comment11  [value]:menu_comment11    OK
+   [expected]:caution11  [value]:caution11    OK
+   [expected]:photo11  [value]:photo11    OK
+   [expected]:1  [value]:1    OK
+   [expected]:0  [value]:0    OK
+   [expected]:m1_item11  [value]:m1_item11    OK
+   [expected]:21  [value]:21    OK
+   [expected]:111  [value]:111    OK
+   [expected]:m1_caution11  [value]:m1_caution11    OK
+   [expected]:1  [value]:1    OK
+   [expected]:m2_item11  [value]:m2_item11    OK
+   [expected]:31  [value]:31    OK
+   [expected]:211  [value]:211    OK
+   [expected]:m2_caution11  [value]:m2_caution11    OK
+   [expected]:2  [value]:2    OK
+   [expected]:m3_item11  [value]:m3_item11    OK
+   [expected]:41  [value]:41    OK
+   [expected]:311  [value]:311    OK
+   [expected]:m3_caution11  [value]:m3_caution11    OK
+   [expected]:1011  [value]:1011    OK
+   [expected]:11  [value]:11    OK
+   [expected]:name12  [value]:name12    OK
+   [expected]:menu_comment12  [value]:menu_comment12    OK
+   [expected]:caution12  [value]:caution12    OK
+   [expected]:photo12  [value]:photo12    OK
+   [expected]:1  [value]:1    OK
+   [expected]:0  [value]:0    OK
+   [expected]:m1_item12  [value]:m1_item12    OK
+   [expected]:22  [value]:22    OK
+   [expected]:112  [value]:112    OK
+   [expected]:m1_caution12  [value]:m1_caution12    OK
+   [expected]:1  [value]:1    OK
+   [expected]:m2_item12  [value]:m2_item12    OK
+   [expected]:32  [value]:32    OK
+   [expected]:212  [value]:212    OK
+   [expected]:m2_caution12  [value]:m2_caution12    OK
+   [expected]:2  [value]:2    OK
+   [expected]:m3_item12  [value]:m3_item12    OK
+   [expected]:42  [value]:42    OK
+   [expected]:312  [value]:312    OK
+   [expected]:m3_caution12  [value]:m3_caution12    OK
+   [expected]:1012  [value]:1012    OK
+   [expected]:12  [value]:12    OK
+   [expected]:name13  [value]:name13    OK
+   [expected]:menu_comment13  [value]:menu_comment13    OK
+   [expected]:caution13  [value]:caution13    OK
+   [expected]:photo13  [value]:photo13    OK
+   [expected]:1  [value]:1    OK
+   [expected]:0  [value]:0    OK
+   [expected]:m1_item13  [value]:m1_item13    OK
+   [expected]:23  [value]:23    OK
+   [expected]:113  [value]:113    OK
+   [expected]:m1_caution13  [value]:m1_caution13    OK
+   [expected]:1  [value]:1    OK
+   [expected]:m2_item13  [value]:m2_item13    OK
+   [expected]:33  [value]:33    OK
+   [expected]:213  [value]:213    OK
+   [expected]:m2_caution13  [value]:m2_caution13    OK
+   [expected]:2  [value]:2    OK
+   [expected]:m3_item13  [value]:m3_item13    OK
+   [expected]:43  [value]:43    OK
+   [expected]:313  [value]:313    OK
+   [expected]:m3_caution13  [value]:m3_caution13    OK
+   [expected]:1013  [value]:1013    OK
+   [expected]:13  [value]:13    OK
+   [expected]:name14  [value]:name14    OK
+   [expected]:menu_comment14  [value]:menu_comment14    OK
+   [expected]:caution14  [value]:caution14    OK
+   [expected]:photo14  [value]:photo14    OK
+   [expected]:1  [value]:1    OK
+   [expected]:0  [value]:0    OK
+   [expected]:m1_item14  [value]:m1_item14    OK
+   [expected]:24  [value]:24    OK
+   [expected]:114  [value]:114    OK
+   [expected]:m1_caution14  [value]:m1_caution14    OK
+   [expected]:1  [value]:1    OK
+   [expected]:m2_item14  [value]:m2_item14    OK
+   [expected]:34  [value]:34    OK
+   [expected]:214  [value]:214    OK
+   [expected]:m2_caution14  [value]:m2_caution14    OK
+   [expected]:2  [value]:2    OK
+   [expected]:m3_item14  [value]:m3_item14    OK
+   [expected]:44  [value]:44    OK
+   [expected]:314  [value]:314    OK
+   [expected]:m3_caution14  [value]:m3_caution14    OK
+   [expected]:1014  [value]:1014    OK
+   [expected]:14  [value]:14    OK
+   [expected]:name15  [value]:name15    OK
+   [expected]:menu_comment15  [value]:menu_comment15    OK
+   [expected]:caution15  [value]:caution15    OK
+   [expected]:photo15  [value]:photo15    OK
+   [expected]:1  [value]:1    OK
+   [expected]:0  [value]:0    OK
+   [expected]:m1_item15  [value]:m1_item15    OK
+   [expected]:25  [value]:25    OK
+   [expected]:115  [value]:115    OK
+   [expected]:m1_caution15  [value]:m1_caution15    OK
+   [expected]:1  [value]:1    OK
+   [expected]:m2_item15  [value]:m2_item15    OK
+   [expected]:35  [value]:35    OK
+   [expected]:215  [value]:215    OK
+   [expected]:m2_caution15  [value]:m2_caution15    OK
+   [expected]:2  [value]:2    OK
+   [expected]:m3_item15  [value]:m3_item15    OK
+   [expected]:45  [value]:45    OK
+   [expected]:315  [value]:315    OK
+   [expected]:m3_caution15  [value]:m3_caution15    OK
+   [expected]:1015  [value]:1015    OK
+   [expected]:15  [value]:15    OK
+   [expected]:name16  [value]:name16    OK
+   [expected]:menu_comment16  [value]:menu_comment16    OK
+   [expected]:caution16  [value]:caution16    OK
+   [expected]:photo16  [value]:photo16    OK
+   [expected]:1  [value]:1    OK
+   [expected]:0  [value]:0    OK
+   [expected]:m1_item16  [value]:m1_item16    OK
+   [expected]:26  [value]:26    OK
+   [expected]:116  [value]:116    OK
+   [expected]:m1_caution16  [value]:m1_caution16    OK
+   [expected]:1  [value]:1    OK
+   [expected]:m2_item16  [value]:m2_item16    OK
+   [expected]:36  [value]:36    OK
+   [expected]:216  [value]:216    OK
+   [expected]:m2_caution16  [value]:m2_caution16    OK
+   [expected]:2  [value]:2    OK
+   [expected]:m3_item16  [value]:m3_item16    OK
+   [expected]:46  [value]:46    OK
+   [expected]:316  [value]:316    OK
+   [expected]:m3_caution16  [value]:m3_caution16    OK
+   [expected]:1016  [value]:1016    OK
+   [expected]:16  [value]:16    OK
+   [expected]:name17  [value]:name17    OK
+   [expected]:menu_comment17  [value]:menu_comment17    OK
+   [expected]:caution17  [value]:caution17    OK
+   [expected]:photo17  [value]:photo17    OK
+   [expected]:1  [value]:1    OK
+   [expected]:0  [value]:0    OK
+   [expected]:m1_item17  [value]:m1_item17    OK
+   [expected]:27  [value]:27    OK
+   [expected]:117  [value]:117    OK
+   [expected]:m1_caution17  [value]:m1_caution17    OK
+   [expected]:1  [value]:1    OK
+   [expected]:m2_item17  [value]:m2_item17    OK
+   [expected]:37  [value]:37    OK
+   [expected]:217  [value]:217    OK
+   [expected]:m2_caution17  [value]:m2_caution17    OK
+   [expected]:2  [value]:2    OK
+   [expected]:m3_item17  [value]:m3_item17    OK
+   [expected]:47  [value]:47    OK
+   [expected]:317  [value]:317    OK
+   [expected]:m3_caution17  [value]:m3_caution17    OK
+   [expected]:1017  [value]:1017    OK
+   [expected]:17  [value]:17    OK
+   [expected]:name18  [value]:name18    OK
+   [expected]:menu_comment18  [value]:menu_comment18    OK
+   [expected]:caution18  [value]:caution18    OK
+   [expected]:photo18  [value]:photo18    OK
+   [expected]:1  [value]:1    OK
+   [expected]:0  [value]:0    OK
+   [expected]:m1_item18  [value]:m1_item18    OK
+   [expected]:28  [value]:28    OK
+   [expected]:118  [value]:118    OK
+   [expected]:m1_caution18  [value]:m1_caution18    OK
+   [expected]:1  [value]:1    OK
+   [expected]:m2_item18  [value]:m2_item18    OK
+   [expected]:38  [value]:38    OK
+   [expected]:218  [value]:218    OK
+   [expected]:m2_caution18  [value]:m2_caution18    OK
+   [expected]:2  [value]:2    OK
+   [expected]:m3_item18  [value]:m3_item18    OK
+   [expected]:48  [value]:48    OK
+   [expected]:318  [value]:318    OK
+   [expected]:m3_caution18  [value]:m3_caution18    OK
+   [expected]:1018  [value]:1018    OK
+   [expected]:18  [value]:18    OK
+   [expected]:name19  [value]:name19    OK
+   [expected]:menu_comment19  [value]:menu_comment19    OK
+   [expected]:caution19  [value]:caution19    OK
+   [expected]:photo19  [value]:photo19    OK
+   [expected]:1  [value]:1    OK
+   [expected]:0  [value]:0    OK
+   [expected]:m1_item19  [value]:m1_item19    OK
+   [expected]:29  [value]:29    OK
+   [expected]:119  [value]:119    OK
+   [expected]:m1_caution19  [value]:m1_caution19    OK
+   [expected]:1  [value]:1    OK
+   [expected]:m2_item19  [value]:m2_item19    OK
+   [expected]:39  [value]:39    OK
+   [expected]:219  [value]:219    OK
+   [expected]:m2_caution19  [value]:m2_caution19    OK
+   [expected]:2  [value]:2    OK
+   [expected]:m3_item19  [value]:m3_item19    OK
+   [expected]:49  [value]:49    OK
+   [expected]:319  [value]:319    OK
+   [expected]:m3_caution19  [value]:m3_caution19    OK
+   [expected]:1019  [value]:1019    OK
+   [expected]:19  [value]:19    OK
+   [expected]:name20  [value]:name20    OK
+   [expected]:menu_comment20  [value]:menu_comment20    OK
+   [expected]:caution20  [value]:caution20    OK
+   [expected]:photo20  [value]:photo20    OK
+   [expected]:1  [value]:1    OK
+   [expected]:0  [value]:0    OK
+   [expected]:m1_item20  [value]:m1_item20    OK
+   [expected]:30  [value]:30    OK
+   [expected]:120  [value]:120    OK
+   [expected]:m1_caution20  [value]:m1_caution20    OK
+   [expected]:1  [value]:1    OK
+   [expected]:m2_item20  [value]:m2_item20    OK
+   [expected]:40  [value]:40    OK
+   [expected]:220  [value]:220    OK
+   [expected]:m2_caution20  [value]:m2_caution20    OK
+   [expected]:2  [value]:2    OK
+   [expected]:m3_item20  [value]:m3_item20    OK
+   [expected]:50  [value]:50    OK
+   [expected]:320  [value]:320    OK
+   [expected]:m3_caution20  [value]:m3_caution20    OK
+   [expected]:1020  [value]:1020    OK
+   [expected]:20  [value]:20    OK
+   [expected]:name21  [value]:name21    OK
+   [expected]:menu_comment21  [value]:menu_comment21    OK
+   [expected]:caution21  [value]:caution21    OK
+   [expected]:photo21  [value]:photo21    OK
+   [expected]:1  [value]:1    OK
+   [expected]:0  [value]:0    OK
+   [expected]:m1_item21  [value]:m1_item21    OK
+   [expected]:31  [value]:31    OK
+   [expected]:121  [value]:121    OK
+   [expected]:m1_caution21  [value]:m1_caution21    OK
+   [expected]:1  [value]:1    OK
+   [expected]:m2_item21  [value]:m2_item21    OK
+   [expected]:41  [value]:41    OK
+   [expected]:221  [value]:221    OK
+   [expected]:m2_caution21  [value]:m2_caution21    OK
+   [expected]:2  [value]:2    OK
+   [expected]:m3_item21  [value]:m3_item21    OK
+   [expected]:51  [value]:51    OK
+   [expected]:321  [value]:321    OK
+   [expected]:m3_caution21  [value]:m3_caution21    OK
+   [expected]:1021  [value]:1021    OK
+   [expected]:21  [value]:21    OK
+   [expected]:name22  [value]:name22    OK
+   [expected]:menu_comment22  [value]:menu_comment22    OK
+   [expected]:caution22  [value]:caution22    OK
+   [expected]:photo22  [value]:photo22    OK
+   [expected]:1  [value]:1    OK
+   [expected]:0  [value]:0    OK
+   [expected]:m1_item22  [value]:m1_item22    OK
+   [expected]:32  [value]:32    OK
+   [expected]:122  [value]:122    OK
+   [expected]:m1_caution22  [value]:m1_caution22    OK
+   [expected]:1  [value]:1    OK
+   [expected]:m2_item22  [value]:m2_item22    OK
+   [expected]:42  [value]:42    OK
+   [expected]:222  [value]:222    OK
+   [expected]:m2_caution22  [value]:m2_caution22    OK
+   [expected]:2  [value]:2    OK
+   [expected]:m3_item22  [value]:m3_item22    OK
+   [expected]:52  [value]:52    OK
+   [expected]:322  [value]:322    OK
+   [expected]:m3_caution22  [value]:m3_caution22    OK
+   [expected]:1022  [value]:1022    OK
+   [expected]:22  [value]:22    OK
+   [expected]:name23  [value]:name23    OK
+   [expected]:menu_comment23  [value]:menu_comment23    OK
+   [expected]:caution23  [value]:caution23    OK
+   [expected]:photo23  [value]:photo23    OK
+   [expected]:1  [value]:1    OK
+   [expected]:0  [value]:0    OK
+   [expected]:m1_item23  [value]:m1_item23    OK
+   [expected]:33  [value]:33    OK
+   [expected]:123  [value]:123    OK
+   [expected]:m1_caution23  [value]:m1_caution23    OK
+   [expected]:1  [value]:1    OK
+   [expected]:m2_item23  [value]:m2_item23    OK
+   [expected]:43  [value]:43    OK
+   [expected]:223  [value]:223    OK
+   [expected]:m2_caution23  [value]:m2_caution23    OK
+   [expected]:2  [value]:2    OK
+   [expected]:m3_item23  [value]:m3_item23    OK
+   [expected]:53  [value]:53    OK
+   [expected]:323  [value]:323    OK
+   [expected]:m3_caution23  [value]:m3_caution23    OK
+   [expected]:1023  [value]:1023    OK
+   [expected]:23  [value]:23    OK
+   [expected]:name24  [value]:name24    OK
+   [expected]:menu_comment24  [value]:menu_comment24    OK
+   [expected]:caution24  [value]:caution24    OK
+   [expected]:photo24  [value]:photo24    OK
+   [expected]:1  [value]:1    OK
+   [expected]:0  [value]:0    OK
+   [expected]:m1_item24  [value]:m1_item24    OK
+   [expected]:34  [value]:34    OK
+   [expected]:124  [value]:124    OK
+   [expected]:m1_caution24  [value]:m1_caution24    OK
+   [expected]:1  [value]:1    OK
+   [expected]:m2_item24  [value]:m2_item24    OK
+   [expected]:44  [value]:44    OK
+   [expected]:224  [value]:224    OK
+   [expected]:m2_caution24  [value]:m2_caution24    OK
+   [expected]:2  [value]:2    OK
+   [expected]:m3_item24  [value]:m3_item24    OK
+   [expected]:54  [value]:54    OK
+   [expected]:324  [value]:324    OK
+   [expected]:m3_caution24  [value]:m3_caution24    OK
+   [expected]:1024  [value]:1024    OK
+   [expected]:24  [value]:24    OK
+   [expected]:name25  [value]:name25    OK
+   [expected]:menu_comment25  [value]:menu_comment25    OK
+   [expected]:caution25  [value]:caution25    OK
+   [expected]:photo25  [value]:photo25    OK
+   [expected]:1  [value]:1    OK
+   [expected]:0  [value]:0    OK
+   [expected]:m1_item25  [value]:m1_item25    OK
+   [expected]:35  [value]:35    OK
+   [expected]:125  [value]:125    OK
+   [expected]:m1_caution25  [value]:m1_caution25    OK
+   [expected]:1  [value]:1    OK
+   [expected]:m2_item25  [value]:m2_item25    OK
+   [expected]:45  [value]:45    OK
+   [expected]:225  [value]:225    OK
+   [expected]:m2_caution25  [value]:m2_caution25    OK
+   [expected]:2  [value]:2    OK
+   [expected]:m3_item25  [value]:m3_item25    OK
+   [expected]:55  [value]:55    OK
+   [expected]:325  [value]:325    OK
+   [expected]:m3_caution25  [value]:m3_caution25    OK
+   [expected]:1025  [value]:1025    OK
+   [expected]:25  [value]:25    OK
+   [expected]:name26  [value]:name26    OK
+   [expected]:menu_comment26  [value]:menu_comment26    OK
+   [expected]:caution26  [value]:caution26    OK
+   [expected]:photo26  [value]:photo26    OK
+   [expected]:1  [value]:1    OK
+   [expected]:0  [value]:0    OK
+   [expected]:m1_item26  [value]:m1_item26    OK
+   [expected]:36  [value]:36    OK
+   [expected]:126  [value]:126    OK
+   [expected]:m1_caution26  [value]:m1_caution26    OK
+   [expected]:1  [value]:1    OK
+   [expected]:m2_item26  [value]:m2_item26    OK
+   [expected]:46  [value]:46    OK
+   [expected]:226  [value]:226    OK
+   [expected]:m2_caution26  [value]:m2_caution26    OK
+   [expected]:2  [value]:2    OK
+   [expected]:m3_item26  [value]:m3_item26    OK
+   [expected]:56  [value]:56    OK
+   [expected]:326  [value]:326    OK
+   [expected]:m3_caution26  [value]:m3_caution26    OK
+   [expected]:1026  [value]:1026    OK
+   [expected]:26  [value]:26    OK
+   [expected]:name27  [value]:name27    OK
+   [expected]:menu_comment27  [value]:menu_comment27    OK
+   [expected]:caution27  [value]:caution27    OK
+   [expected]:photo27  [value]:photo27    OK
+   [expected]:1  [value]:1    OK
+   [expected]:0  [value]:0    OK
+   [expected]:m1_item27  [value]:m1_item27    OK
+   [expected]:37  [value]:37    OK
+   [expected]:127  [value]:127    OK
+   [expected]:m1_caution27  [value]:m1_caution27    OK
+   [expected]:1  [value]:1    OK
+   [expected]:m2_item27  [value]:m2_item27    OK
+   [expected]:47  [value]:47    OK
+   [expected]:227  [value]:227    OK
+   [expected]:m2_caution27  [value]:m2_caution27    OK
+   [expected]:2  [value]:2    OK
+   [expected]:m3_item27  [value]:m3_item27    OK
+   [expected]:57  [value]:57    OK
+   [expected]:327  [value]:327    OK
+   [expected]:m3_caution27  [value]:m3_caution27    OK
+   [expected]:1027  [value]:1027    OK
+   [expected]:27  [value]:27    OK
+   [expected]:name28  [value]:name28    OK
+   [expected]:menu_comment28  [value]:menu_comment28    OK
+   [expected]:caution28  [value]:caution28    OK
+   [expected]:photo28  [value]:photo28    OK
+   [expected]:1  [value]:1    OK
+   [expected]:0  [value]:0    OK
+   [expected]:m1_item28  [value]:m1_item28    OK
+   [expected]:38  [value]:38    OK
+   [expected]:128  [value]:128    OK
+   [expected]:m1_caution28  [value]:m1_caution28    OK
+   [expected]:1  [value]:1    OK
+   [expected]:m2_item28  [value]:m2_item28    OK
+   [expected]:48  [value]:48    OK
+   [expected]:228  [value]:228    OK
+   [expected]:m2_caution28  [value]:m2_caution28    OK
+   [expected]:2  [value]:2    OK
+   [expected]:m3_item28  [value]:m3_item28    OK
+   [expected]:58  [value]:58    OK
+   [expected]:328  [value]:328    OK
+   [expected]:m3_caution28  [value]:m3_caution28    OK
+   [expected]:1028  [value]:1028    OK
+   [expected]:28  [value]:28    OK
+   [expected]:name29  [value]:name29    OK
+   [expected]:menu_comment29  [value]:menu_comment29    OK
+   [expected]:caution29  [value]:caution29    OK
+   [expected]:photo29  [value]:photo29    OK
+   [expected]:1  [value]:1    OK
+   [expected]:0  [value]:0    OK
+   [expected]:m1_item29  [value]:m1_item29    OK
+   [expected]:39  [value]:39    OK
+   [expected]:129  [value]:129    OK
+   [expected]:m1_caution29  [value]:m1_caution29    OK
+   [expected]:1  [value]:1    OK
+   [expected]:m2_item29  [value]:m2_item29    OK
+   [expected]:49  [value]:49    OK
+   [expected]:229  [value]:229    OK
+   [expected]:m2_caution29  [value]:m2_caution29    OK
+   [expected]:2  [value]:2    OK
+   [expected]:m3_item29  [value]:m3_item29    OK
+   [expected]:59  [value]:59    OK
+   [expected]:329  [value]:329    OK
+   [expected]:m3_caution29  [value]:m3_caution29    OK
+   [expected]:1029  [value]:1029    OK
+   [expected]:29  [value]:29    OK
+   [expected]:name30  [value]:name30    OK
+   [expected]:menu_comment30  [value]:menu_comment30    OK
+   [expected]:caution30  [value]:caution30    OK
+   [expected]:photo30  [value]:photo30    OK
+   [expected]:1  [value]:1    OK
+   [expected]:0  [value]:0    OK
+   [expected]:m1_item30  [value]:m1_item30    OK
+   [expected]:40  [value]:40    OK
+   [expected]:130  [value]:130    OK
+   [expected]:m1_caution30  [value]:m1_caution30    OK
+   [expected]:1  [value]:1    OK
+   [expected]:m2_item30  [value]:m2_item30    OK
+   [expected]:50  [value]:50    OK
+   [expected]:230  [value]:230    OK
+   [expected]:m2_caution30  [value]:m2_caution30    OK
+   [expected]:2  [value]:2    OK
+   [expected]:m3_item30  [value]:m3_item30    OK
+   [expected]:60  [value]:60    OK
+   [expected]:330  [value]:330    OK
+   [expected]:m3_caution30  [value]:m3_caution30    OK
+   [expected]:1030  [value]:1030    OK
+
+
+
+test_fair_id_url();25/61
+  <id url=xxx> のurlがrestaurant.shop_tmpのdirectoryの値であること
+  idがテストテンポ番号であること
+i900507,1,1,1,1,0,0,0,0
+   [expected]:url_test  [value]:url_test    OK
+   [expected]:i900507  [value]:i900507    OK
+
+
+
+test_fair_updatedate();26/61
+  <update_date>が現在の時間であることを確認
+i900507,1,1,1,1,0,0,0,0
+   [expected]:test pass  [value]:test pass    OK
+
+
+
+test_fair_fairtab_no();27/61
+  <fairtab no=xx >のnoがbrandfair.FAIR_NOから1を引いた値であること
+i900507,1,1,1,1,0,0,0,0
+   [expected]:2  [value]:2    OK
+
+
+
+test_fair_fairtab_type();28/61
+  <fairtab type=xx >のtypeがbrandfair.FAIR_TYPE=0の時A  FAIR_TYPE=1の時Bであること
+i900507,1,1,1,1,0,0,0,0
+   [expected]:A  [value]:A    OK
+i900507,1,1,1,1,0,0,0,0
+   [expected]:B  [value]:B    OK
+
+
+
+test_fair_fairtab_title();29/61
+  <fairtab>の<title>がbrandfair.TITLEの値であること
+i900507,1,1,1,1,0,0,0,0
+   [expected]:title_test  [value]:title_test    OK
+
+
+
+test_fair_menutab_image();30/61
+  <image>がbrandfair.IMGの値であること
+  <image_b>がbrandfair.IMG_Bの値であること
+i900507,1,1,1,1,0,0,0,0
+   [expected]:img_test  [value]:img_test    OK
+   [expected]:img_b_test  [value]:img_b_test    OK
+
+
+
+test_fair_menutab_mainpr();31/61
+  <main_pr>がbrandfair.MAINPRの値であること
+i900507,1,1,1,1,0,0,0,0
+   [expected]:mainpr_test  [value]:mainpr_test    OK
+
+
+
+test_fair_menutab_fair_term();32/61
+  <fair_term>
+  <fair_start>がbrandfair.FAIR_STARTの値であること
+  <fair_end>がbrandfair.FAIR_ENDの値であること
+i900507,1,1,1,1,0,0,0,0
+   [expected]:08-01-01 00:00:00.000000  [value]:08-01-01 00:00:00.000000    OK
+   [expected]:09-12-31 00:00:00.000000  [value]:09-12-31 00:00:00.000000    OK
+
+
+
+test_fair_menutab_menu();33/61
+  <fair order=xxx type=xxx>
+  orderがbrandfair_menu.MENU_ORDERから１を引いた値であること
+  typeがbrandfair.MENU_TYPEの値であること
+i900507,1,1,1,1,0,0,0,0
+   [expected]:29  [value]:29    OK
+   [expected]:3  [value]:3    OK
+
+
+
+test_fair_fairtab_fair_type1();34/61
+  brandfair_menu.MENU_TYPE=1の場合<fair>の中に<fair>が出力される 
+i900507,1,1,1,1,0,0,0,0
+   [expected]:1  [value]:1    OK
+
+
+
+test_fair_fairtab_fair_type1_name();35/61
+  brandfair_menu.MENU_TYPE=1の場合
+  <fair>の中に<title>が存在し、brandfair_menu.NAMEの値であること
+i900507,1,1,1,1,0,0,0,0
+   [expected]:  [value]:    OK
+   [expected]:name_test  [value]:name_test    OK
+
+
+
+test_fair_fairtab_fair_type1_desc();36/61
+  brandfair_menu.MENU_TYPE=1の場合
+  <fair>の中に<desc>が存在し、brandfair_menu.MENU_COMMENTの値であること
+i900507,1,1,1,1,0,0,0,0
+   [expected]:  [value]:    OK
+   [expected]:menu_comment_test  [value]:menu_comment_test    OK
+
+
+
+test_fair_fairtab_fair_type1_caution();37/61
+  brandfair_menu.MENU_TYPE=1の場合
+  <coution>が、brandfair_menu.CAUTIONの値であること
+i900507,1,1,1,1,0,0,0,0
+   [expected]:caution_test  [value]:caution_test    OK
+
+
+
+test_fair_fairtab_fair_type1_image();38/61
+  brandfairmenu.MENU_TYPE=1の場合
+  <image url=xxx> urlがbrandifairmenu.PHOTOの値で 値は1であること
+i900507,1,1,1,1,0,0,0,0
+   [expected]:image_url_test  [value]:image_url_test    OK
+   [expected]:1  [value]:1    OK
+
+
+
+test_fair_fairtab_fair_type1_price_order1();39/61
+  brandfairmenu.MENU_TYPE=1の場合
+  <price order=0> 下記の値が入ること
+  <fair_item>  brandfair_menu.MENU1_ITEM
+  <fair_price1> brandfair_menu.MENU1_PRICE1
+  <fair_price2> brandfair_menu.MENU1_PRICE2
+  <fair_between> brandfair_menu.MENU1_FROM
+  <fair_caution> brandfair_menu.MENU1_CAUTION
+i900507,1,1,1,1,0,0,0,0
+   [expected]:0  [value]:0    OK
+   [expected]:m1_item  [value]:m1_item    OK
+   [expected]:11  [value]:11    OK
+   [expected]:12  [value]:12    OK
+   [expected]:1  [value]:1    OK
+   [expected]:m1_caution  [value]:m1_caution    OK
+
+
+
+test_fair_fairtab_fair_type1_price_order2();40/61
+  brandfairmenu.MENU_TYPE=2の場合
+  <price order=1> 下記の値が入ること
+  <fair_item>  brandfair_menu.MENU2_ITEM
+  <fair_price1> brandfair_menu.MENU2_PRICE1
+  <fair_price2> brandfair_menu.MENU2_PRICE2
+  <fair_between> brandfair_menu.MENU2_FROM
+  <fair_caution> brandfair_menu.MENU2_CAUTION
+i900507,1,1,1,1,0,0,0,0
+   [expected]:1  [value]:1    OK
+   [expected]:m2_item  [value]:m2_item    OK
+   [expected]:21  [value]:21    OK
+   [expected]:22  [value]:22    OK
+   [expected]:2  [value]:2    OK
+   [expected]:m2_caution  [value]:m2_caution    OK
+
+
+
+test_fair_faurtab_fair_type1_price_order3();41/61
+  brandfairmenu.MENU_TYPE=3の場合
+  <price order=1> 下記の値が入ること
+  <fair_item>  brandfair_menu.MENU3_ITEM
+  <fair_price1> brandfair_menu.MENU3_PRICE1
+  <fair_price2> brandfair_menu.MENU3_PRICE2
+  <fair_between> brandfair_menu.MENU3_FROM
+  <fair_caution> brandfair_menu.MENU3_CAUTION
+i900507,1,1,1,1,0,0,0,0
+   [expected]:2  [value]:2    OK
+   [expected]:m3_item  [value]:m3_item    OK
+   [expected]:31  [value]:31    OK
+   [expected]:32  [value]:32    OK
+   [expected]:3  [value]:3    OK
+   [expected]:m3_caution  [value]:m3_caution    OK
+
+
+
+test_fair_fairtab_fair_type1_calorie();42/61
+  brandfair_menu.MENU_TYPE=1の場合
+  <calorie>がbrandmenu.CALORIEの値であること
+i900507,1,1,1,1,0,0,0,0
+   [expected]:234  [value]:234    OK
+
+
+
+test_fair_fairtab_fair_type2();43/61
+  brandfair_menu.MENU_TYPE=2の場合
+  <menu>の中に<title>のみが出力されること
+  <title>がbrandfair_menu.NAMEの値であること 
+i900507,1,1,1,1,0,0,0,0
+   [expected]:1  [value]:1    OK
+   [expected]:name_test  [value]:name_test    OK
+
+
+
+test_fair_fairtab_fair_type3();44/61
+  brandfair_menu.MENU_TYPE=3の場合
+  <menu>の中に<desc>のみが出力されること
+  <desc>がbrandfair_menu.NAMEの値であること 
+i900507,1,1,1,1,0,0,0,0
+   [expected]:1  [value]:1    OK
+   [expected]:name_test  [value]:name_test    OK
+
+
+
+test_fair_fairtab_many();45/61
+  <fairtab>のnoが0から2の場合にfairtabが複数出力されること
+  
+i900507,1,1,1,1,0,0,0,0
+   [expected]:0  [value]:0    OK
+   [expected]:title1  [value]:title1    OK
+   [expected]:img1  [value]:img1    OK
+   [expected]:img_b1  [value]:img_b1    OK
+   [expected]:mainpr1  [value]:mainpr1    OK
+   [expected]:subpr1  [value]:subpr1    OK
+   [expected]:08-01-01 00:00:00.000000  [value]:08-01-01 00:00:00.000000    OK
+   [expected]:09-12-01 00:00:00.000000  [value]:09-12-01 00:00:00.000000    OK
+   [expected]:1  [value]:1    OK
+   [expected]:title2  [value]:title2    OK
+   [expected]:img2  [value]:img2    OK
+   [expected]:img_b2  [value]:img_b2    OK
+   [expected]:mainpr2  [value]:mainpr2    OK
+   [expected]:subpr2  [value]:subpr2    OK
+   [expected]:08-01-02 00:00:00.000000  [value]:08-01-02 00:00:00.000000    OK
+   [expected]:09-12-02 00:00:00.000000  [value]:09-12-02 00:00:00.000000    OK
+   [expected]:2  [value]:2    OK
+   [expected]:title3  [value]:title3    OK
+   [expected]:img3  [value]:img3    OK
+   [expected]:img_b3  [value]:img_b3    OK
+   [expected]:mainpr3  [value]:mainpr3    OK
+   [expected]:subpr3  [value]:subpr3    OK
+   [expected]:08-01-03 00:00:00.000000  [value]:08-01-03 00:00:00.000000    OK
+   [expected]:09-12-03 00:00:00.000000  [value]:09-12-03 00:00:00.000000    OK
+
+
+
+test_fair_fair_many();46/61
+  <fair>のorderが0から29の場合にfairが複数出力されること
+  
+i900507,1,1,1,1,0,0,0,0
+   [expected]:0  [value]:0    OK
+   [expected]:name1  [value]:name1    OK
+   [expected]:menu_comment1  [value]:menu_comment1    OK
+   [expected]:caution1  [value]:caution1    OK
+   [expected]:photo1  [value]:photo1    OK
+   [expected]:1  [value]:1    OK
+   [expected]:0  [value]:0    OK
+   [expected]:m1_item1  [value]:m1_item1    OK
+   [expected]:11  [value]:11    OK
+   [expected]:101  [value]:101    OK
+   [expected]:m1_caution1  [value]:m1_caution1    OK
+   [expected]:1  [value]:1    OK
+   [expected]:m2_item1  [value]:m2_item1    OK
+   [expected]:21  [value]:21    OK
+   [expected]:201  [value]:201    OK
+   [expected]:m2_caution1  [value]:m2_caution1    OK
+   [expected]:2  [value]:2    OK
+   [expected]:m3_item1  [value]:m3_item1    OK
+   [expected]:31  [value]:31    OK
+   [expected]:301  [value]:301    OK
+   [expected]:m3_caution1  [value]:m3_caution1    OK
+   [expected]:1001  [value]:1001    OK
+   [expected]:1  [value]:1    OK
+   [expected]:2  [value]:2    OK
+   [expected]:3  [value]:3    OK
+   [expected]:4  [value]:4    OK
+   [expected]:5  [value]:5    OK
+   [expected]:6  [value]:6    OK
+   [expected]:7  [value]:7    OK
+   [expected]:8  [value]:8    OK
+   [expected]:9  [value]:9    OK
+   [expected]:10  [value]:10    OK
+   [expected]:11  [value]:11    OK
+   [expected]:12  [value]:12    OK
+   [expected]:13  [value]:13    OK
+   [expected]:14  [value]:14    OK
+   [expected]:15  [value]:15    OK
+   [expected]:16  [value]:16    OK
+   [expected]:17  [value]:17    OK
+   [expected]:18  [value]:18    OK
+   [expected]:19  [value]:19    OK
+   [expected]:20  [value]:20    OK
+   [expected]:21  [value]:21    OK
+   [expected]:22  [value]:22    OK
+   [expected]:23  [value]:23    OK
+   [expected]:24  [value]:24    OK
+   [expected]:25  [value]:25    OK
+   [expected]:26  [value]:26    OK
+   [expected]:27  [value]:27    OK
+   [expected]:28  [value]:28    OK
+   [expected]:29  [value]:29    OK
+   [expected]:name30  [value]:name30    OK
+   [expected]:menu_comment30  [value]:menu_comment30    OK
+   [expected]:caution30  [value]:caution30    OK
+   [expected]:photo30  [value]:photo30    OK
+   [expected]:1  [value]:1    OK
+   [expected]:0  [value]:0    OK
+   [expected]:m1_item30  [value]:m1_item30    OK
+   [expected]:40  [value]:40    OK
+   [expected]:130  [value]:130    OK
+   [expected]:m1_caution30  [value]:m1_caution30    OK
+   [expected]:1  [value]:1    OK
+   [expected]:m2_item30  [value]:m2_item30    OK
+   [expected]:50  [value]:50    OK
+   [expected]:230  [value]:230    OK
+   [expected]:m2_caution30  [value]:m2_caution30    OK
+   [expected]:2  [value]:2    OK
+   [expected]:m3_item30  [value]:m3_item30    OK
+   [expected]:60  [value]:60    OK
+   [expected]:330  [value]:330    OK
+   [expected]:m3_caution30  [value]:m3_caution30    OK
+   [expected]:1030  [value]:1030    OK
+
+
+
+test_rest_brand_id();47/61
+  <brand>の<brand_id>がbrand.BRANDIDの値であること
+i900507,1,1,1,1,0,0,0,0
+   [expected]:2027  [value]:2027    OK
+
+
+
+test_rest_brand_name();48/61
+  <brand>の<brand_name>がbrand.NAMEの値であること
+i900507,1,1,1,1,0,0,0,0
+   [expected]:name_test  [value]:name_test    OK
+
+
+
+test_rest_brand_kana();49/61
+  <brand>の<brand_kana>がbrand.KANAの値であること
+i900507,1,1,1,1,0,0,0,0
+   [expected]:カナテスト  [value]:カナテスト    OK
+
+
+
+test_rest_brand_menu_f();50/61
+  <brand_flag>の<menu_f>がbrand_info.MENU_STATUSの値であること
+i900507,1,1,1,1,0,0,0,0
+   [expected]:1  [value]:1    OK
+
+
+
+test_rest_brand_fair_f_all0();51/61
+  <brand_flag>の<fair_f>は下記条件で0であること
+  brand_info.FAIR1_STASUS:0
+  brand_info.FAIR2_STASUS:0
+  brand_info.FAIR3_STASUS:0
+i900507,1,1,1,1,0,0,0,0
+   [expected]:0  [value]:0    OK
+
+
+
+test_rest_brand_fair_f_fair1_1();52/61
+  <brand_flag>の<fair_f>は下記条件で1であること
+  brand_info.FAIR1_STASUS:1
+  brand_info.FAIR2_STASUS:0
+  brand_info.FAIR3_STASUS:0
+i900507,1,1,1,1,0,0,0,0
+   [expected]:1  [value]:1    OK
+
+
+
+test_rest_brand_fair_f_fair2_1();53/61
+  <brand_flag>の<fair_f>は下記条件で1であること
+  brand_info.FAIR1_STASUS:0
+  brand_info.FAIR2_STASUS:1
+  brand_info.FAIR3_STASUS:0
+i900507,1,1,1,1,0,0,0,0
+   [expected]:1  [value]:1    OK
+
+
+
+test_rest_brand_fair_f_fair3_1();54/61
+  <brand_flag>の<fair_f>は下記条件で1であること
+  brand_info.FAIR1_STASUS:0
+  brand_info.FAIR2_STASUS:0
+  brand_info.FAIR3_STASUS:1
+i900507,1,1,1,1,0,0,0,0
+   [expected]:1  [value]:1    OK
+
+
+
+test_rest_brand_coupon_f();55/61
+  <brand_flag>の<coupon_f>はbrand_info.COUPON_STATUSの値であること
+i900507,1,1,1,1,0,0,0,0
+   [expected]:1  [value]:1    OK
+
+
+
+test_rest_brand_coupons_couponno();56/61
+  <coupons>の<coupon no=xx>
+  no=xx はbrandcouponpage.COUPON_NOの値であること
+i900507,1,1,1,1,0,0,0,0
+   [expected]:2  [value]:2    OK
+
+
+
+test_rest_brand_coupons_startend_date();57/61
+  <coupons>の<coupon>
+  <start_date> はbrandcouponpage.COUPON_STARTの値であること
+  <end_date>   はbrandcouponpage.COUPON_ENDの値であること
+i900507,1,1,1,1,0,0,0,0
+   [expected]:08-01-01 00:00:00.000000  [value]:08-01-01 00:00:00.000000    OK
+   [expected]:08-12-31 00:00:00.000000  [value]:08-12-31 00:00:00.000000    OK
+
+
+
+test_rest_brand_coupons_content();58/61
+  <coupons>の<coupon>
+  <content order="0"> はbrandcouponpage.CONTENTS1の値であること
+  <content order="1"> はbrandcouponpage.CONTENTS2の値であること
+  <content order="2"> はbrandcouponpage.CONTENTS3の値であること
+i900507,1,1,1,1,0,0,0,0
+   [expected]:0  [value]:0    OK
+   [expected]:contents1  [value]:contents1    OK
+   [expected]:1  [value]:1    OK
+   [expected]:contents2  [value]:contents2    OK
+   [expected]:2  [value]:2    OK
+   [expected]:contents3  [value]:contents3    OK
+
+
+
+test_rest_brand_coupons_caution();59/61
+  <coupons>の<coupon>
+  <caution order="0"> はbrandcouponpage.CAUTION1の値であること
+  <caution order="1"> はbrandcouponpage.CAUTION2の値であること
+  <caution order="2"> はbrandcouponpage.CAUTION3の値であること
+  <caution order="3"> はbrandcouponpage.CAUTION4の値であること
+  <caution order="4"> はbrandcouponpage.CAUTION5の値であること
+i900507,1,1,1,1,0,0,0,0
+   [expected]:0  [value]:0    OK
+   [expected]:caution1  [value]:caution1    OK
+   [expected]:1  [value]:1    OK
+   [expected]:caution2  [value]:caution2    OK
+   [expected]:2  [value]:2    OK
+   [expected]:caution3  [value]:caution3    OK
+   [expected]:3  [value]:3    OK
+   [expected]:caution4  [value]:caution4    OK
+   [expected]:4  [value]:4    OK
+   [expected]:caution5  [value]:caution5    OK
+
+
+
+test_rest_brand_coupons_coupontext();60/61
+  <coupons>の<coupon>
+  <coupontext> はbrandcouponpage.CONTENT1～3をスペース区切りにした値であること
+i900507,1,1,1,1,0,0,0,0
+   [expected]:contents1 contents2 contents3  [value]:contents1 contents2 contents3    OK
+
+
+
+test_rest_brand_coupons_many_coupon();61/61
+  <coupons>の<coupon>が複数ある場合
+  該当するCOUPON_NOのレコードがそれぞれのタグの値であること
+i900507,1,1,1,1,0,0,0,0
+   [expected]:1  [value]:1    OK
+   [expected]:08-01-01 00:00:00.000000  [value]:08-01-01 00:00:00.000000    OK
+   [expected]:08-12-01 00:00:00.000000  [value]:08-12-01 00:00:00.000000    OK
+   [expected]:0  [value]:0    OK
+   [expected]:contents1-1  [value]:contents1-1    OK
+   [expected]:1  [value]:1    OK
+   [expected]:contents2-1  [value]:contents2-1    OK
+   [expected]:2  [value]:2    OK
+   [expected]:contents3-1  [value]:contents3-1    OK
+   [expected]:0  [value]:0    OK
+   [expected]:caution1-1  [value]:caution1-1    OK
+   [expected]:1  [value]:1    OK
+   [expected]:caution2-1  [value]:caution2-1    OK
+   [expected]:2  [value]:2    OK
+   [expected]:caution3-1  [value]:caution3-1    OK
+   [expected]:3  [value]:3    OK
+   [expected]:caution4-1  [value]:caution4-1    OK
+   [expected]:4  [value]:4    OK
+   [expected]:caution5-1  [value]:caution5-1    OK
+   [expected]:1  [value]:1    OK
+   [expected]:contents1-1 contents2-1 contents3-1  [value]:contents1-1 contents2-1 contents3-1    OK
+   [expected]:2  [value]:2    OK
+   [expected]:08-01-02 00:00:00.000000  [value]:08-01-02 00:00:00.000000    OK
+   [expected]:08-12-02 00:00:00.000000  [value]:08-12-02 00:00:00.000000    OK
+   [expected]:0  [value]:0    OK
+   [expected]:contents1-2  [value]:contents1-2    OK
+   [expected]:1  [value]:1    OK
+   [expected]:contents2-2  [value]:contents2-2    OK
+   [expected]:2  [value]:2    OK
+   [expected]:contents3-2  [value]:contents3-2    OK
+   [expected]:0  [value]:0    OK
+   [expected]:caution1-2  [value]:caution1-2    OK
+   [expected]:1  [value]:1    OK
+   [expected]:caution2-2  [value]:caution2-2    OK
+   [expected]:2  [value]:2    OK
+   [expected]:caution3-2  [value]:caution3-2    OK
+   [expected]:3  [value]:3    OK
+   [expected]:caution4-2  [value]:caution4-2    OK
+   [expected]:4  [value]:4    OK
+   [expected]:caution5-2  [value]:caution5-2    OK
+   [expected]:2  [value]:2    OK
+   [expected]:contents1-2 contents2-2 contents3-2  [value]:contents1-2 contents2-2 contents3-2    OK
+   [expected]:3  [value]:3    OK
+   [expected]:08-01-03 00:00:00.000000  [value]:08-01-03 00:00:00.000000    OK
+   [expected]:08-12-03 00:00:00.000000  [value]:08-12-03 00:00:00.000000    OK
+   [expected]:0  [value]:0    OK
+   [expected]:contents1-3  [value]:contents1-3    OK
+   [expected]:1  [value]:1    OK
+   [expected]:contents2-3  [value]:contents2-3    OK
+   [expected]:2  [value]:2    OK
+   [expected]:contents3-3  [value]:contents3-3    OK
+   [expected]:0  [value]:0    OK
+   [expected]:caution1-3  [value]:caution1-3    OK
+   [expected]:1  [value]:1    OK
+   [expected]:caution2-3  [value]:caution2-3    OK
+   [expected]:2  [value]:2    OK
+   [expected]:caution3-3  [value]:caution3-3    OK
+   [expected]:3  [value]:3    OK
+   [expected]:caution4-3  [value]:caution4-3    OK
+   [expected]:4  [value]:4    OK
+   [expected]:caution5-3  [value]:caution5-3    OK
+   [expected]:3  [value]:3    OK
+   [expected]:contents1-3 contents2-3 contents3-3  [value]:contents1-3 contents2-3 contents3-3    OK
+
+=======  TEST END  (OK:61 NG:0)  =======

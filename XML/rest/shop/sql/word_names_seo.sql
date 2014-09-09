@@ -1,0 +1,9 @@
+SELECT
+ WID,
+ LANG,
+ NAME,
+ REGISTDATE,
+ UPDATEDATE
+ FROM common.word_names
+ WHERE ((@WHERE) or (  SUBSTR(WID,  1,  5) = 'RSKWD'  or  SUBSTR(WID,  1,  5) = 'RSKST'  ))
+ and LANG in('JP','ALIASJP1','ALIASEN1')

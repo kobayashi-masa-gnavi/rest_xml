@@ -1,0 +1,67 @@
+<?php
+//***************************************************************************************//
+//●タグそのものの独自実装のプログラムについて                                           //
+//      XMLTree.class.phpのクラス内部関数tag_sp_logicでそのまま使用されるＰＨＰです      //
+//      ＸＭＬロードマップの独自実装名でタグに付けた名前を                               //
+//      そのままファイル名にし、$logic_name とファイル名を比較して通してください         //
+//      使用できる変数は以下の通りです                                                   //
+//          $source                     （現在のタグポジションのデータ）                 //
+//          $logic_name                 （ロジックの名前）                               //
+//          $tab                        （現在のクラスの階層スペース）                   //
+//          と、XMLツリークラスの内部変数です                                            //
+//          ($this -> database や $this -> tag など）                                    //
+//                                                                                       //
+//***************************************************************************************//
+if($logic_name == 'UPPER_PR_F_FLAG'){
+	
+	$ID = $source['ID'];
+	
+	$SVF016 = 0;
+	$shop_word = $this -> database['shop_word'][$ID];
+	
+	if(!empty($shop_word)){
+		for($i = 0; $i < count($shop_word); $i++){
+			
+			if($shop_word[$i]['WID'] == 'SVF016' && $shop_word[$i]['STATE'] == 'A'){
+				$SVF016 = 1;
+			}
+		}
+	}
+	
+	$pr_start_date = $this -> database['pr_banner_0'][$ID][0]['START_DATE'];
+	$pr_end_date = $this -> database['pr_banner_0'][$ID][0]['END_DATE'];
+	$active_pr = 0;
+	
+	if(!empty($pr_start_date) && !empty($pr_end_date)){
+		
+		$start_year = substr($pr_start_date, 0, 4);
+		$start_month = substr($pr_start_date, 5, 2);
+		$start_day  = substr($pr_start_date, 8, 2);
+		$start_hour = substr($pr_start_date, 11, 2);
+		$start_minute = substr($pr_start_date, 14, 2);
+		$start_second = substr($pr_start_date, 17, 2);
+		
+		$start_date = $start_year . $start_month . $start_day . $start_hour . $start_minute . $start_second;
+		
+		$end_year = substr($pr_end_date, 0, 4);
+		$end_month = substr($pr_end_date, 5, 2);
+		$end_day  = substr($pr_end_date, 8, 2);
+		$end_hour = substr($pr_end_date, 11, 2);
+		$end_minute = substr($pr_end_date, 14, 2);
+		$end_second = substr($pr_end_date, 17, 2);
+		
+		$end_date = $end_year . $end_month . $end_day . $end_hour . $end_minute . $end_second;
+		
+		
+		if(($start_date <= date("YmdHis", time())) && ($end_date >= date("YmdHis", time()))){
+			$active_pr = 1;
+		}
+		
+	}
+	
+	
+	if($SVF016 == 1){
+		$value = $tab . "<upper_pr_f>1</upper_pr_f>\n";
+	}
+}
+?>
