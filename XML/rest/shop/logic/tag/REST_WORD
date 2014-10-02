@@ -276,6 +276,7 @@ if($logic_name == 'REST_WORD'){
 	
 	//20070402 CLT006を消す仕様追加
 	$new_mark_date = $this -> database[$use_shop][$ID][0]['NEW_MARK_LIMIT'];
+	$site_update_date = $this -> database[$use_shop][$ID][0]['SITEUPDATE'];
 	
 	$new_mark_date_string = '';
 	$cmp28day = '';
@@ -290,8 +291,11 @@ if($logic_name == 'REST_WORD'){
 		$date_second = substr($new_mark_date, 17, 2);
 		
 		$new_m_date = mktime($date_hour, $date_minute, $date_second, $date_month, $date_day, $date_year);
-		
-		$cmp28day = strtotime("-28 day", $new_m_date);
+		if($site_update_date >= '2014-09-01 00:00:00'){
+    		$cmp28day = strtotime("-31 day", $new_m_date);
+        }else{
+    		$cmp28day = strtotime("-28 day", $new_m_date);
+    	}
 	
 	}
 	
