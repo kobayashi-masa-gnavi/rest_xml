@@ -1,0 +1,175 @@
+<?php
+//***************************************************************************************//
+//●タグそのものの独自実装のプログラムについて                                           //
+//      XMLTree.class.phpのクラス内部関数tag_sp_logicでそのまま使用されるＰＨＰです      //
+//      ＸＭＬロードマップの独自実装名でタグに付けた名前を                               //
+//      そのままファイル名にし、$logic_name とファイル名を比較して通してください         //
+//      使用できる変数は以下の通りです                                                   //
+//          $source                     （現在のタグポジションのデータ）                 //
+//          $logic_name                 （ロジックの名前）                               //
+//          $tab                        （現在のクラスの階層スペース）                   //
+//          と、XMLツリークラスの内部変数です                                            //
+//          ($this -> database や $this -> tag など）                                    //
+//                                                                                       //
+//***************************************************************************************//
+if($logic_name == 'SHOUBUN_REST_WORD'){
+	
+	$line = "";
+	$STA017 = 0;
+	$SVF02601 = 0;
+	$SVF005 = 0;
+	$non_CLT006 = 0;
+	
+	$ID = $source['ID'];
+	$shop_all = $this -> database['word_all'][$ID];
+	
+	
+	//shopかshop_tmpかどちらかを使うかの指定
+	//20070402 CLT006を消す仕様追加の一部
+	$use_shop = "";
+	$svf063_f = 0;
+	$svf06301_f = 0;
+	$clt006_f = 0;
+	$clt017_f = 0;
+	$clt007_f = 0;
+	$clt001_f = 0;
+	$shop_word = $this -> database['shop_word'][$ID];
+	
+	if(!empty($shop_word)){
+		for($i = 0; $i < count($shop_word); $i++){
+			
+			if($shop_word[$i]['WID'] == 'SVF063' && $shop_word[$i]['STATE'] == 'A'){
+				$svf063_f = 1;
+			}
+			if($shop_word[$i]['WID'] == 'SVF06301' && $shop_word[$i]['STATE'] == 'A'){
+				$svf06301_f = 1;
+			}
+			if($shop_word[$i]['WID'] == 'CLT017' && $shop_word[$i]['STATE'] == 'A'){
+				$clt017_f = 1;
+			}	
+			if($shop_word[$i]['WID'] == 'CLT006' && $shop_word[$i]['STATE'] == 'A'){
+				$clt006_f = 1;
+			}
+			if($shop_word[$i]['WID'] == 'CLT007' && $shop_word[$i]['STATE'] == 'A'){
+				$clt007_f = 1;
+			}
+			if($shop_word[$i]['WID'] == 'CLT001' && $shop_word[$i]['STATE'] == 'A'){
+				$clt001_f = 1;
+			}
+		}
+	}
+	
+	if($clt007_f == 1){
+		$clt017_f = 0;
+	}
+	
+	if(($svf063_f == 1 || $svf06301_f == 1) && $clt006_f == 0 && $clt017_f == 0){
+		$use_shop = "shop_tmp";
+	} else {
+		$use_shop = "shop";
+	}
+	
+	//20070402 CLT006を消す仕様追加
+	$new_mark_date = $this -> database[$use_shop][$ID][0]['NEW_MARK_LIMIT'];
+	
+	$new_mark_date_string = '';
+	$cmp28day = '';
+	
+	if(!empty($new_mark_date)){
+		
+		$date_year = substr($new_mark_date, 0, 4);
+		$date_month = substr($new_mark_date, 5, 2);
+		$date_day  = substr($new_mark_date, 8, 2);
+		$date_hour = substr($new_mark_date, 11, 2);
+		$date_minute = substr($new_mark_date, 14, 2);
+		$date_second = substr($new_mark_date, 17, 2);
+		
+		$new_m_date = mktime($date_hour, $date_minute, $date_second, $date_month, $date_day, $date_year);
+		
+		$cmp28day = strtotime("-28 day", $new_m_date);
+	
+	}
+	
+	$delete_date = $this -> database['shop_tmp'][$ID][0]['DELETEDATE'];
+	
+	//昭文社はdelete dateの条件ははずす
+	//if(date("YmdHis", $cmp28day) > date("YmdHis", time()) || !empty($delete_date)){
+	if(date("YmdHis", $cmp28day) > date("YmdHis", time())){
+		$non_CLT006 = 1;
+	}
+	
+	
+	if(!empty($shop_all)){
+		for($i = 0; $i < count($shop_all); $i++){
+			if(strlen($shop_all[$i]['WID']) < 30 && 
+			   !preg_match("/^EQX([0]+)$/", $shop_all[$i]['WID']) &&
+			   !preg_match("/^SVF005$/", $shop_all[$i]['WID']) &&
+			   !preg_match("/^CLT001$/", $shop_all[$i]['WID']) &&
+			   !preg_match("/^EQP([0]+)$/", $shop_all[$i]['WID']) &&
+			   !preg_match("/^SLP([0]+)$/", $shop_all[$i]['WID']) &&
+			   !preg_match("/^LCT([0]+)$/", $shop_all[$i]['WID']) &&
+			   !preg_match("/^CTG([0]+)$/", $shop_all[$i]['WID']) &&
+			   !preg_match("/^TEDB([0]+)$/", $shop_all[$i]['WID']) &&
+			   !preg_match("/^ENSEN([0]+)$/", $shop_all[$i]['WID']) &&
+			   !preg_match("/^RWC([0]+)$/", $shop_all[$i]['WID']) &&
+			   !preg_match("/^EQD[0-9]{2}000$/", $shop_all[$i]['WID']) &&
+			   !preg_match("/^NIK[0-9]{2}00$/", $shop_all[$i]['WID']) &&
+			   (preg_match("/^EQP03000$/", $shop_all[$i]['WID']) || preg_match("/^EQP18000$/", $shop_all[$i]['WID']) || !preg_match("/^EQP[0-9]{2}000$/", $shop_all[$i]['WID'])) ){
+				
+				//20070402 CLT006を消す仕様追加
+				if(!($non_CLT006 == 1 && $shop_all[$i]['WID'] == 'CLT006')){
+					$words[$shop_all[$i]['WID']] = 1;
+				}
+			}
+			if(preg_match("/^STA017$/", $shop_all[$i]['WID'])){
+				$STA017 = 1;
+			}
+			if(preg_match("/^SVF02601$/", $shop_all[$i]['WID'])){
+				$SVF02601 = 1;
+			}
+			if(preg_match("/^SVF005$/", $shop_all[$i]['WID'])){
+				$SVF005 = 1;
+			}
+		}
+	}
+	
+	if($SVF005 == 1 && ($SVF02601 == 1 || $STA017 == 1)){
+		$words['SVF005'] = 1;
+	}
+	if($clt001_f == 1){
+		$words['CLT001'] = 1;
+	}
+	
+	$rf_word = $this -> database['aggregation_all'][$source['ID']];
+	
+	if(!empty($rf_word)){
+		for($i = 0; $i < count($rf_word); $i++){
+			
+			if(!(preg_match("/^OCTG([0-9]+)$/", $rf_word[$i]['WID']) && 
+			   !preg_match("/^OCTG([0-9]+)00$/", $rf_word[$i]['WID'])) && 
+			   !preg_match("/^RF([A-Z]+)([0]*)00$/", $rf_word[$i]['WID'])){
+			   
+				$words[$rf_word[$i]['WID']] = 1;	
+			}
+			
+		}
+	}
+	
+	
+	foreach($words as $keyword => $flag){
+		if($flag == 1 && trim($keyword) != ""){
+			$line .= $keyword . " ";
+		}
+	}
+	
+	if(!($line == "")){
+		$line = $this -> e($line);
+		$value = $tab . "<" . $this -> name . "> " . $line . "</" . $this -> name . ">\n";
+	} else {
+		$value = $tab . "<" . $this -> name . "/>\n";
+	}
+	
+	
+}
+
+?>

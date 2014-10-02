@@ -1,0 +1,47 @@
+<?php
+//***************************************************************************************//
+//●タグそのものの独自実装のプログラムについて                                           //
+//      XMLTree.class.phpのクラス内部関数tag_sp_logicでそのまま使用されるＰＨＰです      //
+//      ＸＭＬロードマップの独自実装名でタグに付けた名前を                               //
+//      そのままファイル名にし、$logic_name とファイル名を比較して通してください         //
+//      使用できる変数は以下の通りです                                                   //
+//          $source                     （現在のタグポジションのデータ）                 //
+//          $logic_name                 （ロジックの名前）                               //
+//          $tab                        （現在のクラスの階層スペース）                   //
+//          と、XMLツリークラスの内部変数です                                            //
+//          ($this -> database や $this -> tag など）                                    //
+//                                                                                       //
+//***************************************************************************************//
+if($logic_name == 'ADDRESS_ALL'){
+	
+	$line = "";
+	$ID = $source['ID'];
+	
+	$use_shop = "";
+
+	$shop_word = $this -> database['shop_word'][$ID];
+	
+	//2011.11 判定条件が変わったのを機に関数化
+	if(true == $this->is_shop_tmp_use($shop_word)){
+		$use_shop = "shop_tmp";
+	} else {
+		$use_shop = "shop";
+	}
+	
+	$shop_address = $this -> database[$use_shop][$ID];
+	
+	$line .= (empty($shop_address[0]['ZIP']) ? "" : "〒" . $shop_address[0]['ZIP'] . " ");
+	$line .= (empty($shop_address[0]['ADDRESS1']) ? "" : $shop_address[0]['ADDRESS1'] . " ");
+	$line .= (empty($shop_address[0]['ADDRESS2']) ? "" : $shop_address[0]['ADDRESS2'] . " ");
+	
+	$line = preg_replace("/ $/" , "" , $line);
+	
+	if(!($line == "")){
+		$line = $this -> e($line);
+		$value = $tab . "<" . $this -> tag . ">" . $line . "</" . $this -> tag . ">\n";
+	} else {
+	$value = $tab . "<" . $this -> tag . "/>\n";
+	}
+}
+
+?>

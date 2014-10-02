@@ -1,0 +1,36 @@
+<?php
+//***************************************************************************************//
+//●値の独自実装のプログラムについて                                                     //
+//      XMLTree.class.phpのクラス内部関数sp_replaceでそのまま使用されるＰＨＰです        //
+//      ＸＭＬロードマップの独自実装名で値に付けた名前を                                 //
+//      そのままファイル名にし、$this -> keyvalue[$i]['sp_logic']                        //
+//      とファイル名を比較して通してください                                             //
+//      使用できる変数は以下の通りです                                                   //
+//          $value                     （変換前の値）                                    //
+//          $i                         （現在のkeyvalueの位置）                          //
+//                                                                                       //
+//          と、XMLツリークラスの内部変数です                                            //
+//          ($this -> database や $this -> tag など）                                    //
+//          return は $value値                                                           //
+//***************************************************************************************//
+if($this -> keyvalue[$i]['sp_logic'] == 'BUD_NIGHT_CODE'){
+	$valuec = $value;
+	if(!($valuec == '')){
+		if(intval($value) <= 4000){
+			$value = 'BDT03001';
+		} else if (intval($value) > 4000 && intval($value) <= 5000){
+			$value = 'BDT03001';
+		} else if (intval($value) > 5000 && intval($value) <= 7000){
+			$value = 'BDT03002';
+		} else if (intval($value) > 7000 && intval($value) <= 10000){
+			$value = 'BDT03003';
+		} else if (intval($value) > 10000 && intval($value) <= 20000){
+			$value = 'BDT03004';
+		} else if (intval($value) > 20000 && intval($value) <= 30000){
+			$value = 'BDT03005';
+		} else if (intval($value) > 30000){
+			$value = 'BDT03006';
+		}
+	}
+}
+?>

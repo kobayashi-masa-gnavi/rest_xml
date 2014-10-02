@@ -1,0 +1,9 @@
+項目名,XMLタグ見本,備考,ＤＢポジション（見本）,XMLタグ,タグアトリビュート,タグバリュー,システム内名称,親名称,取得ＤＢ名,取得時検索ＤＢKey,使用カラム名,必須,複数回,正規表現,タグ内必須,ＯＲＤＥＲ補正,現在の時刻変換,独自実装ナンバー
+,<response>,,,response,,,response,root,,,,●,,,,,,
+,    <category_s>,,,category_s,,,category_s,response,category_s_data,ID,,●,●,,●,,,
+,        <category_s_code>xxxxxx</category_s_code>,,,category_s_code,,&CODE,category_s_code,category_s,,,,●,,,,,,
+,,,,,,,&CODE,category_s_code,,,WID,●,,,,,,
+,        <category_s_name>xxxxxx</category_s_name>,,,category_s_name,,&NAME,category_s_name,category_s,,,,●,,,,,,
+,,,,,,,&NAME,category_s_name,,,NAME,●,,,,,,
+,        <category_l_code>xxxxxx</category_l_code>,,,category_l_code,,&CODE,category_l_code,category_s,,,,●,,,,,,
+,,,,,,,&CODE,category_l_code,,,PID,●,,,,,,

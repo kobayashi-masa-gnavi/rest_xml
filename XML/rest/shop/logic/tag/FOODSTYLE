@@ -1,0 +1,73 @@
+<?php
+//***************************************************************************************//
+//●タグそのものの独自実装のプログラムについて                                           //
+//      XMLTree.class.phpのクラス内部関数tag_sp_logicでそのまま使用されるＰＨＰです      //
+//      ＸＭＬロードマップの独自実装名でタグに付けた名前を                               //
+//      そのままファイル名にし、$logic_name とファイル名を比較して通してください         //
+//      使用できる変数は以下の通りです                                                   //
+//          $source                     （現在のタグポジションのデータ）                 //
+//          $logic_name                 （ロジックの名前）                               //
+//          $tab                        （現在のクラスの階層スペース）                   //
+//          と、XMLツリークラスの内部変数です                                            //
+//          ($this -> database や $this -> tag など）                                    //
+//                                                                                       //
+//***************************************************************************************//
+if($logic_name == 'FOODSTYLE'){
+    $ID = $source['ID'];
+    $word_seo      = $this->database['word_seo_foodstyle'][$ID];
+	$wn_seo        = $this->database['word_names_seo_foodstyle'];
+	$wn_seo_l      = $this->database['word_names_seo_foodstyle_l'];
+    
+    $order = 0;
+    
+    $value_l = "";
+    $value_s = "";
+    $already_set = array();
+	foreach($word_seo as $seo){
+		if(preg_match("/^RSFST/",$seo["AID"]) && (preg_match("/^BDG/",$seo["WID"]))){
+			//重複させない
+			if($already_set[$seo["AID"]]){
+				continue;
+			}
+			//L
+			$name_l_jp       = $wn_seo_l[$seo["PID"].'~'.'JP'][0]["NAME"];
+			$name_l_alias_jp = $wn_seo_l[$seo["PID"].'~'.'ALIASJP1'][0]["NAME"];
+			$name_l_alias_en = $wn_seo_l[$seo["PID"].'~'.'ALIASEN1'][0]["NAME"];
+			$value_l .= $tab.$tab."<foodstyle_l order=\"".$order."\" ";
+			$value_l .= "code=\"".$seo["PID"]."\""  .  " alias_jp=\"".$name_l_alias_jp."\""  .  " alias_en=\"".$name_l_alias_en."\""  .  ">".$name_l_jp;
+			$value_l .= "</foodstyle_l>\n";
+			//S
+			$name_jp       = $wn_seo[$seo["AID"].'~'.'JP'][0]["NAME"];
+			$name_alias_jp = $wn_seo[$seo["AID"].'~'.'ALIASJP1'][0]["NAME"];
+			$name_alias_en = $wn_seo[$seo["AID"].'~'.'ALIASEN1'][0]["NAME"];
+			$value_s .= $tab.$tab."<foodstyle order=\"".$order."\" ";
+			$value_s .= "code=\"".$seo["AID"]."\""  .  " alias_jp=\"".$name_alias_jp."\""  .  " alias_en=\"".$name_alias_en."\""  .  ">".$name_jp;
+			$value_s .= "</foodstyle>\n";
+			
+			$already_set[$seo["AID"]] = 1;
+			
+			$order++;
+		}
+	}
+    
+    $value = $value_l . $value_s;
+    
+    //==================================
+    // タグの編集
+    //==================================
+    if($value){
+	    $value  = $tab . "<foodstyles>\n".$value;
+	    $value .= $tab . "</foodstyles>\n";
+	}else{
+    
+	    $value .= $tab . "<foodstyles>\n";
+	    $value .= $tab . $tab . "<foodstyle_l />\n";
+	    $value .= $tab . $tab . "<foodstyle />\n";
+	    $value .= $tab . "</foodstyles>\n";
+    }
+    
+}
+
+
+
+?>

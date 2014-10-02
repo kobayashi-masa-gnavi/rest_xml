@@ -1,0 +1,56 @@
+<?php
+//***************************************************************************************//
+//●タグそのものの独自実装のプログラムについて                                           //
+//      XMLTree.class.phpのクラス内部関数tag_sp_logicでそのまま使用されるＰＨＰです      //
+//      ＸＭＬロードマップの独自実装名でタグに付けた名前を                               //
+//      そのままファイル名にし、$logic_name とファイル名を比較して通してください         //
+//      使用できる変数は以下の通りです                                                   //
+//          $source                     （現在のタグポジションのデータ）                 //
+//          $logic_name                 （ロジックの名前）                               //
+//          $tab                        （現在のクラスの階層スペース）                   //
+//          と、XMLツリークラスの内部変数です                                            //
+//          ($this -> database や $this -> tag など）                                    //
+//                                                                                       //
+//***************************************************************************************//
+if($logic_name == 'BLOGBUTTON_FLAG'){
+	
+	$lines = "";
+	$ID = $source['ID'];
+	
+	$STA040 = 0;
+	$STA039 = 0;
+	$MTL109 = 0;
+	$SVF082 = 0;
+	$shop_word = $this -> database['shop_word'][$ID];
+	if(!empty($shop_word)){
+		for($i = 0; $i < count($shop_word); $i++){
+			
+			if($shop_word[$i]['WID'] == 'STA040' && $shop_word[$i]['STATE'] == 'A'){
+				$STA040 = 1;
+			}
+			if($shop_word[$i]['WID'] == 'STA039' && $shop_word[$i]['STATE'] == 'A'){
+				$STA039 = 1;
+			}
+			if($shop_word[$i]['WID'] == 'MTL109' && $shop_word[$i]['STATE'] == 'A'){
+				$MTL109 = 1;
+			}
+			if($shop_word[$i]['WID'] == 'SVF082' && $shop_word[$i]['STATE'] == 'A'){
+				$SVF082 = 1;
+			}
+		}
+	}
+	
+	if($STA040 == 1 && ($MTL109 == 1 || $SVF082 == 1)){
+		$lines = '1';
+	} else {
+		$lines = '0';
+	}
+	
+	if($STA039 == 1){
+		$lines = '0';
+	}
+		
+	$value = $tab . "<" . $this -> tag . ">" . $lines . "</" . $this -> tag . ">\n";
+}
+
+?>

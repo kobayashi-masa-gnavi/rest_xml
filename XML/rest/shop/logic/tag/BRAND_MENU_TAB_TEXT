@@ -1,0 +1,218 @@
+<?php
+//***************************************************************************************//
+//●タグそのものの独自実装のプログラムについて                                           //
+//      XMLTree.class.phpのクラス内部関数tag_sp_logicでそのまま使用されるＰＨＰです      //
+//      ＸＭＬロードマップの独自実装名でタグに付けた名前を                               //
+//      そのままファイル名にし、$logic_name とファイル名を比較して通してください         //
+//      使用できる変数は以下の通りです                                                   //
+//          $source                     （現在のタグポジションのデータ）                 //
+//          $logic_name                 （ロジックの名前）                               //
+//          $tab                        （現在のクラスの階層スペース）                   //
+//          と、XMLツリークラスの内部変数です                                            //
+//          ($this -> database や $this -> tag など）                                    //
+//                                                                                       //
+//***************************************************************************************//
+if($logic_name == 'BRAND_MENU_TAB1_LOGIC' || $logic_name == 'BRAND_MENU_TAB2_LOGIC' || $logic_name == 'BRAND_MENU_TAB3_LOGIC' ||
+	$logic_name == 'BRAND_MENU_TAB4_LOGIC' || $logic_name == 'BRAND_MENU_TAB5_LOGIC' || $logic_name == 'BRAND_MENU_TAB6_LOGIC' ||
+	$logic_name == 'BRAND_MENU_TAB7_LOGIC' || $logic_name == 'BRAND_MENU_TAB8_LOGIC' || $logic_name == 'BRAND_MENU_TAB_TEXT'){
+	
+	$line = "";
+	
+	if($logic_name == 'BRAND_MENU_TAB1_LOGIC'){
+		$tab_no = 1;
+	} else if($logic_name == 'BRAND_MENU_TAB2_LOGIC'){
+		$tab_no = 2;
+	} else if($logic_name == 'BRAND_MENU_TAB3_LOGIC'){
+		$tab_no = 3;
+	} else if($logic_name == 'BRAND_MENU_TAB4_LOGIC'){
+		$tab_no = 4;
+	} else if($logic_name == 'BRAND_MENU_TAB5_LOGIC'){
+		$tab_no = 5;
+	} else if($logic_name == 'BRAND_MENU_TAB6_LOGIC'){
+		$tab_no = 6;
+	} else if($logic_name == 'BRAND_MENU_TAB7_LOGIC'){
+		$tab_no = 7;
+	} else if($logic_name == 'BRAND_MENU_TAB8_LOGIC'){
+		$tab_no = 8;
+	} else if($logic_name == 'BRAND_MENU_TAB_TEXT'){
+		$tab_no = 0;
+	}
+	$use_source = $this -> database['brandmenutext'][$source['BRAND_ID']];
+	for($i = 0; $i < count($this -> database['brandmenutext'][$source['BRAND_ID']]); $i++){
+		if($use_source[$i]['MENU_NO'] == $tab_no || $tab_no == 0){
+
+			$name =  $use_source[$i]['NAME'];
+			
+			$name = preg_replace("/,|，/", "", $name);
+			$name = preg_replace("/\n|\r/", chr(0x0c), $name);
+			$name = str_replace("　", " ", $name);
+			$name = preg_replace("/[\s]+/", " ", $name);
+			$name = trim($name);
+			$name = preg_replace("/[[:cntrl:]]/", "", $name);
+			
+			$comment = $use_source[$i]['MENU_COMMENT'];
+			$comment = preg_replace("/　$/", " ", $comment);
+			$comment = preg_replace("/^　/", " ", $comment);
+			$comment = rtrim($comment);
+			$comment = preg_replace("/[\r\n]+/", "<BR>", $comment);
+			$comment = preg_replace("/,|，/", "", $comment);
+			
+			$title = $use_source[$i]['TITLE'];
+			
+			$title = trim($title);
+			$title = preg_replace("/[[:cntrl:]]/", "", $title);
+			$title = preg_replace("/,|，/", "", $title);
+			
+			$yen = "円";
+			$fr = "～";
+			
+			$menu_tab =	$use_source[$i]['TAB_NO'];
+			$menu_flag = $use_source[$i]['MENU_TYPE'];
+			$item =		$use_source[$i]['MENU1_ITEM'];
+			$price1 =	$use_source[$i]['MENU1_PRICE1'];
+			$price2 =	$use_source[$i]['MENU1_PRICE2'];
+			$price3 =	$use_source[$i]['MENU1_CAUTION'];
+			$from =		$use_source[$i]['MENU1_FROM'];
+			$item_2 =	$use_source[$i]['MENU2_ITEM'];
+			$price1_2 =	$use_source[$i]['MENU2_PRICE1'];
+			$price2_2 =	$use_source[$i]['MENU2_PRICE2'];
+			$price3_2 =	$use_source[$i]['MENU2_CAUTION'];
+			$from_2 =	$use_source[$i]['MENU2_FROM'];
+			$item_3 =	$use_source[$i]['MENU3_ITEM'];
+			$price1_3 =	$use_source[$i]['MENU3_PRICE1'];
+			$price2_3 =	$use_source[$i]['MENU3_PRICE2'];
+			$price3_3 =	$use_source[$i]['MENU3_CAUTION'];
+			$from_3 =	$use_source[$i]['MENU3_FROM'];
+			
+			$item = preg_replace("/,|，/", "", $item);
+			$item = preg_replace("/\n/", "", $item);
+			$item = str_replace("　", " ", $item);
+			$item = preg_replace("/[\s]+/", "", $item);
+			$item = trim($item);
+			$item = preg_replace("/[[:cntrl:]]/", "", $item);
+			$item = (empty($item) ? '' : $item);
+			
+			$item_2 = preg_replace("/,|，/", "", $item_2);
+			$item_2 = preg_replace("/\n/", "", $item_2);
+			$item_2 = str_replace("　", " ", $item_2);
+			$item_2 = preg_replace("/[\s]+/", "", $item_2);
+			$item_2 = trim($item_2);
+			$item_2 = preg_replace("/[[:cntrl:]]/", "", $item_2);
+			$item_2 = (empty($item_2) ? '' : $item_2);
+			
+			$item_3 = preg_replace("/,|，/", "", $item_3);
+			$item_3 = preg_replace("/\n/", "", $item_3);
+			$item_3 = str_replace("　", " ", $item_3);
+			$item_3 = preg_replace("/[\s]+/", "", $item_3);
+			$item_3 = trim($item_3);
+			$item_3 = preg_replace("/[[:cntrl:]]/", "", $item_3);
+			$item_3 = (empty($item_3) ? '' : $item_3);
+			
+			$price3 = preg_replace("/,|，/", "", $price3);
+			$price3 = preg_replace("/\n/", "", $price3);
+			$price3 = str_replace("　", " ", $price3);
+			$price3 = preg_replace("/[\s]+/", "", $price3);
+			$price3 = trim($price3);
+			$price3 = preg_replace("/[[:cntrl:]]/", "", $price3);
+			
+			$price3_2 = preg_replace("/,|，/", "", $price3_2);
+			$price3_2 = preg_replace("/\n/", "", $price3_2);
+			$price3_2 = str_replace("　", " ", $price3_2);
+			$price3_2 = preg_replace("/[\s]+/", "", $price3_2);
+			$price3_2 = trim($price3_2);
+			$price3_2 = preg_replace("/[[:cntrl:]]/", "", $price3_2);
+			
+			$price3_3 = preg_replace("/,|，/", "", $price3_3);
+			$price3_3 = preg_replace("/\n/", "", $price3_3);
+			$price3_2 = str_replace("　", " ", $price3_2);
+			$price3_3 = preg_replace("/[\s]+/", "", $price3_3);
+			$price3_3 = trim($price3_3);
+			$price3_3 = preg_replace("/[[:cntrl:]]/", "", $price3_3);
+			
+			$price1 = 	str_replace("　", " ", $price1);
+			$price2 = 	str_replace("　", " ", $price2);
+			$price1_2 = str_replace("　", " ", $price1_2);
+			$price2_2 = str_replace("　", " ", $price2_2);
+			$price1_3 = str_replace("　", " ", $price1_3);
+			$price2_3 = str_replace("　", " ", $price2_3);
+			
+			$price1 = 	trim($price1);
+			$price2 = 	trim($price2);
+			$price1_2 = trim($price1_2);
+			$price2_2 = trim($price2_2);
+			$price1_3 = trim($price1_3);
+			$price2_3 = trim($price2_3);
+			
+			$price1 = 	($price1 != 0 && preg_match("/^\d+$/" , $price1) ? $price1 . $yen : $price1);
+			$price2 = 	($price2 != 0 && preg_match("/^\d+$/" , $price2) ? $price2 . $yen : $price2);
+			$price1_2 = ($price1_2 != 0 && preg_match("/^\d+$/" , $price1_2) ? $price1_2 . $yen : $price1_2);
+			$price2_2 = ($price2_2 != 0 && preg_match("/^\d+$/" , $price2_2) ? $price2_2 . $yen : $price2_2);
+			$price1_3 = ($price1_3 != 0 && preg_match("/^\d+$/" , $price1_3) ? $price1_3 . $yen : $price1_3);
+			$price2_3 = ($price2_3 != 0 && preg_match("/^\d+$/" , $price2_3) ? $price2_3 . $yen : $price2_3);
+			
+			
+			$line1 = $item . (!empty($price1) ? ' ' . $price1 : '') . 
+					(( (!empty($price1)) && ((!empty($price2)) || (!empty($from))) ) ? $fr : '') .
+					(!empty($price2) ? ' ' . $price2 : '') . 
+					(!empty($price3) ? ' ' . $price3 : '');
+			
+			$line2 = $item_2 . (!empty($price1_2) ? " " . $price1_2 : '') . 
+					(( (!empty($price1_2)) && ((!empty($price2_2)) || (!empty($from_2))) ) ? $fr : '') .
+					(!empty($price2_2) ? ' ' . $price2_2 : '') . 
+					(!empty($price3_2) ? ' ' . $price3_2 : '');
+			
+			$line3 = $item_3 . (!empty($price1_3) ? " " . $price1_3 : '') . 
+					(( (!empty($price1_3)) && ((!empty($price2_3)) || (!empty($from_3))) ) ? $fr : '') .
+					(!empty($price2_3) ? ' ' . $price2_3 : '') . 
+					(!empty($price3_3) ? ' ' . $price3_3 : '');
+					
+			$name = (preg_match("/^([ 　]+)$/", $name) ? '' : $name);
+			$comment = (preg_match("/^([ 　]+)$/", $comment) ? '' : $comment);
+			$line1 = (preg_match("/^([ 　]+)$/", $line1) ? '' : $line1);
+			$line2 = (preg_match("/^([ 　]+)$/", $line2) ? '' : $line2);
+			$line3 = (preg_match("/^([ 　]+)$/", $line3) ? '' : $line3);
+					
+			if($menu_flag == 1){
+				if(!empty($name)){
+					$line .= $name . "," . $comment . "," . $line1 . "," . $line2 . "," . $line3 . "," . chr(0x0c);
+				}
+			} else if($menu_flag != 1){
+				if($menu_tab && !empty($name)){
+					$line .= $name . chr(0x0c);
+				}
+			}
+			if($menu_flag == 1 && $tab_no == 0){
+				if(!empty($name) || !empty($line1) || !empty($line2) || !empty($line3)){
+					$menu_line .= $name . "," . $line1 . "," . $line2 . "," . $line3 . "," . chr(0x0c);
+				}
+			}
+			
+		}
+	}
+	
+	if(!($line == "")){
+		$line = mb_convert_kana($line, "KV", "UTF-8");
+		if(preg_match("/[<>]/", $line) || preg_match("/&/", $line)){
+			$line = html_entity_decode($line);
+			$line = htmlspecialchars($line);
+		}
+		$line = mb_ereg_replace("[\x00-\x0b\x0d-\x1f]+", " ", $line);
+		$line = mb_ereg_replace(chr(0x0c), chr(0x0a), $line);
+		$value = $tab . "<" . $this -> name . ">" . $title . chr(0x0a) . $line . "</" . $this -> name . ">\n";
+	} else {
+		$value = "";
+	}
+	if($tab_no == 0 && !empty($menu_line)){
+		$menu_line = mb_convert_kana($menu_line, "KV", "UTF-8");
+		if(preg_match("/[<>]/", $menu_line) || preg_match("/&/", $menu_line)){
+			$menu_line = html_entity_decode($menu_line);
+			$menu_line = htmlspecialchars($menu_line);
+		}
+		$menu_line = mb_ereg_replace("[\x00-\x0b\x0d-\x1f]+", " ", $menu_line);
+		$menu_line = mb_ereg_replace(chr(0x0c), chr(0x0a), $menu_line);
+		$value = $tab . "<" . $this -> name . ">" . $menu_line . "</" . $this -> name . ">\n";
+	} else if($tab_no == 0 && empty($menu_line)){
+		$value = $tab . "<" . $this -> name . "/>\n";
+	}
+}
+?>

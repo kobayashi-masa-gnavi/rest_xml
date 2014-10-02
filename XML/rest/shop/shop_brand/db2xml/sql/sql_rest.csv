@@ -1,0 +1,53 @@
+îzóÒñº,SQLÉtÉ@ÉCÉãñº,äiî[ï™éUKEY(åpë±ÇÃèÍçáÅAéÊìæÇjÇdÇxÇÃëŒâûÉJÉâÉÄÅj,éÊìæóvëfKEY,êeîzóÒñº,WHEREãÂ,äiî[ï™éUÇjÇdÇxÇÃåpë±,ÉfÅ[É^É}Å[ÉW,ÉRÉlÉNÉVÉáÉì
+shop_info,shop_info.sql,ID,root,root,ID IN (@KEY),,,ORACLE
+shop_room,shop_room.sql,SID,root,root,SID IN (@KEY),,,ORACLE
+shop_word,shop_word.sql,SID,root,root,SID IN (@KEY),,,ORACLE
+rest_word_use,rest_word_use.sql,SID,root,root,SID IN (@KEY),,,ORACLE
+    word_ctg,word_ctg.sql,SID~PRIORITY,root,root,SID IN (@KEY),,,ORACLE
+        aggregation_ctg,aggregation.sql,PID,WID,word_ctg,WID IN (@KEY),Åú,,ORACLE
+            ctg_names_1,word_names.sql,WID,WID,aggregation_ctg,WID IN (@KEY),,word_name_all,ORACLE
+            ag_word_1_ctg,ag_word.sql,WID,WID,aggregation_ctg,WID IN (@KEY),Åú,aggregation_all_ctg,ORACLE
+                ctg_names_2,word_names.sql,WID,WID,ag_word_1_ctg,WID IN (@KEY),,word_name_all,ORACLE
+                ag_word_2_ctg,ag_word.sql,WID,PID,ag_word_1_ctg,WID IN (@KEY),Åú,aggregation_all_ctg,ORACLE
+                    ctg_names_3,word_names.sql,WID,WID,ag_word_2_ctg,WID IN (@KEY),,word_name_all,ORACLE
+                    ag_word_3_ctg,ag_word.sql,WID,PID,ag_word_2_ctg,WID IN (@KEY),Åú,aggregation_all_ctg,ORACLE
+                        ctg_names_4,word_names.sql,WID,WID,ag_word_3_ctg,WID IN (@KEY),,word_name_all,ORACLE
+                        ag_word_4_ctg,ag_word.sql,WID,PID,ag_word_3_ctg,WID IN (@KEY),Åú,aggregation_all_ctg,ORACLE
+                            ctg_names_5,word_names.sql,WID,WID,ag_word_4_ctg,WID IN (@KEY),,word_name_all,ORACLE
+                            ag_word_5_ctg,ag_word.sql,WID,PID,ag_word_4_ctg,WID IN (@KEY),Åú,aggregation_all_ctg,ORACLE
+                                ctg_names_6,word_names.sql,WID,WID,ag_word_5_ctg,WID IN (@KEY),,word_name_all,ORACLE
+                                ag_word_6_ctg,ag_word.sql,WID,PID,ag_word_5_ctg,WID IN (@KEY),Åú,aggregation_all_ctg,ORACLE
+                                    ctg_names_7,word_names.sql,WID,WID,ag_word_6_ctg,WID IN (@KEY),,word_name_all,ORACLE
+                                    ag_word_7_ctg,ag_word.sql,WID,PID,ag_word_6_ctg,WID IN (@KEY),Åú,aggregation_all_ctg,ORACLE
+                                        ctg_names_8,word_names.sql,WID,WID,ag_word_7_ctg,WID IN (@KEY),,word_name_all,ORACLE
+                                        ag_word_8_ctg,ag_word.sql,WID,PID,ag_word_7_ctg,WID IN (@KEY),Åú,aggregation_all_ctg,ORACLE
+                                            ctg_names_9,word_names.sql,WID,WID,ag_word_8_ctg,WID IN (@KEY),,word_name_all,ORACLE
+    word_brn,word_brn.sql,SID,root,root,SID IN (@KEY),,,ORACLE
+        rfbrn,aggregation.sql,PID,WID,word_brn,WID IN (@KEY),Åú,,ORACLE
+            brn_names_1,word_names.sql,WID,WID,rfbrn,WID IN (@KEY),,word_name_all,ORACLE
+            rfbrn_s,ag_word.sql,WID,WID,rfbrn,WID IN (@KEY),Åú,,ORACLE
+                brn_names_2,word_names.sql,WID,WID,rfbrn_s,WID IN (@KEY),,word_name_all,ORACLE
+                rfbrn_m,ag_word.sql,WID,PID,rfbrn_s,WID IN (@KEY),Åú,,ORACLE
+                    brn_names_3,word_names.sql,WID,WID,rfbrn_m,WID IN (@KEY),,word_name_all,ORACLE
+                    rfbrn_l,ag_word.sql,WID,PID,rfbrn_m,WID IN (@KEY),Åú,,ORACLE
+                        brn_names_4,word_names.sql,WID,WID,rfbrn_l,WID IN (@KEY),,word_name_all,ORACLE
+        word,word.sql,WID,WID,shop_word,WID IN (@KEY),Åú,word_all,ORACLE
+        word2,word.sql,WID,WID,shop_word,WID IN (@KEY),,,ORACLE
+            word_names,word_names.sql,WID,WID,word,WID IN (@KEY),,word_name_all,ORACLE
+            word_prent,word2.sql,WID,PID,word,WID IN (@KEY),Åú,word_all,ORACLE
+            word_prent2,word2.sql,WID,PID,word2,WID IN (@KEY),,,ORACLE
+                word_prent_x2,word.sql,WID,PID,word_prent,WID IN (@KEY),Åú,word_all,ORACLE
+                word_names_prent,word_names.sql,WID,WID,word_prent,WID IN (@KEY),,word_name_all,ORACLE
+                    word_prent_x3,word.sql,WID,PID,word_prent_x2,WID IN (@KEY),Åú,word_all,ORACLE
+                    word_names_prent_x2,word_names.sql,WID,WID,word_prent_x2,WID IN (@KEY),,word_name_all,ORACLE
+                        word_names_prent_x3,word_names.sql,WID,WID,word_prent_x3,WID IN (@KEY),,word_name_all,ORACLE
+shop_tmp,shop_tmp.sql,ID,root,root,ID IN (@KEY),,,ORACLE
+    brandmenutab,brandmenutab.sql,BRANDID,BRAND_ID,shop_info,BRANDID IN (@KEY),,,ORACLE
+        brandmenu,brandmenu.sql,BRANDID~TAB_NO,BRANDID,brandmenutab,BRANDID IN (@KEY),,,ORACLE
+    brandfair,brandfair.sql,BRANDID,BRAND_ID,shop_info,BRANDID IN (@KEY),,,ORACLE
+        brandfair_menu,brandfair_menu.sql,BRANDID~FAIR_NO,BRANDID,brandfair,BRANDID IN (@KEY),,,ORACLE
+    brand,brand.sql,BRANDID,BRAND_ID,shop_info,BRANDID IN (@KEY),,,ORACLE
+brandmenutext,brandmenutext.sql,BRANDID,BRAND_ID,shop_info,BRANDID IN (@KEY),,,ORACLE
+brandfairtext,brandfairtext.sql,BRANDID,BRAND_ID,shop_info,BRANDID IN (@KEY),,,ORACLE
+brand_info,brand_info.sql,BRANDID,BRAND_ID,shop_info,BRANDID IN (@KEY),,,ORACLE
+brandcouponpage,brandcouponpage.sql,BRANDID,BRAND_ID,shop_info,BRANDID IN (@KEY),,,ORACLE

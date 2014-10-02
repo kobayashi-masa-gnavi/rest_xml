@@ -1,0 +1,8 @@
+SELECT
+ SID,
+ TEL_TYPE,
+ TEL_NO,
+ REGISTDATE,
+ UPDATEDATE 
+ FROM restaurant.tel
+ WHERE (@WHERE)

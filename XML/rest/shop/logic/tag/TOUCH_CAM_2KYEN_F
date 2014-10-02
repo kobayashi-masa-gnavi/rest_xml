@@ -1,0 +1,36 @@
+<?php
+//***************************************************************************************//
+//●タグそのものの独自実装のプログラムについて                                           //
+//      XMLTree.class.phpのクラス内部関数tag_sp_logicでそのまま使用されるＰＨＰです      //
+//      ＸＭＬロードマップの独自実装名でタグに付けた名前を                               //
+//      そのままファイル名にし、$logic_name とファイル名を比較して通してください         //
+//      使用できる変数は以下の通りです                                                   //
+//          $source                     （現在のタグポジションのデータ）                 //
+//          $logic_name                 （ロジックの名前）                               //
+//          $tab                        （現在のクラスの階層スペース）                   //
+//          と、XMLツリークラスの内部変数です                                            //
+//          ($this -> database や $this -> tag など）                                    //
+//                                                                                       //
+//***************************************************************************************//
+if($logic_name == 'TOUCH_CAM_2KYEN_F'){
+	
+	$ID = $source['ID'];
+	$shop_word = $this -> database['shop_word'][$ID];
+	$flag = 0;
+
+	if(!empty($shop_word)){
+		for($i = 0; $i < count($shop_word); $i++){
+			if($shop_word[$i]['WID'] == 'SVF0860503' && $shop_word[$i]['STATE'] == 'A'){
+				$flag = 1;
+			}
+		}
+	}
+	
+	if($flag){
+		$value = $tab . "<touch_cam_2kyen_f>1</touch_cam_2kyen_f>\n";
+	}else{
+		$value = "";
+	}
+	
+}
+?>

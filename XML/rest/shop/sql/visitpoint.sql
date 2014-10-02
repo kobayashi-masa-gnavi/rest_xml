@@ -1,0 +1,11 @@
+SELECT
+  SID,
+  REGIST_POINT,
+  VISIT_POINT,
+  DEL_FLAG,
+  REGIST_DATE,
+  UPDATE_DATE
+FROM 
+  visitpoint
+WHERE 
+  (@WHERE) and (DEL_FLAG = 0)

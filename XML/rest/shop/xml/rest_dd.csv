@@ -1,0 +1,62 @@
+項目名,XMLタグ見本,備考,ＤＢポジション（見本）,XMLタグ,タグアトリビュート,タグバリュー,システム内名称,親名称,取得ＤＢ名,取得時検索ＤＢKey,使用カラム名,必須,複数回,正規表現,タグ内必須,ＯＲＤＥＲ補正,現在の時刻変換,独自実装ナンバー
+RestDrill-downのルート,<rest_dd>,,,rest_dd,,,rest_dd,root,,,,●,,,,,,
+店舗番号(G番),    <id>xxxxx</id>,,,id,,&ID,id,rest_dd,shop_info,ID,,●,,,,,,
+店舗番号(G番)の値,,,,,,,&ID,id,,,ID,●,,,,,,
+ＸＭＬファイル更新日時,    <update_date>xxxxxx</update_date>,,,update_date,,&DATE,update_date,rest_dd,shop_word,ID,,●,,,,,,
+ＸＭＬファイル更新日時の値,,,,,,,&DATE,update_date,,,UPDATEDATE,●,,,,,●,
+ドリルダウン開始タグ,    <drill_downs>,,,drill_downs,,,drill_downs,rest_dd,,,,●,,,●,,,
+,        <item>,,,item,,,drill_downs_item,drill_downs,,,,●,,,,,,
+,"            <ctg_p_for_drink code=xxxx order=""x"">xxxxx",,,ctg_fd_l,,,drill_downs_item_ctg_fd_l,drill_downs_item,,,,,,,,,,CTG_FD_L
+,"            <ctg_for_drink code=xxxx order=""x"">xxxxx",,,ctg_fd,,,drill_downs_item_ctg_fd,drill_downs_item,,,,,,,,,,CTG_FD
+,"            <ctg_d_for_drink code=xxxx order=""x"">xxxxx",,,ctg_fd_d,,,drill_downs_item_ctg_fd_d,drill_downs_item,,,,,,,,,,CTG_FD_D
+,"            <ctg_p_for_eat code=xxxx order=""x"">xxxxx",,,ctg_fe_l,,,drill_downs_item_ctg_fe_l,drill_downs_item,,,,,,,,,,CTG_FE_L
+,"            <ctg_for_eat code=xxxx order=""x"">xxxxx",,,ctg_fe,,,drill_downs_item_ctg_fe,drill_downs_item,,,,,,,,,,CTG_FE
+,"            <ctg_d_for_eat code=xxxx order=""x"">xxxxx",,,ctg_fe_d,,,drill_downs_item_ctg_fe_d,drill_downs_item,,,,,,,,,,CTG_FE_D
+,"            <ctg_p_night_settai code=xxxx order=""x"">xxxxx",,,ctg_ns_l,,,drill_downs_item_ctg_ns_l,drill_downs_item,,,,,,,,,,CTG_NS_L
+,"            <ctg_night_settai code=xxxx order=""x"">xxxxx",,,ctg_ns,,,drill_downs_item_ctg_ns,drill_downs_item,,,,,,,,,,CTG_NS
+,"            <ctg_d_night_settai code=xxxx order=""x"">xxxxx",,,ctg_ns_d,,,drill_downs_item_ctg_ns_d,drill_downs_item,,,,,,,,,,CTG_NS_D
+,"            <ctg_p_enkai_party code=xxxx order=""x"">xxxxx",,,ctg_ep_l,,,drill_downs_item_ctg_ep_l,drill_downs_item,,,,,,,,,,CTG_EP_L
+,"            <ctg_enkai_party code=xxxx order=""x"">xxxxx",,,ctg_ep,,,drill_downs_item_ctg_ep,drill_downs_item,,,,,,,,,,CTG_EP
+,"            <ctg_d_enkai_party code=xxxx order=""x"">xxxxx",,,ctg_ep_d,,,drill_downs_item_ctg_ep_d,drill_downs_item,,,,,,,,,,CTG_EP_D
+,"            <ctg_p_lunch code=xxxx order=""x"">xxxxx",,,ctg_p_lunch,,,drill_downs_item_ctg_p_lunch,drill_downs_item,,,,,,,,,,CTG_LU_L
+,"            <ctg_lunch code=xxxx order=""x"">xxxxx",,,ctg_lunch,,,drill_downs_item_ctg_lunch,drill_downs_item,,,,,,,,,,CTG_LU
+,"            <ctg_entame_l code=xxxx order=""x"">xxxxx",,,ctg_entame_l,,,drill_downs_item_ctg_entame_l,drill_downs_item,,,,,,,,,,CTG_ENTAME_L
+,"            <ctg_entame_s code=xxxx order=""x"">xxxxx",,,ctg_entame_s,,,drill_downs_item_ctg_entame_s,drill_downs_item,,,,,,,,,,CTG_ENTAME_S
+,"            <ctg_entame_ss code=xxxx order=""x"">xxxxx",,,ctg_entame_ss,,,drill_downs_item_ctg_entame_ss,drill_downs_item,,,,,,,,,,CTG_ENTAME_SS
+,"            <sparea_l code=xxxx order=""x"">xxxxx",,,sparea_l,,,drill_downs_item_sparea_l,drill_downs_item,,,,,,,,,,SPAREA_L
+,"            <sparea_m code=xxxx order=""x"">xxxxx",,,sparea_m,,,drill_downs_item_sparea_m,drill_downs_item,,,,,,,,,,SPAREA_M
+,"            <sparea code=xxxx order=""x"">xxxxx",,,sparea,,,drill_downs_item_sparea,drill_downs_item,,,,,,,,,,SPAREA
+,"            <mbctg_l code=xxxx order=""x"">xxxxx",,,mbctg_l,,,drill_downs_item_mbctg_l,drill_downs_item,,,,,,,,,,MBCTG_L
+,"            <mbctg code=xxxx order=""x"">xxxxx",,,mbctg,,,drill_downs_item_mbctg,drill_downs_item,,,,,,,,,,MBCTG
+,"            <mbctg code=xxxx order=""x"">xxxxx",,,mbctg_s,,,drill_downs_item_mbctg_s,drill_downs_item,,,,,,,,,,MBCTG_S
+,"            <mbeqp code=xxxx order=""x"">xxxxx",,,mbeqp,,,drill_downs_item_mbeqp,drill_downs_item,,,,,,,,,,MBEQP
+,"            <nkarea_l code=xxxx order=""x"">xxxxx",,,nkarea_l,,,drill_downs_item_nkarea_l,drill_downs_item,,,,,,,,,,NKAREA_L
+,"            <nkarea_m code=xxxx order=""x"">xxxxx",,,nkarea_m,,,drill_downs_item_nkarea_m,drill_downs_item,,,,,,,,,,NKAREA_M
+,"            <nkctg code=xxxx order=""x"">xxxxx",,,nkctg,,,drill_downs_item_nkctg,drill_downs_item,,,,,,,,,,NKCTG
+,"            <nkbdt code=xxxx order=""x"">xxxxx",,,nkbdt,,,drill_downs_item_nkbdt,drill_downs_item,,,,,,,,,,NKBDT
+,"            <keikyu_sta code=xxxx order=""x"">xxxxx",,,keikyu_sta,,,drill_downs_item_keikyu_sta,drill_downs_item,,,,,,,,,,KEIKYU_STA
+,"            <tokyu_sta code=xxxx order=""x"">xxxxx",,,tokyu_sta,,,drill_downs_item_tokyu_sta,drill_downs_item,,,,,,,,,,TOKYU_STA
+,"            <meitetsu_sta code=xxxx order=""x"">xxxxx",,,meitetsu_sta,,,drill_downs_item_meitetsu_sta,drill_downs_item,,,,,,,,,,MEITETSU_STA
+,"            <kintetsu_sta code=xxxx order=""x"">xxxxx",,,kintetsu_sta,,,drill_downs_item_kintetsu_sta,drill_downs_item,,,,,,,,,,KINTETSU_STA
+,"            <hankyu_sta code=xxxx order=""x"">xxxxx",,,hankyu_sta,,,drill_downs_item_hankyu_sta,drill_downs_item,,,,,,,,,,HANKYU_STA
+,"            <nankai_sta code=xxxx order=""x"">xxxxx",,,nankai_sta,,,drill_downs_item_nankai_sta,drill_downs_item,,,,,,,,,,NANKAI_STA
+,"            <hanshin_sta code=xxxx order=""x"">xxxxx",,,hanshin_sta,,,drill_downs_item_hanshin_sta,drill_downs_item,,,,,,,,,,HANSHIN_STA
+,"            <hiroden_sta code=xxxx order=""x"">xxxxx",,,hiroden_sta,,,drill_downs_item_hiroden_sta,drill_downs_item,,,,,,,,,,HIRODEN_STA
+,"            <seibu_sta code=xxxx order=""x"">xxxxx",,,seibu_sta,,,drill_downs_item_seibu_sta,drill_downs_item,,,,,,,,,,SEIBU_STA
+,"            <tbedb_l code=xxxx order=""x"">xxxxx",,,tbedb_l,,,drill_downs_item_tbedb_l,drill_downs_item,,,,,,,,,,TBEDB_L
+,"            <tbedb code=xxxx order=""x"">xxxxx",,,tbedb,,,drill_downs_item_tbedb,drill_downs_item,,,,,,,,,,TBEDB
+,"            <lnctg_l code=xxxx order=""x"">xxxxx",,,lnctg_l,,,drill_downs_item_lnctg_l,drill_downs_item,,,,,,,,,,LNCTG_L
+,"            <lnctg code=xxxx order=""x"">xxxxx",,,lnctg,,,drill_downs_item_lnctg,drill_downs_item,,,,,,,,,,LNCTG
+,"            <lnedb_l code=xxxx order=""x"">xxxxx",,,lnedb_l,,,drill_downs_item_lnedb_l,drill_downs_item,,,,,,,,,,LNEDB_L
+,"            <lnedb code=xxxx order=""x"">xxxxx",,,lnedb,,,drill_downs_item_lnedb,drill_downs_item,,,,,,,,,,LNEDB
+,"            <lneqp code=xxxx order=""x"">xxxxx",,,lneqp,,,drill_downs_item_lneqp,drill_downs_item,,,,,,,,,,LNEQP
+,"            <lnspc codexxxx order=""x"">xxxxx",,,lnspc,,,drill_downs_item_lnspc,drill_downs_item,,,,,,,,,,LNSPC
+,"            <lncrange codexxxx order=""x"">xxxxx",,,lncrange,,,drill_downs_item_lncrange,drill_downs_item,,,,,,,,,,LNCRANGE
+,"            <lncsvc codexxxx order=""x"">xxxxx",,,lncsvc,,,drill_downs_item_lnsvc,drill_downs_item,,,,,,,,,,LNCSVC
+,"            <edb_l code=xxxx order=""x"">xxxxx",,,edb_l,,,drill_downs_item_edb_l,drill_downs_item,,,,,,,,,,EDB_L
+,"            <edb_m code=xxxx order=""x"">xxxxx",,,edb_m,,,drill_downs_item_edb_m,drill_downs_item,,,,,,,,,,EDB_M
+,"            <edb_s code=xxxx order=""x"">xxxxx",,,edb_s,,,drill_downs_item_edb_s,drill_downs_item,,,,,,,,,,EDB_S
+,"            <ffedb code=xxxx order=""x"">xxxxx",,,ffedb,,,drill_downs_item_ffedb,drill_downs_item,,,,,,,,,,FFEDB
+,"            <slp_all code=xxxx order=""x"">xxxxx",,,slp_all,,,drill_downs_item_slp_all,drill_downs_item,,,,,,,,,,RFSLP
+,"            <brnedb code=xxxx order=""x"">xxxxx",,,brnedb,,,drill_downs_item_brnedb,drill_downs_item,,,,,,,,,,BRNEDB
+,"            <wslp code=xxxx order=""x"">xxxxx",,,wslp,,,drill_downs_item_wslp,drill_downs_item,,,,,,,,,,WSLP

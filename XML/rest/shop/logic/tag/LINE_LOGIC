@@ -1,0 +1,227 @@
+<?php
+//***************************************************************************************//
+//●タグそのものの独自実装のプログラムについて                                           //
+//      XMLTree.class.phpのクラス内部関数tag_sp_logicでそのまま使用されるＰＨＰです      //
+//      ＸＭＬロードマップの独自実装名でタグに付けた名前を                               //
+//      そのままファイル名にし、$logic_name とファイル名を比較して通してください         //
+//      使用できる変数は以下の通りです                                                   //
+//          $source                     （現在のタグポジションのデータ）                 //
+//          $logic_name                 （ロジックの名前）                               //
+//          $tab                        （現在のクラスの階層スペース）                   //
+//          と、XMLツリークラスの内部変数です                                            //
+//          ($this -> database や $this -> tag など）                                    //
+//                                                                                       //
+//***************************************************************************************//
+if($logic_name == 'LINE_LOGIC'){
+	
+	$type = "";
+	$code = "";
+	$name = "";
+	$order = "";
+		
+	if(preg_match("/LIN(\d*)/", $source['PID'])){
+		
+		$parent = $this -> database['word_prent2'][$source['PID']][0]['PID'];
+		
+		$shop_word = $this -> database['shop_word'][$source['SID']];
+		
+		for($i = 0; $i < count($shop_word); $i++){
+			if($parent == 'RWC00012' && $shop_word[$i]['WID'] == 'SVF032'){
+				$type = 'SVF032';
+			} else if($parent == 'RWC00008' && $shop_word[$i]['WID'] == 'SVF059'){
+				$type = 'SVF059';
+			} else if($parent == 'RWC00003' && $shop_word[$i]['WID'] == 'SVF017'){
+				$type = 'SVF017';
+			} else if($parent == 'RWC00011' && $shop_word[$i]['WID'] == 'SVF033'){
+				$type = 'SVF033';
+			} else if($parent == 'RWC00006' && $shop_word[$i]['WID'] == 'SVF056'){
+				$type = 'SVF056';
+			} else if($parent == 'RWC00013' && $shop_word[$i]['WID'] == 'SVF031'){
+				$type = 'SVF031';
+			} else if($parent == 'RWC00010' && $shop_word[$i]['WID'] == 'SVF071'){
+				$type = 'SVF071';
+			} else if($parent == 'RWC00005' && $shop_word[$i]['WID'] == 'SVF070'){
+				$type = 'SVF070';
+			} else if($parent == 'RWC00001' && $shop_word[$i]['WID'] == 'SVF078'){
+				$type = 'SVF078';
+			} else if ($source['NOTE'] == 'SVF033'){
+				$type = 'SVF033';
+			}
+		}
+		
+		$code = $source['PID'];
+		$name = $this -> database['word_name_all'][$source['PID']][0]['NAME'];
+		$order = intval($this -> counter);
+		
+		$this -> counter += 1;
+		
+	} else if (preg_match("/TOKYUSTA(\d*)/", $source['WID'])){
+		
+		$shop_word = $this -> database['shop_word'][$source['SID']];
+		
+		for($i = 0; $i < count($shop_word); $i++){
+			if($shop_word[$i]['WID'] == 'SVF056'){
+				$type = 'SVF056';
+			}
+		}
+		
+		$word_all_wid = $this -> database['word_all'][$source['SID']];
+		
+		for($i = 0; $i < count($word_all_wid); $i++){
+			if($source['WID'] == $word_all_wid[$i]['WID']){
+				$code = $this -> database['ensen_word'][($word_all_wid[$i]['PARAM1'])][0]['PID'];
+			}
+		}
+		
+		$name = $this -> database['ensen_word_name'][$code][0]['NAME'];
+		$order = intval($this -> counter);
+		
+		$this -> counter += 1;
+		
+	} else if (preg_match("/HIROSTA(\d*)/", $source['WID'])){
+		
+		$shop_word = $this -> database['shop_word'][$source['SID']];
+		
+		for($i = 0; $i < count($shop_word); $i++){
+			if($shop_word[$i]['WID'] == 'SVF062'){
+				$type = 'SVF062';
+			}
+		}
+		
+		$word_all_wid = $this -> database['word_all'][$source['SID']];
+		
+		for($i = 0; $i < count($word_all_wid); $i++){
+			if($source['WID'] == $word_all_wid[$i]['WID']){
+				$code = $this -> database['ensen_word'][($word_all_wid[$i]['PARAM1'])][0]['PID'];
+			}
+		}
+		
+		$name = $this -> database['ensen_word_name'][$code][0]['NAME'];
+		$order = intval($this -> counter);
+		
+		$this -> counter += 1;
+		
+	} else if (preg_match("/SEIBUSTA(\d*)/", $source['WID'])){
+		
+		$shop_word = $this -> database['shop_word'][$source['SID']];
+		
+		for($i = 0; $i < count($shop_word); $i++){
+			if($shop_word[$i]['WID'] == 'SVF070'){
+				$type = 'SVF070';
+			}
+		}
+		
+		$word_all_wid = $this -> database['word_all'][$source['SID']];
+		
+		for($i = 0; $i < count($word_all_wid); $i++){
+			if($source['WID'] == $word_all_wid[$i]['WID']){
+				$code = $this -> database['ensen_word'][($word_all_wid[$i]['PARAM1'])][0]['PID'];
+			}
+		}
+		
+		$name = $this -> database['ensen_word_name'][$code][0]['NAME'];
+		$order = intval($this -> counter);
+		
+		$this -> counter += 1;
+		
+	} else if (preg_match("/MEISTA(\d*)/", $source['WID'])){
+		
+		$shop_word = $this -> database['shop_word'][$source['SID']];
+		
+		for($i = 0; $i < count($shop_word); $i++){
+			if($shop_word[$i]['WID'] == 'SVF059'){
+				$type = 'SVF059';
+			}
+		}
+		
+		$word_all_wid = $this -> database['word_all'][$source['SID']];
+		
+		for($i = 0; $i < count($word_all_wid); $i++){
+			if($source['WID'] == $word_all_wid[$i]['WID']){
+				$code = $this -> database['ensen_word'][($word_all_wid[$i]['PARAM1'])][0]['PID'];
+			}
+		}
+		
+		$name = $this -> database['ensen_word_name'][$code][0]['NAME'];
+		$order = intval($this -> counter);
+		
+		$this -> counter += 1;
+		
+	} else if (preg_match("/KINSTA(\d*)/", $source['WID'])){
+		
+		$shop_word = $this -> database['shop_word'][$source['SID']];
+		
+		for($i = 0; $i < count($shop_word); $i++){
+			if($shop_word[$i]['WID'] == 'SVF071'){
+				$type = 'SVF071';
+			}
+		}
+		
+		$word_all_wid = $this -> database['word_all'][$source['SID']];
+		
+		for($i = 0; $i < count($word_all_wid); $i++){
+			if($source['WID'] == $word_all_wid[$i]['WID']){
+				$code = $this -> database['ensen_word'][($word_all_wid[$i]['PARAM1'])][0]['PID'];
+			}
+		}
+		
+		$name = $this -> database['ensen_word_name'][$code][0]['NAME'];
+		$order = intval($this -> counter);
+		
+		$this -> counter += 1;
+		
+	} else if (preg_match("/KEIOSTA(\d*)/", $source['WID'])){
+		
+		$shop_word = $this -> database['shop_word'][$source['SID']];
+		
+		for($i = 0; $i < count($shop_word); $i++){
+			if($shop_word[$i]['WID'] == 'SVF078'){
+				$type = 'SVF078';
+			}
+		}
+		
+		$word_all_wid = $this -> database['word_all'][$source['SID']];
+		
+		for($i = 0; $i < count($word_all_wid); $i++){
+			if($source['WID'] == $word_all_wid[$i]['WID']){
+				$code = $this -> database['ensen_word'][($word_all_wid[$i]['PARAM1'])][0]['PID'];
+			}
+		}
+		
+		$name = $this -> database['ensen_word_name'][$code][0]['NAME'];
+		$order = intval($this -> counter);
+		
+		$this -> counter += 1;
+		
+	} else if (preg_match("/OSAKAKANJYOSTA(\d*)/", $source['WID'])){
+		
+		$shop_word = $this -> database['shop_word'][$source['SID']];
+		
+		for($i = 0; $i < count($shop_word); $i++){
+			if($shop_word[$i]['WID'] == 'SVF169'){
+				$type = 'SVF169';
+			}
+		}
+		
+		$word_all_wid = $this -> database['word_all'][$source['SID']];
+		
+		for($i = 0; $i < count($word_all_wid); $i++){
+			if($source['WID'] == $word_all_wid[$i]['WID']){
+				$code = $this -> database['ensen_word'][($word_all_wid[$i]['PARAM1'])][0]['PID'];
+			}
+		}
+		
+		$name = $this -> database['ensen_word_name'][$code][0]['NAME'];
+		$order = intval($this -> counter);
+		
+		$this -> counter += 1;
+		
+	}
+	
+	if(!empty($code)){
+		$value = $tab . "<" . $this -> tag . " type=\"" . $type . "\" code=\"" . $code . "\" order=\"" . $order . "\">" . $name . "</" . $this -> tag . ">\n";
+	}
+	
+}
+
+?>

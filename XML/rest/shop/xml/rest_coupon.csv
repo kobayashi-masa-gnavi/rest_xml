@@ -1,0 +1,50 @@
+項目名,XMLタグ見本,備考,ＤＢポジション（見本）,XMLタグ,タグアトリビュート,タグバリュー,システム内名称,親名称,取得ＤＢ名,取得時検索ＤＢKey,使用カラム名,必須,複数回,正規表現,タグ内必須,ＯＲＤＥＲ補正,現在の時刻変換,独自実装ナンバー
+<クーポン情報ルートノード>,<rest_coupon>,,,rest_coupon,,,rest_coupon,root,shop,ID,,●,,,,,,
+新クーポン使用フラグ,    <coupon_switch_f>,,,coupon_switch_f,,1,flags_coupon_switch_f,rest_coupon,,,,,,,,,,COUPON_SWITCH_F_FLAG
+店舗番号(G番),    <id>,,,id,,&ID,id,rest_coupon,,,,●,,,,,,
+,,,,,,,&ID,id,shop_info,ID,ID,,,,,,,
+XMLファイル更新日時,    <update_date>,,,update_date,,&DATE,update_date,rest_coupon,,,,●,,,,,,
+,,,,,,,&DATE,update_date,,,UPDATEDATE,,,,,,●,
+クーポンタイプ,    <secret>,,,secret,,,secret,rest_coupon,,,,,,,●,,,
+<店舗クーポン情報ノード開始タグ>,        <coupon order =(0-1)>,,,coupon,,,secret_coupon,secret,coupon,ID,,,,,,,,SECRET_COUPON
+クーポン掲出フラグ,            <coupon_f>,,,coupon_f,,,,,,,,,,,,,,
+モバイルクーポン掲出フラグ,            <mobile_coupon_f>,,,mobile_coupon_f,,,,,,,,,,,,,,
+クーポン期限開始日,            <start_date>,,,start_date,,,,,,,,,,,,,,
+クーポン期限終了日,            <end_date>,,,end_date,,,,,,,,,,,,,,
+クーポン内容,            <content>,,,content,,,,,,,,,,,,,,
+クーポン注意文,            <caution order=(0-2)>,,,caution,,,,,,,,,,,,,,
+クーポン自動更新(0:なし  1:あり),            <autoreload>,,,autoreload,,,,,,,,,,,,,,
+クーポン内容を空白(0x20)区切りでつなげたもの,            <coupontext>,,,coupontext,,,,,,,,,,,,,,
+クーポン有効期限表示（0:なし　1:あり）,            <show_limit>,,,show_limit,,,,,,,,,,,,,,
+クーポン画像パス,            <coupon_img>,,,coupon_img,,,,,,,,,,,,,,
+クーポン内容更新日,            <coupon_lastupdate>,,,coupon_lastupdate,,,,,,,,,,,,,,
+<新・店舗クーポン情報ノード開始タグ>,        <secret_new>,,,secret_new,,,secret_new,secret,,,,,,,●,,,
+<店舗各個クーポン情報ノード開始タグ>,            <coupon order=(0-n)>,,,coupon,"order=""&ORDER""",,secret_new_coupon,secret_new,coupon_new,ID,,,●,,,,,
+,,,,,,,&TYPE_CHECK,secret_new_coupon,,,COUPON_TYPE,●,,/^1$/,,,,
+,,,,,,,&FLAG_CHECK,secret_new_coupon,,,ACTIVE_F,●,,/^1$/,,,,
+,,,,,,,&ORDER,secret_new_coupon,,,COUPON_ORDER,●,,,,,,
+クーポン期限開始日,              <start_date>,,,start_date,,&DATE,secret_new_coupon_start_date,secret_new_coupon,,,,,,,,,,
+,,,,,,,&DATE,secret_new_coupon_start_date,,,START_DATE,●,,,,,,
+クーポン期限終了日,              <end_date>,,,end_date,,&DATE,secret_new_coupon_end_date,secret_new_coupon,,,,,,,,,,
+,,,,,,,&DATE,secret_new_coupon_end_date,,,END_DATE,●,,,,,,
+クーポン内容,              <content>,,,content,,&CONTENT,secret_new_coupon_content,secret_new_coupon,,,,,,,,,,
+,,,,,,,&CONTENT,secret_new_coupon_content,,,COUPON_CONTENT,●,,,,,,E_LF_FF
+クーポン注意文１,              <caution order=(0-4)>,,,caution,"order=""0""",&CAUTION,secret_new_coupon_caution1,secret_new_coupon,,,,,,,,,,
+,,,,,,,&CAUTION,secret_new_coupon_caution1,,,COUPON_CAUTION1,●,,,,,,E_LF_FF
+クーポン注意文２,              <caution order=(0-4)>,,,caution,"order=""1""",&CAUTION,secret_new_coupon_caution2,secret_new_coupon,,,,,,,,,,
+,,,,,,,&CAUTION,secret_new_coupon_caution2,,,COUPON_CAUTION2,●,,,,,,E_LF_FF
+クーポン注意文３,              <caution order=(0-4)>,,,caution,"order=""2""",&CAUTION,secret_new_coupon_caution3,secret_new_coupon,,,,,,,,,,
+,,,,,,,&CAUTION,secret_new_coupon_caution3,,,COUPON_CAUTION3,●,,,,,,E_LF_FF
+クーポン注意文４,              <caution order=(0-4)>,,,caution,"order=""3""",&CAUTION,secret_new_coupon_caution4,secret_new_coupon,,,,,,,,,,
+,,,,,,,&CAUTION,secret_new_coupon_caution4,,,COUPON_CAUTION4,●,,,,,,E_LF_FF
+クーポン注意文５,              <caution order=(0-4)>,,,caution,"order=""4""",&CAUTION,secret_new_coupon_caution5,secret_new_coupon,,,,,,,,,,
+,,,,,,,&CAUTION,secret_new_coupon_caution5,,,COUPON_CAUTION5,●,,,,,,E_LF_FF
+クーポン自動更新,              <autoreload>,,,autoreload,,&STATE,secret_new_coupon_autoreload,secret_new_coupon,,ID,,,,,,,,
+,,,,,,,&STATE,secret_new_coupon_autoreload,,,AUTORELOAD_F,●,,,,,,
+クーポン内容,              <coupontext>,,,coupontext,,&CONTENT,secret_new_coupon_coupontext,secret_new_coupon,,,,,,,,,,
+,,,,,,,&CONTENT,secret_new_coupon_coupontext,,,COUPON_CONTENT,●,,,,,,E_LF_FF
+クーポン自動更新,              <show_limit>,,,show_limit,,&STATE,secret_new_coupon_show_limit,secret_new_coupon,,ID,,,,,,,,
+,,,,,,,&STATE,secret_new_coupon_show_limit,,,DISPLAY_DATE_F,●,,,,,,
+クーポン内容更新日,              <coupon_lastupdate>,,,start_date,,&DATE,secret_new_coupon_start_date,secret_new_coupon,,,,,,,,,,
+,,,,,,,&DATE,secret_new_coupon_start_date,,,LAST_UPDATE_DATE,●,,,,,,
+クーポン内容,           <coupontext_all_new>,,,coupontext_all_new,,,secret_new_coupontext_all_new,secret_new,,ID,,,,,,,,COUPONTEXT_ALL_NEW

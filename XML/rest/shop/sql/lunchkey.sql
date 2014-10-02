@@ -1,0 +1,7 @@
+SELECT
+ ID,
+ KEYWORD,
+ REGISTDATE,
+ UPDATEDATE
+ FROM restaurant.lunch_keyword
+ WHERE @WHERE

@@ -1,0 +1,37 @@
+<?php
+//***************************************************************************************//
+//●タグそのものの独自実装のプログラムについて                                           //
+//      XMLTree.class.phpのクラス内部関数tag_sp_logicでそのまま使用されるＰＨＰです      //
+//      ＸＭＬロードマップの独自実装名でタグに付けた名前を                               //
+//      そのままファイル名にし、$logic_name とファイル名を比較して通してください         //
+//      使用できる変数は以下の通りです                                                   //
+//          $source                     （現在のタグポジションのデータ）                 //
+//          $logic_name                 （ロジックの名前）                               //
+//          $tab                        （現在のクラスの階層スペース）                   //
+//          と、XMLツリークラスの内部変数です                                            //
+//          ($this -> database や $this -> tag など）                                    //
+//                                                                                       //
+//***************************************************************************************//
+if($logic_name == 'BRAND_FAIR_F'){
+	$brand_info = $this->database['brand_info'];
+
+	$fair1_status = $brand_info[$source['BRAND_ID']][0]['FAIR1_STATUS'];
+//	$fair2_status = $brand_info[$source['BRAND_ID']][0]['FAIR2_STATUS'];
+//	$fair3_status = $brand_info[$source['BRAND_ID']][0]['FAIR3_STATUS'];
+	
+	$url =  '';
+	$fair_f = 0;
+	if($fair1_status != 0){
+		$url = $brand_info[$source['BRAND_ID']][0]['URL_FAIR1'];
+		$fair_f = 1;
+	} //else if($fair2_status != 0){
+//		$url = $brand_info[$source['BRAND_ID']][0]['URL_FAIR2'];
+//		$fair_f = 1;
+//	} else if($fair3_status != 0){
+//		$url = $brand_info[$source['BRAND_ID']][0]['URL_FAIR3'];
+//		$fair_f = 1;
+//	}
+	
+	$value = $tab . "<fair_f url = \"$url\">$fair_f</fair_f>\n";
+}
+?>

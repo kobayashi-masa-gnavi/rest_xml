@@ -1,0 +1,22 @@
+項目名,XMLタグ見本,備考,ＤＢポジション（見本）,XMLタグ,タグアトリビュート,タグバリュー,システム内名称,親名称,取得ＤＢ名,取得時検索ＤＢKey,使用カラム名,必須,複数回,正規表現,タグ内必須,ＯＲＤＥＲ補正,現在の時刻変換,独自実装ナンバー
+,<rest_menu>,,,rest_menu,,,rest_menu,root,shop,ID,,●,,,,,,
+,    <id url=xxxx>,,,id,"url=""&URL""",&VALUE,id,rest_menu,,,,●,,,,,,
+,,,,,,,&URL,id,,,DIRECTORY,,,,,,,
+,,,,,,,&VALUE,id,shop_info,ID,ID,,,,,,,
+,    <update_date>,,,update_date,,&DATE,update_date,rest_menu,,,,●,,,,,,
+,,,,,,,&DATE,update_date,,,ID,,,,,,●,
+,    <menu_tax>,,,menu_tax,,&TAX,menu_tax,rest_menu,,,,,,,,,,
+,,,,,,,&TAX,menu_tax,,,TAXIN,●,,,,,,
+,    <menutext>,,,menutext,,,menutext,rest_menu,,,,●,,,,,,MENU_TAB_TEXT
+,    <menutext_tab1>,,,menutext_tab1,,,menutext_tab1,rest_menu,,,,,,,,,,MENU_TAB1_LOGIC
+,    <menutext_tab2>,,,menutext_tab2,,,menutext_tab2,rest_menu,,,,,,,,,,MENU_TAB2_LOGIC
+,    <menutext_tab3>,,,menutext_tab3,,,menutext_tab3,rest_menu,,,,,,,,,,MENU_TAB3_LOGIC
+,    <menutext_tab4>,,,menutext_tab4,,,menutext_tab4,rest_menu,,,,,,,,,,MENU_TAB4_LOGIC
+,    <menutext_tab5>,,,menutext_tab5,,,menutext_tab5,rest_menu,,,,,,,,,,MENU_TAB5_LOGIC
+,    <menutext_tab6>,,,menutext_tab6,,,menutext_tab6,rest_menu,,,,,,,,,,MENU_TAB6_LOGIC
+,    <menutext_tab7>,,,menutext_tab7,,,menutext_tab7,rest_menu,,,,,,,,,,MENU_TAB7_LOGIC
+,    <menutext_tab8>,,,menutext_tab8,,,menutext_tab8,rest_menu,,,,,,,,,,MENU_TAB8_LOGIC
+,    <lunch>,,,lunch,,,lunch,rest_menu,lunch,ID,,●,,,,,,
+,        <menu_tax>,,,menu_tax,,&TAX,lunch_menu_tax,lunch,,,,,,,,,,
+,,,,,,,&TAX,lunch_menu_tax,,,LUNCH_MENU_TAX,●,,,,,,
+,        <menutext>,,,menutext,,,lunch_menutext,lunch,,,,,,,,,,LUNCH_MENU_TEXT_LOGIC

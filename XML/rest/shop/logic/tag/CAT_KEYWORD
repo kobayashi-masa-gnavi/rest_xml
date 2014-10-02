@@ -1,0 +1,40 @@
+<?php
+//***************************************************************************************//
+//●タグそのものの独自実装のプログラムについて                                           //
+//      XMLTree.class.phpのクラス内部関数tag_sp_logicでそのまま使用されるＰＨＰです      //
+//      ＸＭＬロードマップの独自実装名でタグに付けた名前を                               //
+//      そのままファイル名にし、$logic_name とファイル名を比較して通してください         //
+//      使用できる変数は以下の通りです                                                   //
+//          $source                     （現在のタグポジションのデータ）                 //
+//          $logic_name                 （ロジックの名前）                               //
+//          $tab                        （現在のクラスの階層スペース）                   //
+//          と、XMLツリークラスの内部変数です                                            //
+//          ($this -> database や $this -> tag など）                                    //
+//                                                                                       //
+//***************************************************************************************//
+if($logic_name == 'CAT_KEYWORD'){
+
+	$ID = $source['ID'];
+	$word = array();
+
+
+	$word_all   = $this->database['word_all'];
+	$special_word_name = $this->database['special_word_name'];
+
+	for($i=0;$i<sizeof($word_all[$ID]);$i++){
+		$wid = $word_all[$ID][$i]['WID'];
+
+		if(preg_match('/CATK(\d*)/',$wid)){
+			$keyword .= $wid . ":" . $special_word_name[$wid][0]['NAME'] . ";";
+		}
+	}
+
+	$keyword = trim($keyword,";");
+	
+	if(empty($keyword)){
+		$value = $tab . "<keyword/>\n";
+	} else {
+		$value = $tab . "<keyword>$keyword</keyword>\n";
+	}
+}
+?>

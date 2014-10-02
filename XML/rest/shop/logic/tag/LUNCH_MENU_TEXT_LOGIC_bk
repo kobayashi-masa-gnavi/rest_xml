@@ -1,0 +1,148 @@
+<?php
+//***************************************************************************************//
+//●タグそのものの独自実装のプログラムについて                                           //
+//      XMLTree.class.phpのクラス内部関数tag_sp_logicでそのまま使用されるＰＨＰです      //
+//      ＸＭＬロードマップの独自実装名でタグに付けた名前を                               //
+//      そのままファイル名にし、$logic_name とファイル名を比較して通してください         //
+//      使用できる変数は以下の通りです                                                   //
+//          $source                     （現在のタグポジションのデータ）                 //
+//          $logic_name                 （ロジックの名前）                               //
+//          $tab                        （現在のクラスの階層スペース）                   //
+//          と、XMLツリークラスの内部変数です                                            //
+//          ($this -> database や $this -> tag など）                                    //
+//                                                                                       //
+//***************************************************************************************//
+if($logic_name == 'LUNCH_MENU_TEXT_LOGIC'){
+	
+	$line = "";
+	
+	$fr = "～";
+	$yen = "円";
+	
+	$use_source = $this -> database['lunchmenutext'][$source['ID']];
+	
+	for($i = 0; $i < count($use_source); $i++){
+		
+		$name =		$use_source[$i]['MENU_NAME'];
+		$item =		$use_source[$i]['MENU_ITEM'];
+		$price1 =	$use_source[$i]['MENU_PRICE1'];
+		$price2 =	$use_source[$i]['MENU_PRICE2'];
+		$price3 =	$use_source[$i]['MENU_PRICE3'];
+		$from =		$use_source[$i]['MENU_FROM'];
+		$item_2 =	$use_source[$i]['MENU_ITEM_2'];
+		$price1_2 =	$use_source[$i]['MENU_PRICE1_2'];
+		$price2_2 =	$use_source[$i]['MENU_PRICE2_2'];
+		$price3_2 =	$use_source[$i]['MENU_PRICE3_2'];
+		$from_2 =	$use_source[$i]['MENU_FROM_2'];
+		$item_3 =	$use_source[$i]['MENU_ITEM_3'];
+		$price1_3 =	$use_source[$i]['MENU_PRICE1_3'];
+		$price2_3 =	$use_source[$i]['MENU_PRICE2_3'];
+		$price3_3 =	$use_source[$i]['MENU_PRICE3_3'];
+		$from_3 =	$use_source[$i]['MENU_FROM_3'];
+		
+		$name = preg_replace("/,|，/", "", $name);
+		$name = preg_replace("/\n/", " ", $name);
+		$name = str_replace("　", " ", $name);
+		$name = preg_replace("/[\s]+/", " ", $name);
+		$name = trim($name);
+		$name = preg_replace("/[[:cntrl:]]/", "", $name);
+		
+		$item = preg_replace("/,|，/", "", $item);
+		$item = preg_replace("/\n/", "", $item);
+		$item = str_replace("　", " ", $item);
+		$item = preg_replace("/[\s]+/", "", $item);
+		$item = trim($item);
+		$item = preg_replace("/[[:cntrl:]]/", "", $item);
+		$item = (empty($item) ? '' : $item);
+		
+		$item_2 = preg_replace("/,|，/", "", $item_2);
+		$item_2 = preg_replace("/\n/", "", $item_2);
+		$item_2 = str_replace("　", " ", $item_2);
+		$item_2 = preg_replace("/[\s]+/", "", $item_2);
+		$item_2 = trim($item_2);
+		$item_2 = preg_replace("/[[:cntrl:]]/", "", $item_2);
+		$item_2 = (empty($item_2) ? '' : $item_2);
+		
+		$item_3 = preg_replace("/,|，/", "", $item_3);
+		$item_3 = preg_replace("/\n/", "", $item_3);
+		$item_3 = str_replace("　", " ", $item_3);
+		$item_3 = preg_replace("/[\s]+/", "", $item_3);
+		$item_3 = trim($item_3);
+		$item_3 = preg_replace("/[[:cntrl:]]/", "", $item_3);
+		$item_3 = (empty($item_3) ? '' : $item_3);
+		
+		$price3 = preg_replace("/,|，/", "", $price3);
+		$price3 = preg_replace("/\n/", "", $price3);
+		$price3 = str_replace("　", " ", $price3);
+		$price3 = preg_replace("/[\s]+/", "", $price3);
+		$price3 = trim($price3);
+		$price3 = preg_replace("/[[:cntrl:]]/", "", $price3);
+		
+		$price3_2 = preg_replace("/,|，/", "", $price3_2);
+		$price3_2 = preg_replace("/\n/", "", $price3_2);
+		$price3_2 = str_replace("　", " ", $price3_2);
+		$price3_2 = preg_replace("/[\s]+/", "", $price3_2);
+		$price3_2 = trim($price3_2);
+		$price3_2 = preg_replace("/[[:cntrl:]]/", "", $price3_2);
+		
+		$price3_3 = preg_replace("/,|，/", "", $price3_3);
+		$price3_3 = preg_replace("/\n/", "", $price3_3);
+		$price3_2 = str_replace("　", " ", $price3_2);
+		$price3_3 = preg_replace("/[\s]+/", "", $price3_3);
+		$price3_3 = trim($price3_3);
+		$price3_3 = preg_replace("/[[:cntrl:]]/", "", $price3_3);
+		
+		$price1 = 	str_replace("　", " ", $price1);
+		$price2 = 	str_replace("　", " ", $price2);
+		$price1_2 = str_replace("　", " ", $price1_2);
+		$price2_2 = str_replace("　", " ", $price2_2);
+		$price1_3 = str_replace("　", " ", $price1_3);
+		$price2_3 = str_replace("　", " ", $price2_3);
+		
+		$price1 = 	trim($price1);
+		$price2 = 	trim($price2);
+		$price1_2 = trim($price1_2);
+		$price2_2 = trim($price2_2);
+		$price1_3 = trim($price1_3);
+		$price2_3 = trim($price2_3);
+		
+		$line1 = $item . (!empty($price1) ? $price1 . $yen : '') . 
+				((!empty($price1)) && (!empty($price2)) || (!empty($from)) ? $fr : '') .
+				(!empty($price2) ? ' ' . $price2 . $yen : '') . 
+				(!empty($price3) ? ' ' . $price3 . $yen : '');
+		
+		$line2 = $item_2 . (!empty($price1_2) ? $price1_2 . $yen : '') . 
+				((!empty($price1_2)) && (!empty($price2_2)) || (!empty($from_2)) ? $fr : '') .
+				(!empty($price2_2) ? ' ' . $price2_2 . $yen : '') . 
+				(!empty($price3_2) ? ' ' . $price3_2 . $yen : '');
+		
+		$line3 = $item_3 . (!empty($price1_3) ? $price1_3 . $yen : '') . 
+				((!empty($price1_3)) && (!empty($price2_3)) || (!empty($from_3)) ? $fr : '') .
+				(!empty($price2_3) ? ' ' . $price2_3 . $yen : '') . 
+				(!empty($price3_3) ? ' ' . $price3_3 . $yen : '');
+				
+		$name = (preg_match("/^([ 　]+)$/", $name) ? '' : $name);
+		$line1 = (preg_match("/^([ 　]+)$/", $line1) ? '' : $line1);
+		$line2 = (preg_match("/^([ 　]+)$/", $line2) ? '' : $line2);
+		$line3 = (preg_match("/^([ 　]+)$/", $line3) ? '' : $line3);
+		
+		if(!empty($name)){
+			$line .= $name . "," . $line1 . "," . $line2 . "," . $line3 . "," . chr(0x0c);
+		}
+	}
+	
+	if(!($line == "")){
+		$line = mb_convert_kana($line, "KV", "UTF-8");
+		if(preg_match("/[<>]/", $line) || preg_match("/&/", $line)){
+			$line = html_entity_decode($line);
+			$line = htmlspecialchars($line);
+		}
+		$line  = preg_replace("/[\s]+/", " ", $line);
+		$line = mb_ereg_replace(chr(0x0c), chr(0x0a), $line);
+		$value = $tab . "<" . $this -> tag . ">" . $line . "</" . $this -> tag . ">\n";
+	} else {
+		$value = $tab . "<" . $this -> tag . "/>\n";
+	}
+}
+
+?>

@@ -1,0 +1,18 @@
+項目名,XMLタグ見本,備考,ＤＢポジション（見本）,XMLタグ,タグアトリビュート,タグバリュー,システム内名称,親名称,取得ＤＢ名,取得時検索ＤＢKey,使用カラム名,必須,複数回,正規表現,タグ内必須,ＯＲＤＥＲ補正,現在の時刻変換,独自実装ナンバー
+,    <rest_suica>,,,rest_suica,,,rest_suica,root,,,,●,,,●,,,
+,        <id>xxxxxx</id>,,,id,,&CODE,id,rest_suica,suica,ID,,●,,,,,,
+,,,,,,,&CODE,id,,,gid,●,,,,,,
+,        <update_date>xxxxxx</update_date>,,,update_date,,&DATE,suica_update_date,rest_suica,,,,●,,,,,,
+,,,,,,,&DATE,suica_update_date,,,,●,,,,,●,
+,        <contract>xxxxxx</contract>,,,contract,,&CODE,suica_contract,rest_suica,suica,ID,,,,,,,,
+,,,,,,,&CODE,suica_contract,,,service_type,●,,/^[^9]$/,,,,
+,        <coupon>,,,coupon,,,coupon,rest_suica,suica,ID,,,,,,,,
+,,,,,,,&CODE,coupon,,,service_type,●,,/^[^9]$/,,,,
+,            <start_date>xxxxxx</start_date>,,,start_date,,,suica_start_date,coupon,,,,,,,,,,SUICA_START_DATE
+,            <end_date>xxxxxx</end_date>,,,end_date,,,suica_end_date,coupon,,,,,,,,,,SUICA_END_DATE
+,            <content>xxxxxx</content>,,,content,,,suica_content,coupon,,,,,,,,,,SUICA_CONTENT
+,            <caution order=x>xxxxxx</caution>,,,caution,,,suica_caution,coupon,,,,,,,,,,SUICA_CAUTION
+,            <pr>xxxxxx</pr>,,,pr,,,suica_pr,coupon,,,,,,,,,,SUICA_PR
+,            <image url=xxx caption=xxx>1</image>,,,image,,,suica_image,coupon,,,,,,,,,,SUICA_IMAGE
+,            <mobile_f>xxxxxx</mobile_f>,,,mobile_f,,&CODE,suica_mobile_flg,coupon,suica,gid,,
+,,,,,,,&CODE,suica_mobile_flg,,,mobile_flg,●
