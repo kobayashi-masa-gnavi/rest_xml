@@ -33,7 +33,7 @@ if(!empty($lines)){
 
     //前回バッチ起動時の処理で出力した最終処理更新日時情報を取得する
     if (file_exists(LOG_PATH.LAST_UPDATE_FILE)) {
-        $fgetResult = file(LOG_PATH.LAST_UPDATE_FILE, FILE_IGNORE_NEW_LINES);
+        $fgetResult = file(LOG_PATH.LAST_UPDATE_FILE);
     }
     $insertData = "";   //出力内容
 
