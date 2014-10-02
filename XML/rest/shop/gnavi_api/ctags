@@ -1,0 +1,462 @@
+!_TAG_FILE_FORMAT	2	/extended format; --format=1 will not append ;" to lines/
+!_TAG_FILE_SORTED	1	/0=unsorted, 1=sorted, 2=foldcase/
+!_TAG_PROGRAM_AUTHOR	Darren Hiebert	/dhiebert@users.sourceforge.net/
+!_TAG_PROGRAM_JP_AUTHOR	Hirohito Higashi	/h_east@pop11.odn.ne.jp/
+!_TAG_PROGRAM_JP_URL	http://hp.vector.co.jp/authors/VA025040/	//
+!_TAG_PROGRAM_NAME	Exuberant Ctags	//
+!_TAG_PROGRAM_URL	http://ctags.sourceforge.net	/official site/
+!_TAG_PROGRAM_VERSION	5.4J1	//
+DB	.\database\DB.php	/^class DB$/;"	c
+DB_Error	.\database\DB.php	/^    function DB_Error($code = DB_ERROR, $mode = PEAR_ERROR_RETURN,$/;"	f
+DB_Error	.\database\DB.php	/^class DB_Error extends PEAR_Error$/;"	c
+DB_common	.\database\DB\common.php	/^    function DB_common()$/;"	f
+DB_common	.\database\DB\common.php	/^class DB_common extends PEAR$/;"	c
+DB_dbase	.\database\DB\dbase.php	/^    function DB_dbase()$/;"	f
+DB_dbase	.\database\DB\dbase.php	/^class DB_dbase extends DB_common$/;"	c
+DB_fbsql	.\database\DB\fbsql.php	/^    function DB_fbsql()$/;"	f
+DB_fbsql	.\database\DB\fbsql.php	/^class DB_fbsql extends DB_common$/;"	c
+DB_ibase	.\database\DB\ibase.php	/^    function DB_ibase()$/;"	f
+DB_ibase	.\database\DB\ibase.php	/^class DB_ibase extends DB_common$/;"	c
+DB_ifx	.\database\DB\ifx.php	/^    function DB_ifx()$/;"	f
+DB_ifx	.\database\DB\ifx.php	/^class DB_ifx extends DB_common$/;"	c
+DB_msql	.\database\DB\msql.php	/^    function DB_msql()$/;"	f
+DB_msql	.\database\DB\msql.php	/^class DB_msql extends DB_common$/;"	c
+DB_mssql	.\database\DB\mssql.php	/^    function DB_mssql()$/;"	f
+DB_mssql	.\database\DB\mssql.php	/^class DB_mssql extends DB_common$/;"	c
+DB_mysql	.\database\DB\mysql.php	/^    function DB_mysql()$/;"	f
+DB_mysql	.\database\DB\mysql.php	/^class DB_mysql extends DB_common$/;"	c
+DB_mysqli	.\database\DB\mysqli.php	/^    function DB_mysqli()$/;"	f
+DB_mysqli	.\database\DB\mysqli.php	/^class DB_mysqli extends DB_common$/;"	c
+DB_oci8	.\database\DB\oci8.php	/^    function DB_oci8()$/;"	f
+DB_oci8	.\database\DB\oci8.php	/^class DB_oci8 extends DB_common$/;"	c
+DB_odbc	.\database\DB\odbc.php	/^    function DB_odbc()$/;"	f
+DB_odbc	.\database\DB\odbc.php	/^class DB_odbc extends DB_common$/;"	c
+DB_pgsql	.\database\DB\pgsql.php	/^    function DB_pgsql()$/;"	f
+DB_pgsql	.\database\DB\pgsql.php	/^class DB_pgsql extends DB_common$/;"	c
+DB_result	.\database\DB.php	/^    function DB_result(&$dbh, $result, $options = array())$/;"	f
+DB_result	.\database\DB.php	/^class DB_result$/;"	c
+DB_row	.\database\DB.php	/^    function DB_row(&$arr)$/;"	f
+DB_row	.\database\DB.php	/^class DB_row$/;"	c
+DB_sqlite	.\database\DB\sqlite.php	/^    function DB_sqlite()$/;"	f
+DB_sqlite	.\database\DB\sqlite.php	/^class DB_sqlite extends DB_common$/;"	c
+DB_storage	.\database\DB\storage.php	/^    function DB_storage($table, $keycolumn, &$dbh, $validator = null)$/;"	f
+DB_storage	.\database\DB\storage.php	/^class DB_storage extends PEAR$/;"	c
+DB_sybase	.\database\DB\sybase.php	/^    function DB_sybase()$/;"	f
+DB_sybase	.\database\DB\sybase.php	/^class DB_sybase extends DB_common$/;"	c
+PEAR	.\database\PEAR.php	/^    function PEAR($error_class = null)$/;"	f
+PEAR	.\database\PEAR.php	/^class PEAR$/;"	c
+PEAR_Error	.\database\PEAR.php	/^    function PEAR_Error($message = 'unknown error', $code = null,$/;"	f
+PEAR_Error	.\database\PEAR.php	/^class PEAR_Error$/;"	c
+System	.\database\System.php	/^class System$/;"	c
+XmlTree	.\classes\XmlTree.class.php	/^	function XmlTree($row, $name){$/;"	f
+XmlTree	.\classes\XmlTree.class.php	/^class XmlTree{$/;"	c
+_BCsequence	.\database\DB\mysql.php	/^    function _BCsequence($seqname)$/;"	f
+_BCsequence	.\database\DB\mysqli.php	/^    function _BCsequence($seqname)$/;"	f
+_DB_storage	.\database\DB\storage.php	/^    function _DB_storage()$/;"	f
+_PEAR	.\database\PEAR.php	/^    function _PEAR() {$/;"	f
+_PEAR_call_destructors	.\database\PEAR.php	/^function _PEAR_call_destructors()$/;"	f
+__sleep	.\database\DB\common.php	/^    function __sleep()$/;"	f
+__toString	.\database\DB\common.php	/^    function __toString()$/;"	f
+__wakeup	.\database\DB\common.php	/^    function __wakeup()$/;"	f
+_add_flag	.\database\DB\mssql.php	/^    function _add_flag(&$array, $value)$/;"	f
+_add_flag	.\database\DB\sybase.php	/^    function _add_flag(&$array, $value)$/;"	f
+_checkDelExpect	.\database\PEAR.php	/^    function _checkDelExpect($error_code)$/;"	f
+_convertNullArrayValuesToEmpty	.\database\DB\common.php	/^    function _convertNullArrayValuesToEmpty(&$array)$/;"	f
+_dirToStruct	.\database\System.php	/^    function _dirToStruct($sPath, $maxinst, $aktinst = 0)$/;"	f
+_ibaseFieldFlags	.\database\DB\ibase.php	/^    function _ibaseFieldFlags($field_name, $table_name)$/;"	f
+_makeWhere	.\database\DB\storage.php	/^    function _makeWhere($keyval = null)$/;"	f
+_mssql_field_flags	.\database\DB\mssql.php	/^    function _mssql_field_flags($table, $column)$/;"	f
+_multipleToStruct	.\database\System.php	/^    function _multipleToStruct($files)$/;"	f
+_parseArgs	.\database\System.php	/^    function _parseArgs($argv, $short_options, $long_options = null)$/;"	f
+_pgFieldFlags	.\database\DB\pgsql.php	/^    function _pgFieldFlags($resource, $num_field, $table_name)$/;"	f
+_removeTmpFiles	.\database\System.php	/^    function _removeTmpFiles()$/;"	f
+_rtrimArrayValues	.\database\DB\common.php	/^    function _rtrimArrayValues(&$array)$/;"	f
+_sybase_field_flags	.\database\DB\sybase.php	/^    function _sybase_field_flags($table, $column)$/;"	f
+addUserInfo	.\database\PEAR.php	/^    function addUserInfo($info)$/;"	f
+affectedRows	.\database\DB\common.php	/^    function affectedRows()$/;"	f
+affectedRows	.\database\DB\fbsql.php	/^    function affectedRows()$/;"	f
+affectedRows	.\database\DB\ibase.php	/^    function affectedRows()$/;"	f
+affectedRows	.\database\DB\ifx.php	/^    function affectedRows()$/;"	f
+affectedRows	.\database\DB\msql.php	/^    function affectedRows()$/;"	f
+affectedRows	.\database\DB\mssql.php	/^    function affectedRows()$/;"	f
+affectedRows	.\database\DB\mysql.php	/^    function affectedRows()$/;"	f
+affectedRows	.\database\DB\mysqli.php	/^    function affectedRows()$/;"	f
+affectedRows	.\database\DB\oci8.php	/^    function affectedRows()$/;"	f
+affectedRows	.\database\DB\odbc.php	/^    function affectedRows()$/;"	f
+affectedRows	.\database\DB\pgsql.php	/^    function affectedRows()$/;"	f
+affectedRows	.\database\DB\sqlite.php	/^    function affectedRows()$/;"	f
+affectedRows	.\database\DB\sybase.php	/^    function affectedRows()$/;"	f
+apiVersion	.\database\DB.php	/^    function apiVersion()$/;"	f
+autoCommit	.\database\DB\common.php	/^    function autoCommit($onoff = false)$/;"	f
+autoCommit	.\database\DB\fbsql.php	/^    function autoCommit($onoff=false)$/;"	f
+autoCommit	.\database\DB\ibase.php	/^    function autoCommit($onoff = false)$/;"	f
+autoCommit	.\database\DB\ifx.php	/^    function autoCommit($onoff = true)$/;"	f
+autoCommit	.\database\DB\mssql.php	/^    function autoCommit($onoff = false)$/;"	f
+autoCommit	.\database\DB\mysql.php	/^    function autoCommit($onoff = false)$/;"	f
+autoCommit	.\database\DB\mysqli.php	/^    function autoCommit($onoff = false)$/;"	f
+autoCommit	.\database\DB\oci8.php	/^    function autoCommit($onoff = false)$/;"	f
+autoCommit	.\database\DB\odbc.php	/^    function autoCommit($onoff = false)$/;"	f
+autoCommit	.\database\DB\pgsql.php	/^    function autoCommit($onoff = false)$/;"	f
+autoCommit	.\database\DB\sybase.php	/^    function autoCommit($onoff = false)$/;"	f
+autoExecute	.\database\DB\common.php	/^    function autoExecute($table, $fields_values, $mode = DB_AUTOQUERY_INSERT,$/;"	f
+autoPrepare	.\database\DB\common.php	/^    function autoPrepare($table, $table_fields, $mode = DB_AUTOQUERY_INSERT,$/;"	f
+buildManipSQL	.\database\DB\common.php	/^    function buildManipSQL($table, $table_fields, $mode, $where = false)$/;"	f
+cat	.\database\System.php	/^    function &cat($args)$/;"	f
+commit	.\database\DB\common.php	/^    function commit()$/;"	f
+commit	.\database\DB\fbsql.php	/^    function commit()$/;"	f
+commit	.\database\DB\ibase.php	/^    function commit()$/;"	f
+commit	.\database\DB\ifx.php	/^    function commit()$/;"	f
+commit	.\database\DB\mssql.php	/^    function commit()$/;"	f
+commit	.\database\DB\mysql.php	/^    function commit()$/;"	f
+commit	.\database\DB\mysqli.php	/^    function commit()$/;"	f
+commit	.\database\DB\oci8.php	/^    function commit()$/;"	f
+commit	.\database\DB\odbc.php	/^    function commit()$/;"	f
+commit	.\database\DB\pgsql.php	/^    function commit()$/;"	f
+commit	.\database\DB\sybase.php	/^    function commit()$/;"	f
+connect	.\database\DB.php	/^    function &connect($dsn, $options = array())$/;"	f
+connect	.\database\DB\dbase.php	/^    function connect($dsn, $persistent = false)$/;"	f
+connect	.\database\DB\fbsql.php	/^    function connect($dsn, $persistent = false)$/;"	f
+connect	.\database\DB\ibase.php	/^    function connect($dsn, $persistent = false)$/;"	f
+connect	.\database\DB\ifx.php	/^    function connect($dsn, $persistent = false)$/;"	f
+connect	.\database\DB\msql.php	/^    function connect($dsn, $persistent = false)$/;"	f
+connect	.\database\DB\mssql.php	/^    function connect($dsn, $persistent = false)$/;"	f
+connect	.\database\DB\mysql.php	/^    function connect($dsn, $persistent = false)$/;"	f
+connect	.\database\DB\mysqli.php	/^    function connect($dsn, $persistent = false)$/;"	f
+connect	.\database\DB\oci8.php	/^    function connect($dsn, $persistent = false)$/;"	f
+connect	.\database\DB\odbc.php	/^    function connect($dsn, $persistent = false)$/;"	f
+connect	.\database\DB\pgsql.php	/^    function connect($dsn, $persistent = false)$/;"	f
+connect	.\database\DB\sqlite.php	/^    function connect($dsn, $persistent = false)$/;"	f
+connect	.\database\DB\sybase.php	/^    function connect($dsn, $persistent = false)$/;"	f
+create	.\database\DB\storage.php	/^    function &create($table, &$data)$/;"	f
+createSequence	.\database\DB\common.php	/^    function createSequence($seq_name)$/;"	f
+createSequence	.\database\DB\fbsql.php	/^    function createSequence($seq_name)$/;"	f
+createSequence	.\database\DB\ibase.php	/^    function createSequence($seq_name)$/;"	f
+createSequence	.\database\DB\msql.php	/^    function createSequence($seq_name)$/;"	f
+createSequence	.\database\DB\mssql.php	/^    function createSequence($seq_name)$/;"	f
+createSequence	.\database\DB\mysql.php	/^    function createSequence($seq_name)$/;"	f
+createSequence	.\database\DB\mysqli.php	/^    function createSequence($seq_name)$/;"	f
+createSequence	.\database\DB\oci8.php	/^    function createSequence($seq_name)$/;"	f
+createSequence	.\database\DB\odbc.php	/^    function createSequence($seq_name)$/;"	f
+createSequence	.\database\DB\pgsql.php	/^    function createSequence($seq_name)$/;"	f
+createSequence	.\database\DB\sqlite.php	/^    function createSequence($seq_name)$/;"	f
+createSequence	.\database\DB\sybase.php	/^    function createSequence($seq_name)$/;"	f
+delExpect	.\database\PEAR.php	/^    function delExpect($error_code)$/;"	f
+disconnect	.\database\DB\dbase.php	/^    function disconnect()$/;"	f
+disconnect	.\database\DB\fbsql.php	/^    function disconnect()$/;"	f
+disconnect	.\database\DB\ibase.php	/^    function disconnect()$/;"	f
+disconnect	.\database\DB\ifx.php	/^    function disconnect()$/;"	f
+disconnect	.\database\DB\msql.php	/^    function disconnect()$/;"	f
+disconnect	.\database\DB\mssql.php	/^    function disconnect()$/;"	f
+disconnect	.\database\DB\mysql.php	/^    function disconnect()$/;"	f
+disconnect	.\database\DB\mysqli.php	/^    function disconnect()$/;"	f
+disconnect	.\database\DB\oci8.php	/^    function disconnect()$/;"	f
+disconnect	.\database\DB\odbc.php	/^    function disconnect()$/;"	f
+disconnect	.\database\DB\pgsql.php	/^    function disconnect()$/;"	f
+disconnect	.\database\DB\sqlite.php	/^    function disconnect()$/;"	f
+disconnect	.\database\DB\sybase.php	/^    function disconnect()$/;"	f
+dropSequence	.\database\DB\common.php	/^    function dropSequence($seq_name)$/;"	f
+dropSequence	.\database\DB\fbsql.php	/^    function dropSequence($seq_name)$/;"	f
+dropSequence	.\database\DB\ibase.php	/^    function dropSequence($seq_name)$/;"	f
+dropSequence	.\database\DB\msql.php	/^    function dropSequence($seq_name)$/;"	f
+dropSequence	.\database\DB\mssql.php	/^    function dropSequence($seq_name)$/;"	f
+dropSequence	.\database\DB\mysql.php	/^    function dropSequence($seq_name)$/;"	f
+dropSequence	.\database\DB\mysqli.php	/^    function dropSequence($seq_name)$/;"	f
+dropSequence	.\database\DB\oci8.php	/^    function dropSequence($seq_name)$/;"	f
+dropSequence	.\database\DB\odbc.php	/^    function dropSequence($seq_name)$/;"	f
+dropSequence	.\database\DB\pgsql.php	/^    function dropSequence($seq_name)$/;"	f
+dropSequence	.\database\DB\sqlite.php	/^    function dropSequence($seq_name)$/;"	f
+dropSequence	.\database\DB\sybase.php	/^    function dropSequence($seq_name)$/;"	f
+dump	.\database\DB\storage.php	/^    function dump()$/;"	f
+e	.\classes\XmlTree.class.php	/^	function e($str) {$/;"	f
+errorCode	.\database\DB\common.php	/^    function errorCode($nativecode)$/;"	f
+errorCode	.\database\DB\ibase.php	/^    function errorCode($nativecode = null)$/;"	f
+errorCode	.\database\DB\ifx.php	/^    function errorCode($nativecode)$/;"	f
+errorCode	.\database\DB\msql.php	/^    function errorCode($errormsg)$/;"	f
+errorCode	.\database\DB\mssql.php	/^    function errorCode($nativecode = null, $msg = '')$/;"	f
+errorCode	.\database\DB\pgsql.php	/^    function errorCode($errormsg)$/;"	f
+errorCode	.\database\DB\sqlite.php	/^    function errorCode($errormsg)$/;"	f
+errorCode	.\database\DB\sybase.php	/^    function errorCode($errormsg)$/;"	f
+errorMessage	.\database\DB.php	/^    function errorMessage($value)$/;"	f
+errorMessage	.\database\DB\common.php	/^    function errorMessage($dbcode)$/;"	f
+errorNative	.\database\DB\common.php	/^    function errorNative()$/;"	f
+errorNative	.\database\DB\fbsql.php	/^    function errorNative()$/;"	f
+errorNative	.\database\DB\ibase.php	/^    function errorNative()$/;"	f
+errorNative	.\database\DB\ifx.php	/^    function errorNative()$/;"	f
+errorNative	.\database\DB\msql.php	/^    function errorNative()$/;"	f
+errorNative	.\database\DB\mssql.php	/^    function errorNative()$/;"	f
+errorNative	.\database\DB\mysql.php	/^    function errorNative()$/;"	f
+errorNative	.\database\DB\mysqli.php	/^    function errorNative()$/;"	f
+errorNative	.\database\DB\oci8.php	/^    function errorNative()$/;"	f
+errorNative	.\database\DB\odbc.php	/^    function errorNative()$/;"	f
+errorNative	.\database\DB\pgsql.php	/^    function errorNative()$/;"	f
+errorNative	.\database\DB\sqlite.php	/^    function errorNative()$/;"	f
+errorNative	.\database\DB\sybase.php	/^    function errorNative()$/;"	f
+escapeSimple	.\database\DB\common.php	/^    function escapeSimple($str)$/;"	f
+escapeSimple	.\database\DB\msql.php	/^    function escapeSimple($str)$/;"	f
+escapeSimple	.\database\DB\mysql.php	/^    function escapeSimple($str)$/;"	f
+escapeSimple	.\database\DB\mysqli.php	/^    function escapeSimple($str)$/;"	f
+escapeSimple	.\database\DB\pgsql.php	/^    function escapeSimple($str)$/;"	f
+escapeSimple	.\database\DB\sqlite.php	/^    function escapeSimple($str)$/;"	f
+execute	.\database\DB\common.php	/^    function &execute($stmt, $data = array())$/;"	f
+execute	.\database\DB\ibase.php	/^    function &execute($stmt, $data = array())$/;"	f
+execute	.\database\DB\oci8.php	/^    function &execute($stmt, $data = array())$/;"	f
+executeEmulateQuery	.\database\DB\common.php	/^    function executeEmulateQuery($stmt, $data = array())$/;"	f
+executeMultiple	.\database\DB\common.php	/^    function executeMultiple($stmt, $data)$/;"	f
+expectError	.\database\PEAR.php	/^    function expectError($code = '*')$/;"	f
+factory	.\database\DB.php	/^    function &factory($type, $options = false)$/;"	f
+fbsqlRaiseError	.\database\DB\fbsql.php	/^    function fbsqlRaiseError($errno = null)$/;"	f
+fetchInto	.\database\DB.php	/^    function fetchInto(&$arr, $fetchmode = DB_FETCHMODE_DEFAULT, $rownum = null)$/;"	f
+fetchInto	.\database\DB\dbase.php	/^    function fetchInto($result, &$arr, $fetchmode, $rownum = null)$/;"	f
+fetchInto	.\database\DB\fbsql.php	/^    function fetchInto($result, &$arr, $fetchmode, $rownum = null)$/;"	f
+fetchInto	.\database\DB\ibase.php	/^    function fetchInto($result, &$arr, $fetchmode, $rownum = null)$/;"	f
+fetchInto	.\database\DB\ifx.php	/^    function fetchInto($result, &$arr, $fetchmode, $rownum = null)$/;"	f
+fetchInto	.\database\DB\msql.php	/^    function fetchInto($result, &$arr, $fetchmode, $rownum = null)$/;"	f
+fetchInto	.\database\DB\mssql.php	/^    function fetchInto($result, &$arr, $fetchmode, $rownum = null)$/;"	f
+fetchInto	.\database\DB\mysql.php	/^    function fetchInto($result, &$arr, $fetchmode, $rownum = null)$/;"	f
+fetchInto	.\database\DB\mysqli.php	/^    function fetchInto($result, &$arr, $fetchmode, $rownum = null)$/;"	f
+fetchInto	.\database\DB\oci8.php	/^    function fetchInto($result, &$arr, $fetchmode, $rownum = null)$/;"	f
+fetchInto	.\database\DB\odbc.php	/^    function fetchInto($result, &$arr, $fetchmode, $rownum = null)$/;"	f
+fetchInto	.\database\DB\pgsql.php	/^    function fetchInto($result, &$arr, $fetchmode, $rownum = null)$/;"	f
+fetchInto	.\database\DB\sqlite.php	/^    function fetchInto($result, &$arr, $fetchmode, $rownum = null)$/;"	f
+fetchInto	.\database\DB\sybase.php	/^    function fetchInto($result, &$arr, $fetchmode, $rownum = null)$/;"	f
+fetchRow	.\database\DB.php	/^    function &fetchRow($fetchmode = DB_FETCHMODE_DEFAULT, $rownum = null)$/;"	f
+find	.\database\System.php	/^    function find($args)$/;"	f
+free	.\database\DB.php	/^    function free()$/;"	f
+freePrepared	.\database\DB\common.php	/^    function freePrepared($stmt, $free_resource = true)$/;"	f
+freePrepared	.\database\DB\ibase.php	/^    function freePrepared($stmt, $free_resource = true)$/;"	f
+freePrepared	.\database\DB\oci8.php	/^    function freePrepared($stmt, $free_resource = true)$/;"	f
+freeQuery	.\database\DB\ibase.php	/^    function freeQuery($query)$/;"	f
+freeResult	.\database\DB\fbsql.php	/^    function freeResult($result)$/;"	f
+freeResult	.\database\DB\ibase.php	/^    function freeResult($result)$/;"	f
+freeResult	.\database\DB\ifx.php	/^    function freeResult($result)$/;"	f
+freeResult	.\database\DB\msql.php	/^    function freeResult($result)$/;"	f
+freeResult	.\database\DB\mssql.php	/^    function freeResult($result)$/;"	f
+freeResult	.\database\DB\mysql.php	/^    function freeResult($result)$/;"	f
+freeResult	.\database\DB\mysqli.php	/^    function freeResult($result)$/;"	f
+freeResult	.\database\DB\oci8.php	/^    function freeResult($result)$/;"	f
+freeResult	.\database\DB\odbc.php	/^    function freeResult($result)$/;"	f
+freeResult	.\database\DB\pgsql.php	/^    function freeResult($result)$/;"	f
+freeResult	.\database\DB\sqlite.php	/^    function freeResult(&$result)$/;"	f
+freeResult	.\database\DB\sybase.php	/^    function freeResult($result)$/;"	f
+get	.\database\DB\storage.php	/^    function &get($property)$/;"	f
+getAll	.\database\DB\common.php	/^    function &getAll($query, $params = array(),$/;"	f
+getAssoc	.\database\DB\common.php	/^    function &getAssoc($query, $force_array = false, $params = array(),$/;"	f
+getBacktrace	.\database\PEAR.php	/^    function getBacktrace($frame = null)$/;"	f
+getCallback	.\database\PEAR.php	/^    function getCallback() {$/;"	f
+getCode	.\database\PEAR.php	/^     function getCode()$/;"	f
+getCol	.\database\DB\common.php	/^    function &getCol($query, $col = 0, $params = array())$/;"	f
+getDBConnection	.\classes\XmlTree.class.php	/^	function getDBConnection(&$database){$/;"	f
+getDbFileStats	.\database\DB\sqlite.php	/^    function getDbFileStats($arg = '')$/;"	f
+getDebugInfo	.\database\PEAR.php	/^    function getDebugInfo()$/;"	f
+getListOf	.\database\DB\common.php	/^    function getListOf($type)$/;"	f
+getMessage	.\database\PEAR.php	/^    function getMessage()$/;"	f
+getMode	.\database\PEAR.php	/^    function getMode() {$/;"	f
+getOne	.\database\DB\common.php	/^    function &getOne($query, $params = array())$/;"	f
+getOption	.\database\DB\common.php	/^    function getOption($option)$/;"	f
+getQuery	.\database\DB.php	/^    function getQuery()$/;"	f
+getRow	.\database\DB\common.php	/^    function &getRow($query, $params = array(),$/;"	f
+getRowCounter	.\database\DB.php	/^    function getRowCounter()$/;"	f
+getSequenceName	.\database\DB\common.php	/^    function getSequenceName($sqn)$/;"	f
+getSpecialQuery	.\database\DB\common.php	/^    function getSpecialQuery($type)$/;"	f
+getSpecialQuery	.\database\DB\fbsql.php	/^    function getSpecialQuery($type)$/;"	f
+getSpecialQuery	.\database\DB\ibase.php	/^    function getSpecialQuery($type)$/;"	f
+getSpecialQuery	.\database\DB\ifx.php	/^    function getSpecialQuery($type)$/;"	f
+getSpecialQuery	.\database\DB\msql.php	/^    function getSpecialQuery($type)$/;"	f
+getSpecialQuery	.\database\DB\mssql.php	/^    function getSpecialQuery($type)$/;"	f
+getSpecialQuery	.\database\DB\mysql.php	/^    function getSpecialQuery($type)$/;"	f
+getSpecialQuery	.\database\DB\mysqli.php	/^    function getSpecialQuery($type)$/;"	f
+getSpecialQuery	.\database\DB\oci8.php	/^    function getSpecialQuery($type)$/;"	f
+getSpecialQuery	.\database\DB\odbc.php	/^    function getSpecialQuery($type)$/;"	f
+getSpecialQuery	.\database\DB\pgsql.php	/^    function getSpecialQuery($type)$/;"	f
+getSpecialQuery	.\database\DB\sqlite.php	/^    function getSpecialQuery($type, $args = array())$/;"	f
+getSpecialQuery	.\database\DB\sybase.php	/^    function getSpecialQuery($type)$/;"	f
+getStaticProperty	.\database\PEAR.php	/^    function &getStaticProperty($class, $var)$/;"	f
+getTables	.\database\DB\common.php	/^    function getTables()$/;"	f
+getType	.\database\PEAR.php	/^    function getType()$/;"	f
+getUserInfo	.\database\PEAR.php	/^    function getUserInfo()$/;"	f
+getXml	.\classes\XmlTree.class.php	/^	function getXml($source){$/;"	f
+get_xml_setting	.\Make_area_xml.php	/^function get_xml_setting($row){$/;"	f
+get_xml_setting	.\Make_card_xml.php	/^function get_xml_setting($row){$/;"	f
+get_xml_setting	.\Make_card_xml2.php	/^function get_xml_setting($row){$/;"	f
+get_xml_setting	.\Make_category_l_xml.php	/^function get_xml_setting($row){$/;"	f
+get_xml_setting	.\Make_category_s_xml.php	/^function get_xml_setting($row){$/;"	f
+get_xml_setting	.\Make_pref_xml.php	/^function get_xml_setting($row){$/;"	f
+get_xml_setting	.\test.php	/^function get_xml_setting($row){$/;"	f
+ibaseRaiseError	.\database\DB\ibase.php	/^    function &ibaseRaiseError($errno = null)$/;"	f
+ifxRaiseError	.\database\DB\ifx.php	/^    function ifxRaiseError($errno = null)$/;"	f
+insert	.\database\DB\storage.php	/^    function insert($newpk)$/;"	f
+isConnection	.\database\DB.php	/^    function isConnection($value)$/;"	f
+isError	.\database\DB.php	/^    function isError($value)$/;"	f
+isError	.\database\PEAR.php	/^    function isError($data, $code = null)$/;"	f
+isManip	.\database\DB.php	/^    function isManip($query)$/;"	f
+limitQuery	.\database\DB\common.php	/^    function &limitQuery($query, $from, $count, $params = array())$/;"	f
+loadExtension	.\database\PEAR.php	/^    function loadExtension($ext)$/;"	f
+loadFromQuery	.\database\DB\storage.php	/^    function loadFromQuery($query, $params = null)$/;"	f
+mkDir	.\database\System.php	/^    function mkDir($args)$/;"	f
+mktemp	.\database\System.php	/^    function mktemp($args = null)$/;"	f
+modifyLimitQuery	.\database\DB\common.php	/^    function modifyLimitQuery($query, $from, $count, $params = array())$/;"	f
+modifyLimitQuery	.\database\DB\fbsql.php	/^    function modifyLimitQuery($query, $from, $count, $params = array())$/;"	f
+modifyLimitQuery	.\database\DB\ibase.php	/^    function modifyLimitQuery($query, $from, $count, $params = array())$/;"	f
+modifyLimitQuery	.\database\DB\mysql.php	/^    function modifyLimitQuery($query, $from, $count, $params = array())$/;"	f
+modifyLimitQuery	.\database\DB\mysqli.php	/^    function modifyLimitQuery($query, $from, $count, $params = array())$/;"	f
+modifyLimitQuery	.\database\DB\oci8.php	/^    function modifyLimitQuery($query, $from, $count, $params = array())$/;"	f
+modifyLimitQuery	.\database\DB\pgsql.php	/^    function modifyLimitQuery($query, $from, $count, $params = array())$/;"	f
+modifyLimitQuery	.\database\DB\sqlite.php	/^    function modifyLimitQuery($query, $from, $count, $params = array())$/;"	f
+modifyQuery	.\database\DB\common.php	/^    function modifyQuery($query)$/;"	f
+modifyQuery	.\database\DB\mysql.php	/^    function modifyQuery($query)$/;"	f
+modifyQuery	.\database\DB\oci8.php	/^    function modifyQuery($query)$/;"	f
+modifyQuery	.\database\DB\sqlite.php	/^    function modifyQuery($query)$/;"	f
+msqlRaiseError	.\database\DB\msql.php	/^    function msqlRaiseError($errno = null)$/;"	f
+mssqlRaiseError	.\database\DB\mssql.php	/^    function mssqlRaiseError($code = null)$/;"	f
+mysqlRaiseError	.\database\DB\mysql.php	/^    function mysqlRaiseError($errno = null)$/;"	f
+mysqliRaiseError	.\database\DB\mysqli.php	/^    function mysqliRaiseError($errno = null)$/;"	f
+nextId	.\database\DB\common.php	/^    function nextId($seq_name, $ondemand = true)$/;"	f
+nextId	.\database\DB\fbsql.php	/^    function nextId($seq_name, $ondemand = true)$/;"	f
+nextId	.\database\DB\ibase.php	/^    function nextId($seq_name, $ondemand = true)$/;"	f
+nextId	.\database\DB\msql.php	/^    function nextId($seq_name, $ondemand = true)$/;"	f
+nextId	.\database\DB\mssql.php	/^    function nextId($seq_name, $ondemand = true)$/;"	f
+nextId	.\database\DB\mysql.php	/^    function nextId($seq_name, $ondemand = true)$/;"	f
+nextId	.\database\DB\mysqli.php	/^    function nextId($seq_name, $ondemand = true)$/;"	f
+nextId	.\database\DB\oci8.php	/^    function nextId($seq_name, $ondemand = true)$/;"	f
+nextId	.\database\DB\odbc.php	/^    function nextId($seq_name, $ondemand = true)$/;"	f
+nextId	.\database\DB\pgsql.php	/^    function nextId($seq_name, $ondemand = true)$/;"	f
+nextId	.\database\DB\sqlite.php	/^    function nextId($seq_name, $ondemand = true)$/;"	f
+nextId	.\database\DB\sybase.php	/^    function nextId($seq_name, $ondemand = true)$/;"	f
+nextResult	.\database\DB.php	/^    function nextResult()$/;"	f
+nextResult	.\database\DB\fbsql.php	/^    function nextResult($result)$/;"	f
+nextResult	.\database\DB\ibase.php	/^    function nextResult($result)$/;"	f
+nextResult	.\database\DB\ifx.php	/^    function nextResult($result)$/;"	f
+nextResult	.\database\DB\msql.php	/^    function nextResult($result)$/;"	f
+nextResult	.\database\DB\mssql.php	/^    function nextResult($result)$/;"	f
+nextResult	.\database\DB\mysql.php	/^    function nextResult($result)$/;"	f
+nextResult	.\database\DB\mysqli.php	/^    function nextResult($result)$/;"	f
+nextResult	.\database\DB\oci8.php	/^    function nextResult($result)$/;"	f
+nextResult	.\database\DB\odbc.php	/^    function nextResult($result)$/;"	f
+nextResult	.\database\DB\pgsql.php	/^    function nextResult($result)$/;"	f
+nextResult	.\database\DB\sqlite.php	/^    function nextResult($result)$/;"	f
+nextResult	.\database\DB\sybase.php	/^    function nextResult($result)$/;"	f
+numCols	.\database\DB.php	/^    function numCols()$/;"	f
+numCols	.\database\DB\dbase.php	/^    function numCols($foo)$/;"	f
+numCols	.\database\DB\fbsql.php	/^    function numCols($result)$/;"	f
+numCols	.\database\DB\ibase.php	/^    function numCols($result)$/;"	f
+numCols	.\database\DB\ifx.php	/^    function numCols($result)$/;"	f
+numCols	.\database\DB\msql.php	/^    function numCols($result)$/;"	f
+numCols	.\database\DB\mssql.php	/^    function numCols($result)$/;"	f
+numCols	.\database\DB\mysql.php	/^    function numCols($result)$/;"	f
+numCols	.\database\DB\mysqli.php	/^    function numCols($result)$/;"	f
+numCols	.\database\DB\oci8.php	/^    function numCols($result)$/;"	f
+numCols	.\database\DB\odbc.php	/^    function numCols($result)$/;"	f
+numCols	.\database\DB\pgsql.php	/^    function numCols($result)$/;"	f
+numCols	.\database\DB\sqlite.php	/^    function numCols($result)$/;"	f
+numCols	.\database\DB\sybase.php	/^    function numCols($result)$/;"	f
+numRows	.\database\DB.php	/^    function numRows()$/;"	f
+numRows	.\database\DB\common.php	/^    function numRows($result)$/;"	f
+numRows	.\database\DB\dbase.php	/^    function numRows($foo)$/;"	f
+numRows	.\database\DB\fbsql.php	/^    function numRows($result)$/;"	f
+numRows	.\database\DB\msql.php	/^    function numRows($result)$/;"	f
+numRows	.\database\DB\mssql.php	/^    function numRows($result)$/;"	f
+numRows	.\database\DB\mysql.php	/^    function numRows($result)$/;"	f
+numRows	.\database\DB\mysqli.php	/^    function numRows($result)$/;"	f
+numRows	.\database\DB\oci8.php	/^    function numRows($result)$/;"	f
+numRows	.\database\DB\odbc.php	/^    function numRows($result)$/;"	f
+numRows	.\database\DB\pgsql.php	/^    function numRows($result)$/;"	f
+numRows	.\database\DB\sqlite.php	/^    function numRows($result)$/;"	f
+numRows	.\database\DB\sybase.php	/^    function numRows($result)$/;"	f
+oci8RaiseError	.\database\DB\oci8.php	/^    function oci8RaiseError($errno = null)$/;"	f
+odbcRaiseError	.\database\DB\odbc.php	/^    function odbcRaiseError($errno = null)$/;"	f
+openCsvFile	.\utils\fileUtil.php	/^function openCsvFile($url, $header_flag = 1){$/;"	f
+parseDSN	.\database\DB.php	/^    function parseDSN($dsn)$/;"	f
+pgsqlRaiseError	.\database\DB\pgsql.php	/^    function pgsqlRaiseError($errno = null)$/;"	f
+popErrorHandling	.\database\PEAR.php	/^    function popErrorHandling()$/;"	f
+popExpect	.\database\PEAR.php	/^    function popExpect()$/;"	f
+prepare	.\database\DB\common.php	/^    function prepare($query)$/;"	f
+prepare	.\database\DB\ibase.php	/^    function prepare($query)$/;"	f
+prepare	.\database\DB\oci8.php	/^    function prepare($query)$/;"	f
+provides	.\database\DB\common.php	/^    function provides($feature)$/;"	f
+pushErrorHandling	.\database\PEAR.php	/^    function pushErrorHandling($mode, $options = null)$/;"	f
+query	.\database\DB\common.php	/^    function &query($query, $params = array())$/;"	f
+query	.\database\DB\dbase.php	/^    function &query($query = null)$/;"	f
+quote	.\database\DB\common.php	/^    function quote($string = null)$/;"	f
+quote	.\database\DB\mysql.php	/^    function quote($str)$/;"	f
+quote	.\database\DB\odbc.php	/^    function quote($str)$/;"	f
+quote	.\database\DB\pgsql.php	/^    function quote($str)$/;"	f
+quoteIdentifier	.\database\DB\common.php	/^    function quoteIdentifier($str)$/;"	f
+quoteIdentifier	.\database\DB\msql.php	/^    function quoteIdentifier($str)$/;"	f
+quoteIdentifier	.\database\DB\mssql.php	/^    function quoteIdentifier($str)$/;"	f
+quoteIdentifier	.\database\DB\mysql.php	/^    function quoteIdentifier($str)$/;"	f
+quoteIdentifier	.\database\DB\mysqli.php	/^    function quoteIdentifier($str)$/;"	f
+quoteIdentifier	.\database\DB\odbc.php	/^    function quoteIdentifier($str)$/;"	f
+quoteSmart	.\database\DB\common.php	/^    function quoteSmart($in)$/;"	f
+quoteSmart	.\database\DB\dbase.php	/^    function quoteSmart($in)$/;"	f
+quoteSmart	.\database\DB\fbsql.php	/^    function quoteSmart($in)$/;"	f
+quoteSmart	.\database\DB\pgsql.php	/^    function quoteSmart($in)$/;"	f
+quoteString	.\database\DB\common.php	/^    function quoteString($string)$/;"	f
+raiseError	.\database\DB\common.php	/^    function &raiseError($code = DB_ERROR, $mode = null, $options = null,$/;"	f
+raiseError	.\database\PEAR.php	/^    function &raiseError($message = null,$/;"	f
+raiseError	.\database\System.php	/^    function raiseError($error)$/;"	f
+recursive	.\classes\XmlTree.class.php	/^	function recursive($source,$level){$/;"	f
+refer_tag_output	.\classes\XmlTree.class.php	/^	function refer_tag_output($xml, $level){$/;"	f
+registerShutdownFunc	.\database\PEAR.php	/^    function registerShutdownFunc($func, $args = array())$/;"	f
+remove	.\database\DB\storage.php	/^    function remove()$/;"	f
+rm	.\database\System.php	/^    function rm($args)$/;"	f
+rollback	.\database\DB\common.php	/^    function rollback()$/;"	f
+rollback	.\database\DB\fbsql.php	/^    function rollback()$/;"	f
+rollback	.\database\DB\ibase.php	/^    function rollback()$/;"	f
+rollback	.\database\DB\ifx.php	/^    function rollback()$/;"	f
+rollback	.\database\DB\mssql.php	/^    function rollback()$/;"	f
+rollback	.\database\DB\mysql.php	/^    function rollback()$/;"	f
+rollback	.\database\DB\mysqli.php	/^    function rollback()$/;"	f
+rollback	.\database\DB\oci8.php	/^    function rollback()$/;"	f
+rollback	.\database\DB\odbc.php	/^    function rollback()$/;"	f
+rollback	.\database\DB\pgsql.php	/^    function rollback()$/;"	f
+rollback	.\database\DB\sybase.php	/^    function rollback()$/;"	f
+sendmail	.\bom_word_change_xml.php	/^function sendmail($mail_to,$subject,$body,$mail_from){$/;"	f
+set	.\database\DB\storage.php	/^    function set($property, $newvalue)$/;"	f
+setErrorHandling	.\database\PEAR.php	/^    function setErrorHandling($mode = null, $options = null)$/;"	f
+setFetchMode	.\database\DB\common.php	/^    function setFetchMode($fetchmode, $object_class = 'stdClass')$/;"	f
+setOption	.\database\DB.php	/^    function setOption($key, $value = null)$/;"	f
+setOption	.\database\DB\common.php	/^    function setOption($option, $value)$/;"	f
+setup	.\database\DB\storage.php	/^    function setup($keyval)$/;"	f
+simpleQuery	.\database\DB\fbsql.php	/^    function simpleQuery($query)$/;"	f
+simpleQuery	.\database\DB\ibase.php	/^    function simpleQuery($query)$/;"	f
+simpleQuery	.\database\DB\ifx.php	/^    function simpleQuery($query)$/;"	f
+simpleQuery	.\database\DB\msql.php	/^    function simpleQuery($query)$/;"	f
+simpleQuery	.\database\DB\mssql.php	/^    function simpleQuery($query)$/;"	f
+simpleQuery	.\database\DB\mysql.php	/^    function simpleQuery($query)$/;"	f
+simpleQuery	.\database\DB\mysqli.php	/^    function simpleQuery($query)$/;"	f
+simpleQuery	.\database\DB\oci8.php	/^    function simpleQuery($query)$/;"	f
+simpleQuery	.\database\DB\odbc.php	/^    function simpleQuery($query)$/;"	f
+simpleQuery	.\database\DB\pgsql.php	/^    function simpleQuery($query)$/;"	f
+simpleQuery	.\database\DB\sqlite.php	/^    function simpleQuery($query)$/;"	f
+simpleQuery	.\database\DB\sybase.php	/^    function simpleQuery($query)$/;"	f
+sp_replace	.\classes\XmlTree.class.php	/^	function sp_replace($value, $i){$/;"	f
+sp_replace_repeat	.\classes\XmlTree.class.php	/^	function sp_replace_repeat($value, $i){$/;"	f
+sqliteRaiseError	.\database\DB\sqlite.php	/^    function sqliteRaiseError($errno = null)$/;"	f
+staticPopErrorHandling	.\database\PEAR.php	/^    function staticPopErrorHandling()$/;"	f
+staticPushErrorHandling	.\database\PEAR.php	/^    function staticPushErrorHandling($mode, $options = null)$/;"	f
+store	.\database\DB\storage.php	/^    function store()$/;"	f
+sybaseRaiseError	.\database\DB\sybase.php	/^    function sybaseRaiseError($errno = null)$/;"	f
+tableInfo	.\database\DB.php	/^    function tableInfo($mode = null)$/;"	f
+tableInfo	.\database\DB\common.php	/^    function tableInfo($result, $mode = null)$/;"	f
+tableInfo	.\database\DB\dbase.php	/^    function tableInfo($result = null, $mode = null)$/;"	f
+tableInfo	.\database\DB\fbsql.php	/^    function tableInfo($result, $mode = null)$/;"	f
+tableInfo	.\database\DB\ibase.php	/^    function tableInfo($result, $mode = null)$/;"	f
+tableInfo	.\database\DB\ifx.php	/^    function tableInfo($result, $mode = null)$/;"	f
+tableInfo	.\database\DB\msql.php	/^    function tableInfo($result, $mode = null)$/;"	f
+tableInfo	.\database\DB\mssql.php	/^    function tableInfo($result, $mode = null)$/;"	f
+tableInfo	.\database\DB\mysql.php	/^    function tableInfo($result, $mode = null)$/;"	f
+tableInfo	.\database\DB\mysqli.php	/^    function tableInfo($result, $mode = null)$/;"	f
+tableInfo	.\database\DB\oci8.php	/^    function tableInfo($result, $mode = null)$/;"	f
+tableInfo	.\database\DB\odbc.php	/^    function tableInfo($result, $mode = null)$/;"	f
+tableInfo	.\database\DB\pgsql.php	/^    function tableInfo($result, $mode = null)$/;"	f
+tableInfo	.\database\DB\sqlite.php	/^    function tableInfo($result, $mode = null)$/;"	f
+tableInfo	.\database\DB\sybase.php	/^    function tableInfo($result, $mode = null)$/;"	f
+tag_sp_logic	.\classes\XmlTree.class.php	/^	function tag_sp_logic($source, $logic_name, $tab){$/;"	f
+throwError	.\database\PEAR.php	/^    function &throwError($message = null,$/;"	f
+tmpdir	.\database\System.php	/^    function tmpdir()$/;"	f
+toString	.\database\DB\common.php	/^    function toString()$/;"	f
+toString	.\database\DB\storage.php	/^    function toString()$/;"	f
+toString	.\database\PEAR.php	/^    function toString() {$/;"	f
+transactionInit	.\database\DB\ibase.php	/^    function transactionInit($trans_args = 0)$/;"	f
+which	.\database\System.php	/^    function which($program, $fallback = false)$/;"	f
+xmlGetValue	.\utils\xmlUtil.php	/^function xmlGetValue($pass, $tag_array, $error_alarm = 0){$/;"	f

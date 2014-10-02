@@ -1,0 +1,109 @@
+項目名,XMLタグ見本,備考,ＤＢポジション（見本）,XMLタグ,タグアトリビュート,タグバリュー,システム内名称,親名称,取得ＤＢ名,取得時検索ＤＢKey,使用カラム名,必須,複数回,正規表現,タグ内必須,ＯＲＤＥＲ補正,現在の時刻変換,独自実装ナンバー
+RestWordのルート,<rest_custom>,,,rest_custom,,,rest_custom,root,,,,●,,,,,,
+店舗番号(G番),    <id>xxxxx</id>,,shop_word[ID][0],id,,&ID,id,rest_custom,shop,ID,,●,,,,,,
+店舗番号(G番)の値,,,,,,,&ID,id,,,ID,●,,,,,,
+ＸＭＬファイル更新日時,    <update_date>xxxxxx</update_date>,,shop_word[ID][0],update_date,,&DATE,update_date,rest_custom,shop,ID,,●,,,,,,
+ＸＭＬファイル更新日時の値,,,,,,,&DATE,update_date,,,UPDATEDATE,●,,,,,●,
+,    <custom_pages>,,,custom_pages,,,custom_pages,rest_custom,,,,●,,,,,,
+,        <custom_page order=(0-n) no=(0-n) type=(A-Z) link=(0|1)>,,,custom_page,"order=""&ORDER"" no=""&NO"" type=""&TYPE"" link=""&LINK""",,custom_page,custom_pages,custom,ID,,●,●,,,,,
+,,,,,,,&ORDER,custom_page,,,ID,,,,,,,COUNTER
+,,,,,,,&NO,custom_page,,,CUSTOM_NO,●,,,,,,
+,,,,,,,&TYPE,custom_page,,,TYPE,●,,/[a-zA-Z]+/,,,,
+,,,,,,,&LINK,custom_page,,,LINK,,,,,,,
+,            <type>,,,type,,&TYPE,type,custom_page,,,,●,,,,,,
+,,,,,,,&TYPE,type,custom_page,ID~TYPE,TYPE,,,,,,,
+,            <title>,,,title,,&TITLE,title,custom_page,,,,●,,,,,,
+,,,,,,,&TITLE,title,custom_page,ID~TYPE,TITLE,,,,,,,
+,            <img1 src=xxxxxx>,,,img1,"src=""&SRC""",&VALUE,img1,custom_page,,,,,,,,,,
+,,,,,,,&SRC,img1,custom_page,ID~TYPE,IMG1,,,,,,,
+,,,,,,,&VALUE,img1,custom_page,ID~TYPE,IMG1,,,,,,,NUM_FLAG
+,            <img2 src=xxxxxx>,,,img2,"src=""&SRC""",&VALUE,img2,custom_page,,,,,,,,,,
+,,,,,,,&SRC,img2,custom_page,ID~TYPE,IMG2,,,,,,,
+,,,,,,,&VALUE,img2,custom_page,ID~TYPE,IMG2,,,,,,,NUM_FLAG
+,            <img3 src=xxxxxx>,,,img3,"src=""&SRC""",&VALUE,img3,custom_page,,,,,,,,,,
+,,,,,,,&SRC,img3,custom_page,ID~TYPE,IMG3,,,,,,,
+,,,,,,,&VALUE,img3,custom_page,ID~TYPE,IMG3,,,,,,,NUM_FLAG
+,            <img4 src=xxxxxx>,,,img4,"src=""&SRC""",&VALUE,img4,custom_page,,,,,,,,,,
+,,,,,,,&SRC,img4,custom_page,ID~TYPE,IMG4,,,,,,,
+,,,,,,,&VALUE,img4,custom_page,ID~TYPE,IMG4,,,,,,,NUM_FLAG
+,            <img5 src=xxxxxx>,,,img5,"src=""&SRC""",&VALUE,img5,custom_page,,,,,,,,,,
+,,,,,,,&SRC,img5,custom_page,ID~TYPE,IMG5,,,,,,,
+,,,,,,,&VALUE,img5,custom_page,ID~TYPE,IMG5,,,,,,,NUM_FLAG
+,            <img6 src=xxxxxx>,,,img6,"src=""&SRC""",&VALUE,img6,custom_page,,,,,,,,,,
+,,,,,,,&SRC,img6,custom_page,ID~TYPE,IMG6,,,,,,,
+,,,,,,,&VALUE,img6,custom_page,ID~TYPE,IMG6,,,,,,,NUM_FLAG
+,            <img7 src=xxxxxx>,,,img7,"src=""&SRC""",&VALUE,img7,custom_page,,,,,,,,,,
+,,,,,,,&SRC,img7,custom_page,ID~TYPE,IMG7,,,,,,,
+,,,,,,,&VALUE,img7,custom_page,ID~TYPE,IMG7,,,,,,,NUM_FLAG
+,            <img8 src=xxxxxx>,,,img8,"src=""&SRC""",&VALUE,img8,custom_page,,,,,,,,,,
+,,,,,,,&SRC,img8,custom_page,ID~TYPE,IMG8,,,,,,,
+,,,,,,,&VALUE,img8,custom_page,ID~TYPE,IMG8,,,,,,,NUM_FLAG
+,            <img9 src=xxxxxx>,,,img9,"src=""&SRC""",&VALUE,img9,custom_page,,,,,,,,,,
+,,,,,,,&SRC,img9,custom_page,ID~TYPE,IMG9,,,,,,,
+,,,,,,,&VALUE,img9,custom_page,ID~TYPE,IMG9,,,,,,,NUM_FLAG
+,            <img10 src=xxxxxx>,,,img10,"src=""&SRC""",&VALUE,img10,custom_page,,,,,,,,,,
+,,,,,,,&SRC,img10,custom_page,ID~TYPE,IMG10,,,,,,,
+,,,,,,,&VALUE,img10,custom_page,ID~TYPE,IMG10,,,,,,,NUM_FLAG
+,            <img11 src=xxxxxx>,,,img11,"src=""&SRC""",&VALUE,img11,custom_page,,,,,,,,,,
+,,,,,,,&SRC,img11,custom_page,ID~TYPE,IMG11,,,,,,,
+,,,,,,,&VALUE,img11,custom_page,ID~TYPE,IMG11,,,,,,,NUM_FLAG
+,            <img12 src=xxxxxx>,,,img12,"src=""&SRC""",&VALUE,img12,custom_page,,,,,,,,,,
+,,,,,,,&SRC,img12,custom_page,ID~TYPE,IMG12,,,,,,,
+,,,,,,,&VALUE,img12,custom_page,ID~TYPE,IMG12,,,,,,,NUM_FLAG
+,            <heading1>,,,heading1,,&VALUE,heading1,custom_page,,,,●,,,,,,
+,,,,,,,&VALUE,heading1,custom_page,ID~TYPE,HEADING1,,,,,,,
+,            <heading2>,,,heading2,,&VALUE,heading2,custom_page,,,,●,,,,,,
+,,,,,,,&VALUE,heading2,custom_page,ID~TYPE,HEADING2,,,,,,,
+,            <heading3>,,,heading3,,&VALUE,heading3,custom_page,,,,●,,,,,,
+,,,,,,,&VALUE,heading3,custom_page,ID~TYPE,HEADING3,,,,,,,
+,            <heading4>,,,heading4,,&VALUE,heading4,custom_page,,,,●,,,,,,
+,,,,,,,&VALUE,heading4,custom_page,ID~TYPE,HEADING4,,,,,,,
+,            <heading5>,,,heading5,,&VALUE,heading5,custom_page,,,,●,,,,,,
+,,,,,,,&VALUE,heading5,custom_page,ID~TYPE,HEADING5,,,,,,,
+,            <heading6>,,,heading6,,&VALUE,heading6,custom_page,,,,●,,,,,,
+,,,,,,,&VALUE,heading6,custom_page,ID~TYPE,HEADING6,,,,,,,
+,            <heading7>,,,heading7,,&VALUE,heading7,custom_page,,,,●
+,,,,,,,&VALUE,heading7,custom_page,ID~TYPE,HEADING7,
+,            <heading8>,,,heading8,,&VALUE,heading8,custom_page,,,,●
+,,,,,,,&VALUE,heading8,custom_page,ID~TYPE,HEADING8,
+,            <heading9>,,,heading9,,&VALUE,heading9,custom_page,,,,●
+,,,,,,,&VALUE,heading9,custom_page,ID~TYPE,HEADING9,
+,            <heading10>,,,heading10,,&VALUE,heading10,custom_page,,,,●
+,,,,,,,&VALUE,heading10,custom_page,ID~TYPE,HEADING10,
+,            <heading11>,,,heading11,,&VALUE,heading11,custom_page,,,,●
+,,,,,,,&VALUE,heading11,custom_page,ID~TYPE,HEADING11,
+,            <heading12>,,,heading12,,&VALUE,heading12,custom_page,,,,●
+,,,,,,,&VALUE,heading12,custom_page,ID~TYPE,HEADING12,
+,            <subheading1>,,,subheading1,,&VALUE,subheading1,custom_page,,,,●
+,,,,,,,&VALUE,subheading1,custom_page,ID~TYPE,SUBHEADING1,
+,            <subheading2>,,,subheading2,,&VALUE,subheading2,custom_page,,,,●
+,,,,,,,&VALUE,subheading2,custom_page,ID~TYPE,SUBHEADING2,
+,            <subheading3>,,,subheading3,,&VALUE,subheading3,custom_page,,,,●
+,,,,,,,&VALUE,subheading3,custom_page,ID~TYPE,SUBHEADING3,
+,            <subheading4>,,,subheading4,,&VALUE,subheading4,custom_page,,,,●
+,,,,,,,&VALUE,subheading4,custom_page,ID~TYPE,SUBHEADING4,
+,            <text1>,,,text1,,&VALUE,text1,custom_page,,,,●
+,,,,,,,&VALUE,text1,custom_page,ID~TYPE,TEXT1,
+,            <text2>,,,text2,,&VALUE,text2,custom_page,,,,●
+,,,,,,,&VALUE,text2,custom_page,ID~TYPE,TEXT2,
+,            <text3>,,,text3,,&VALUE,text3,custom_page,,,,●
+,,,,,,,&VALUE,text3,custom_page,ID~TYPE,TEXT3,
+,            <text4>,,,text4,,&VALUE,text4,custom_page,,,,●
+,,,,,,,&VALUE,text4,custom_page,ID~TYPE,TEXT4,
+,            <text5>,,,text5,,&VALUE,text5,custom_page,,,,●
+,,,,,,,&VALUE,text5,custom_page,ID~TYPE,TEXT5,
+,            <text6>,,,text6,,&VALUE,text6,custom_page,,,,●
+,,,,,,,&VALUE,text6,custom_page,ID~TYPE,TEXT6,
+,            <text7>,,,text7,,&VALUE,text7,custom_page,,,,●,,,,,,
+,,,,,,,&VALUE,text7,custom_page,ID~TYPE,TEXT7,,,,,,,
+,            <text8>,,,text8,,&VALUE,text8,custom_page,,,,●,,,,,,
+,,,,,,,&VALUE,text8,custom_page,ID~TYPE,TEXT8,,,,,,,
+,            <text9>,,,text9,,&VALUE,text9,custom_page,,,,●,,,,,,
+,,,,,,,&VALUE,text9,custom_page,ID~TYPE,TEXT9,,,,,,,
+,            <text10>,,,text10,,&VALUE,text10,custom_page,,,,●,,,,,,
+,,,,,,,&VALUE,text10,custom_page,ID~TYPE,TEXT10,,,,,,,
+,            <text11>,,,text11,,&VALUE,text11,custom_page,,,,●,,,,,,
+,,,,,,,&VALUE,text11,custom_page,ID~TYPE,TEXT11,,,,,,,
+,            <text12>,,,text12,,&VALUE,text12,custom_page,,,,●,,,,,,
+,,,,,,,&VALUE,text12,custom_page,ID~TYPE,TEXT12,,,,,,,
+,    <custompagetext>,,,custompagetext,,,custompagetext,rest_custom,,,,●,,,,,,CUSTOM_PAGE_TEXT

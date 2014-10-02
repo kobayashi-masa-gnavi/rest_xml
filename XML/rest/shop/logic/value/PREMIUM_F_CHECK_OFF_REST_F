@@ -1,0 +1,58 @@
+<?php
+//***************************************************************************************//
+//●値の独自実装のプログラムについて                                                     //
+//      XMLTree.class.phpのクラス内部関数sp_replaceでそのまま使用されるＰＨＰです        //
+//      ＸＭＬロードマップの独自実装名で値に付けた名前を                                 //
+//      そのままファイル名にし、$this -> keyvalue[$i]['sp_logic']                        //
+//      とファイル名を比較して通してください                                             //
+//      使用できる変数は以下の通りです                                                   //
+//          $value                     （変換前の値）                                    //
+//          $i                         （現在のkeyvalueの位置）                          //
+//                                                                                       //
+//          と、XMLツリークラスの内部変数です                                            //
+//          ($this -> database や $this -> tag など）                                    //
+//          return は $value値                                                           //
+//***************************************************************************************//
+if($this -> keyvalue[$i]['sp_logic'] == 'PREMIUM_F_CHECK_OFF_REST_F'){
+	
+	$ID = $value;
+	$value = "";
+	$svf063_f = 0;
+	$svf06301_f = 0;
+	$clt006_f = 0;
+	$clt017_f = 0;
+	$clt007_f = 0;
+	$shop_word = $this -> database['shop_word'][$ID];
+	
+	if(!empty($shop_word)){
+		for($i = 0; $i < count($shop_word); $i++){
+			
+			if($shop_word[$i]['WID'] == 'SVF063' && $shop_word[$i]['STATE'] == 'A'){
+				$svf063_f = 1;
+			}
+			if($shop_word[$i]['WID'] == 'SVF06301' && $shop_word[$i]['STATE'] == 'A'){
+				$svf06301_f = 1;
+			}
+			if($shop_word[$i]['WID'] == 'CLT017' && $shop_word[$i]['STATE'] == 'A'){
+				$clt017_f = 1;
+			}	
+			if($shop_word[$i]['WID'] == 'CLT006' && $shop_word[$i]['STATE'] == 'A'){
+				$clt006_f = 1;
+			}
+			if($shop_word[$i]['WID'] == 'CLT007' && $shop_word[$i]['STATE'] == 'A'){
+				$clt007_f = 1;
+			}
+		}
+	}
+	
+	if($clt007_f == 1){
+		$clt017_f = 0;
+	}
+	
+	if(($svf063_f == 1 || $svf06301_f == 1) && $clt006_f == 0 && $clt017_f == 0){
+		$value = "OK";
+	}
+	
+}
+
+?>

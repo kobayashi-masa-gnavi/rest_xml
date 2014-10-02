@@ -1,0 +1,137 @@
+<?php
+//***************************************************************************************//
+//●タグそのものの独自実装のプログラムについて                                           //
+//      XMLTree.class.phpのクラス内部関数tag_sp_logicでそのまま使用されるＰＨＰです      //
+//      ＸＭＬロードマップの独自実装名でタグに付けた名前を                               //
+//      そのままファイル名にし、$logic_name とファイル名を比較して通してください         //
+//      使用できる変数は以下の通りです                                                   //
+//          $source                     （現在のタグポジションのデータ）                 //
+//          $logic_name                 （ロジックの名前）                               //
+//          $tab                        （現在のクラスの階層スペース）                   //
+//          と、XMLツリークラスの内部変数です                                            //
+//          ($this -> database や $this -> tag など）                                    //
+//                                                                                       //
+//***************************************************************************************//
+
+/**
+ * 下記を纏めて作る
+ * <point_icon_netwouch_f>
+ * <point_icon_market_f>
+ * <point_icon_delivery_f>
+ * <point_icon_takeout_f>
+ **/
+if($logic_name == 'POINT_ICON_F'){
+    
+    $ID = $source['ID'];
+    $shop_word     = $this -> database['shop_word'][$ID];
+
+    $SVF12103 = 0;
+    $SVF12105 = 0;
+    $SVF14301 = 0;
+    $SVF143011 = 0;
+    $SVF14302 = 0;
+    $PNT010   = 0;
+    $PNT020   = 0;
+    $PNT030   = 0;
+    $PNT040   = 0;
+    $SVF045   = 0;
+    $SVF147   = 0;
+    $SVF14308 = 0;
+    $SVF12111 = 0;
+    $STA007   = 0;
+    $STA008   = 0;
+
+    //2013-06-17リニューアル対応
+    $SVF03603 = 0;
+    $SVF03601 = 0;
+    $SVF13101 = 0;
+    $SVF04502 = 0;
+
+    if(!empty($shop_word)){
+        $cnt = count($shop_word);
+        for($i = 0; $i < $cnt ; $i++){
+            if($shop_word[$i]['WID'] == 'SVF12103' && $shop_word[$i]['STATE'] == 'A'){
+                $SVF12103 = 1;
+            }
+            if($shop_word[$i]['WID'] == 'PNT010' && $shop_word[$i]['STATE'] == 'A'){
+                $PNT010 = 1;
+            }
+            if($shop_word[$i]['WID'] == 'PNT020' && $shop_word[$i]['STATE'] == 'A'){
+                $PNT020 = 1;
+            }
+            if($shop_word[$i]['WID'] == 'PNT030' && $shop_word[$i]['STATE'] == 'A'){
+                $PNT030 = 1;
+            }
+            if($shop_word[$i]['WID'] == 'PNT040' && $shop_word[$i]['STATE'] == 'A'){
+                $PNT040 = 1;
+            }
+            if($shop_word[$i]['WID'] == 'SVF12105' && $shop_word[$i]['STATE'] == 'A'){
+                $SVF12105 = 1;
+            }
+            if($shop_word[$i]['WID'] == 'SVF14301' && $shop_word[$i]['STATE'] == 'A'){
+                $SVF14301 = 1;
+            }
+            if($shop_word[$i]['WID'] == 'SVF143011' && $shop_word[$i]['STATE'] == 'A'){
+                $SVF143011 = 1;
+            }
+            if($shop_word[$i]['WID'] == 'SVF14302' && $shop_word[$i]['STATE'] == 'A'){
+                $SVF14302 = 1;
+            }
+            if($shop_word[$i]['WID'] == 'SVF045' && $shop_word[$i]['STATE'] == 'A'){
+                $SVF045 = 1;
+            }
+            if($shop_word[$i]['WID'] == 'STA007' && $shop_word[$i]['STATE'] == 'A'){
+                $STA007 = 1;
+            }
+            if($shop_word[$i]['WID'] == 'STA008' && $shop_word[$i]['STATE'] == 'A'){
+                $STA008 = 1;
+            }
+            if($shop_word[$i]['WID'] == 'SVF147' && $shop_word[$i]['STATE'] == 'A'){
+                $SVF147 = 1;
+            }
+            if($shop_word[$i]['WID'] == 'SVF14308' && $shop_word[$i]['STATE'] == 'A'){
+                $SVF14308 = 1;
+            }
+            if($shop_word[$i]['WID'] == 'SVF12111' && $shop_word[$i]['STATE'] == 'A'){
+                $SVF12111 = 1;
+            }
+
+            //2013-06-17リニューアル対応
+            if($shop_word[$i]['WID'] == 'SVF03603' && $shop_word[$i]['STATE'] == 'A'){
+                $SVF03603 = 1;
+            }
+            if($shop_word[$i]['WID'] == 'SVF03601' && $shop_word[$i]['STATE'] == 'A'){
+                $SVF03601 = 1;
+            }
+            if($shop_word[$i]['WID'] == 'SVF13101' && $shop_word[$i]['STATE'] == 'A'){
+                $SVF13101 = 1;
+            }
+            if($shop_word[$i]['WID'] == 'SVF04502' && $shop_word[$i]['STATE'] == 'A'){
+                $SVF04502 = 1;
+            }
+        }
+    }
+    
+    $value = "";
+    //if($SVF14301 && $SVF143011 && $SVF045){
+    if(($SVF14301 && $SVF143011) && ($SVF045 || ($STA007 && $STA008))){
+        $value .= $tab . "<point_icon_newtouch_f>1</point_icon_newtouch_f>\n";
+    }
+    if($SVF12103){
+        if($PNT020){
+            $value .= $tab . "<point_icon_delivery_f>1</point_icon_delivery_f>\n";
+        }
+        if($PNT030){
+            $value .= $tab . "<point_icon_takeout_f>1</point_icon_takeout_f>\n";
+        }
+        if($PNT040){
+            $value .= $tab . "<point_icon_market_f>1</point_icon_market_f>\n";
+        }
+    
+    }
+    
+}
+
+
+
+?>

@@ -1,0 +1,173 @@
+<?php
+
+error_reporting(E_ERROR | E_WARNING | E_PARSE);
+
+define('XML_PHP_BASE_DIR', '/home/www/batch/bin/XML/rest/shop/gnavi_api');
+ini_set('default_mimetype','text/plain');
+define('STDERR', fopen('php://stderr', 'w'));
+
+set_time_limit(0);
+
+set_include_path(XML_PHP_BASE_DIR . '/database');
+require_once("DB.php");
+require_once( XML_PHP_BASE_DIR . "/utils/fileUtil.php");
+require_once( XML_PHP_BASE_DIR . "/utils/xmlUtil.php");
+require_once( XML_PHP_BASE_DIR . "/config/constconfig.php");
+require_once( XML_PHP_BASE_DIR . "/classes/XmlTree.class.php");
+
+//XMLツリークラスを最初に全て作成する
+$xmltree['pref'] = new XmlTree(get_xml_setting(openCsvFile( XML_DIR . "/pref.csv")), 'root');
+
+$db = DB::connect('oci8://restaurant_batch:' . rawurlencode('M^TEPlb%') . '@gnavidb.gnavi.co.jp/gnavidb.gnavi.co.jp');
+
+if(PEAR::isError($db)){
+	fputs(STDERR,"DB CONNECTION ERROR\n");
+} else {
+	
+	$query = "select 
+	 distinct w.wid, 
+	 p.wid as PID, 
+	 n.name 
+	 from 
+	 common.word w, 
+	 common.word p, 
+	 common.word_names n 
+	 where 
+	 w.pid = p.wid and 
+	 w.wid = n.wid and 
+	 w.wid like 'PREF%' and 
+	 w.state = 'A' and 
+	 p.state = 'A' and
+	 n.lang = 'JP'
+	 order by w.wid";
+	
+	$res = $db -> query($query);
+	if(PEAR::isError($res)){
+		fputs(STDERR,"DB QUERY ERROR\n");
+	} else {
+		$i = 0;
+		while($row =& $res -> fetchRow(DB_FETCHMODE_ASSOC)){
+			
+			$row['PID'] = preg_replace("/REGION/", "AREA", $row['PID']);
+			$database['pref_data']['ID'][$i] = $row;
+			$i++;
+			
+		}
+		$db ->  disconnect();
+		$source['ID'] = 'ID';
+		$xmltree['pref'] -> getDBConnection($database);
+		
+		$open_failed = 0;
+		$fp = fopen(XML_OUTPUT . "/pref.xml", "w") or $open_failed = 1;
+		if($open_failed == 0){
+			flock($fp, LOCK_EX);
+			fwrite($fp, $xmltree['pref'] -> getXml($source));
+			flock($fp, LOCK_UN);
+			fclose($fp);
+		} else {
+			fputs(STDERR,"FILE OPEN FAILD ERROR\n");
+		}
+		
+		//print_r($database);
+	}
+}
+function get_xml_setting($row){
+	
+	for($i = 0; $i < count($row); $i++){
+		//値
+		if(empty($row[$i][4]) && empty($row[$i][6]) && empty($row[$i][13])){
+			if(!isset($values[$row[$i][8]])){
+				$values[$row[$i][8]][0]['key'] = $row[$i][7];
+				$values[$row[$i][8]][0]['id'] = $row[$i][8];
+				$values[$row[$i][8]][0]['getdb'] = $row[$i][9];
+				$values[$row[$i][8]][0]['getdbkey'] = $row[$i][10];
+				$values[$row[$i][8]][0]['sql'] = $row[$i][11];
+				$values[$row[$i][8]][0]['refer'] = $row[$i][12];
+				$values[$row[$i][8]][0]['preg_match'] = $row[$i][14];
+				$values[$row[$i][8]][0]['order_value'] = $row[$i][16];
+				$values[$row[$i][8]][0]['now_date'] = $row[$i][17];
+				$values[$row[$i][8]][0]['sp_logic'] = $row[$i][18];
+			}else{
+				$j = count($values[$row[$i][8]]);
+				$values[$row[$i][8]][$j]['key'] = $row[$i][7];
+				$values[$row[$i][8]][$j]['id'] = $row[$i][8];
+				$values[$row[$i][8]][$j]['getdb'] = $row[$i][9];
+				$values[$row[$i][8]][$j]['getdbkey'] = $row[$i][10];
+				$values[$row[$i][8]][$j]['sql'] = $row[$i][11];
+				$values[$row[$i][8]][$j]['refer'] = $row[$i][12];
+				$values[$row[$i][8]][$j]['preg_match'] = $row[$i][14];
+				$values[$row[$i][8]][$j]['order_value'] = $row[$i][16];
+				$values[$row[$i][8]][$j]['now_date'] = $row[$i][17];
+				$values[$row[$i][8]][$j]['sp_logic'] = $row[$i][18];
+			}
+		//複数回の値
+		}else if(empty($row[$i][4]) && empty($row[$i][6]) && !empty($row[$i][13])){
+			if(!isset($repeat_value[$row[$i][8]])){
+				$repeat_value[$row[$i][8]][0]['key'] = $row[$i][7];
+				$repeat_value[$row[$i][8]][0]['id'] = $row[$i][8];
+				$repeat_value[$row[$i][8]][0]['getdb'] = $row[$i][9];
+				$repeat_value[$row[$i][8]][0]['getdbkey'] = $row[$i][10];
+				$repeat_value[$row[$i][8]][0]['sql'] = $row[$i][11];
+				$repeat_value[$row[$i][8]][0]['refer'] = $row[$i][12];
+				$repeat_value[$row[$i][8]][0]['preg_match'] = $row[$i][14];
+				$repeat_value[$row[$i][8]][0]['sp_logic'] = $row[$i][18];
+			}else{
+				$j = count($repeat_value[$row[$i][8]]);
+				$repeat_value[$row[$i][8]][$j]['key'] = $row[$i][7];
+				$repeat_value[$row[$i][8]][$j]['id'] = $row[$i][8];
+				$repeat_value[$row[$i][8]][$j]['getdb'] = $row[$i][9];
+				$repeat_value[$row[$i][8]][$j]['getdbkey'] = $row[$i][10];
+				$repeat_value[$row[$i][8]][$j]['sql'] = $row[$i][11];
+				$repeat_value[$row[$i][8]][$j]['refer'] = $row[$i][12];
+				$repeat_value[$row[$i][8]][$j]['preg_match'] = $row[$i][14];
+				$repeat_value[$row[$i][8]][$j]['sp_logic'] = $row[$i][18];
+			}
+		//複数回
+		}else if(empty($row[$i][4]) && !empty($row[$i][6])){
+			$repeat[$row[$i][8]]['value'] = $row[$i][6];
+			$repeat[$row[$i][8]]['key'] = $row[$i][7];
+			$repeat[$row[$i][8]]['getdb'] = $row[$i][9];
+			$repeat[$row[$i][8]]['getdbkey'] = $row[$i][10];
+			$repeat[$row[$i][8]]['refer'] = $row[$i][12];
+		//タグ
+		}else{
+			$xml[$row[$i][7]]['tag'] = $row[$i][4];
+			$xml[$row[$i][7]]['attribute'] = $row[$i][5];
+			$xml[$row[$i][7]]['value'] = $row[$i][6];
+			$xml[$row[$i][7]]['name'] = $row[$i][7];
+			$xml[$row[$i][7]]['parent'] = $row[$i][8];
+			$xml[$row[$i][7]]['getdb'] = $row[$i][9];
+			$xml[$row[$i][7]]['getdbkey'] = $row[$i][10];
+			$xml[$row[$i][7]]['refer'] = $row[$i][12];
+			$xml[$row[$i][7]]['multi'] = $row[$i][13];
+			$xml[$row[$i][7]]['children_check'] = $row[$i][15];
+			$xml[$row[$i][7]]['tag_sp_replace'] = $row[$i][18];
+		}
+	}
+	if(is_array($values)){
+		foreach($values as $key => $xmlvalue){
+			if($key != ""){
+				$xml[$key]['keyvalue'] = $xmlvalue;
+			}
+		}
+	}
+	if(is_array($repeat)){
+		foreach($repeat as $key => $xmlvalue){
+			if($key != ""){
+				$xml[$key]['repeat'] = $xmlvalue;
+			}
+		}
+	}
+	if(is_array($repeat_value)){
+		foreach($repeat_value as $key => $xmlvalue){
+			if($key != ""){
+				$xml[$key]['repeat_value'] = $xmlvalue;
+			}
+		}
+	}
+	return $xml;
+	
+}
+
+
+?>

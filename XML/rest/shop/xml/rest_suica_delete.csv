@@ -1,0 +1,6 @@
+項目名,XMLタグ見本,備考,ＤＢポジション（見本）,XMLタグ,タグアトリビュート,タグバリュー,システム内名称,親名称,取得ＤＢ名,取得時検索ＤＢKey,使用カラム名,必須,複数回,正規表現,タグ内必須,ＯＲＤＥＲ補正,現在の時刻変換,独自実装ナンバー
+,    <rest_suica>,,,rest_suica,,,rest_suica,root,,,,●,,,●,,,
+,        <id>xxxxxx</id>,,,id,,&CODE,id,rest_suica,,,,●,,,,,,
+,,,,,,,&CODE,id,,,ID,●,,,,,,
+,        <update_date>xxxxxx</update_date>,,,update_date,,&DATE,suica_update_date,rest_suica,,,,●,,,,,,
+,,,,,,,&DATE,suica_update_date,,,ID,●,,,,,●,

@@ -1,0 +1,9 @@
+項目名,XMLタグ見本,備考,ＤＢポジション（見本）,XMLタグ,タグアトリビュート,タグバリュー,システム内名称,親名称,取得ＤＢ名,取得時検索ＤＢKey,使用カラム名,必須,複数回,正規表現,タグ内必須,ＯＲＤＥＲ補正,現在の時刻変換,独自実装ナンバー
+RestWordのルート,<rest_word>,,,rest_word,,,rest_word,root,,,,●,,,,,,
+店舗番号(G番),    <id>xxxxx</id>,,shop_word[ID][0],id,,&ID,id,rest_word,shop_word,ID,,●,,,,,,
+店舗番号(G番)の値,,,,,,,&ID,id,,,SID,●,,,,,,
+ＸＭＬファイル更新日時,    <update_date>xxxxxx</update_date>,,shop_word[ID][0],update_date,,&DATE,update_date,rest_word,shop_word,ID,,●,,,,,,
+ＸＭＬファイル更新日時の値,,,,,,,&DATE,update_date,,,UPDATEDATE,●,,,,,●,
+検索ワード,    <words> xxx xxx xxx xxx xxx </words>,,word_all[ID][0],word,,,word,rest_word,,,,,,,,,,REST_WORD
+
+,,,,,,,,,,,,,,,,,,

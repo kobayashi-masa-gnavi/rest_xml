@@ -1,0 +1,95 @@
+<?php
+//***************************************************************************************//
+//●タグそのものの独自実装のプログラムについて                                           //
+//      XMLTree.class.phpのクラス内部関数tag_sp_logicでそのまま使用されるＰＨＰです      //
+//      ＸＭＬロードマップの独自実装名でタグに付けた名前を                               //
+//      そのままファイル名にし、$logic_name とファイル名を比較して通してください         //
+//      使用できる変数は以下の通りです                                                   //
+//          $source                     （現在のタグポジションのデータ）                 //
+//          $logic_name                 （ロジックの名前）                               //
+//          $tab                        （現在のクラスの階層スペース）                   //
+//          と、XMLツリークラスの内部変数です                                            //
+//          ($this -> database や $this -> tag など）                                    //
+//                                                                                       //
+//***************************************************************************************//
+if($logic_name == 'PAY_PER_CALL'){
+
+	$SVF13901 = 0;
+	$SVF13902 = 0;
+	$SVF13903 = 0;
+
+	$shop_word = $this -> database['shop_word'][$source['ID']];
+
+	//2011.11 shop_tmpの切り分けを追加
+	if(true == $this->is_shop_tmp_use($shop_word)){
+		$use_shop = "shop_tmp";
+	}else{
+		$use_shop = "shop";
+	}
+
+	
+	if(!empty($shop_word)){
+		$siz = sizeof($shop_word);
+		for($i = 0; $i < $siz; $i++){
+			//レストラン
+			if($shop_word[$i]['WID'] == 'SVF13901' && $shop_word[$i]['STATE'] == 'A'){
+				$SVF13901 = 1;
+			}
+			//秘書室
+			if($shop_word[$i]['WID'] == 'SVF13902' && $shop_word[$i]['STATE'] == 'A'){
+				$SVF13902 = 1;
+			}
+			//プレミアム
+			if($shop_word[$i]['WID'] == 'SVF13903' && $shop_word[$i]['STATE'] == 'A'){
+				$SVF13903 = 1;
+			}
+		}
+	}
+
+	//ペイパーコール用番号
+	if( $SVF13901 || $SVF13902 || $SVF13903 ){
+	
+		//通常の電話番号
+		$original = $this->database[$use_shop][$source['ID']][0]['TEL1'];
+		if(!empty($original)){
+			$original = $this -> e($original);
+			$value = $tab . $tab ."<original>$original</original>\n";
+		}
+
+		$tel_tmp     = $this -> database['tel'][$source['ID']];
+
+		if(!empty($tel_tmp)){
+			foreach($tel_tmp as $key=>$val){
+				$tel[$val["TEL_TYPE"]] = $val;
+			}
+		}
+		
+		$ppc_rest        = $tel[0]['TEL_NO'];
+		$ppc_secretary   = $tel[2]['TEL_NO'];
+		$ppc_premium     = $tel[1]['TEL_NO'];
+		
+		if( $SVF13901==1 && !empty($ppc_rest) ){
+			$ppc_rest = $this -> e($ppc_rest);
+			$value .= $tab . $tab . "<ppc_rest>$ppc_rest</ppc_rest>\n";
+		}
+		if( $SVF13902==1 && !empty($ppc_secretary) ){
+			$ppc_secretary = $this -> e($ppc_secretary);
+			$value .= $tab . $tab . "<ppc_secretary>$ppc_secretary</ppc_secretary>\n";
+		}
+		if( $SVF13903==1 && !empty($ppc_premium) ){
+			$ppc_premium = $this -> e($ppc_premium);
+			$value .= $tab . $tab . "<ppc_premium>$ppc_premium</ppc_premium>\n";
+		}
+	}
+
+	if(!empty($value)){
+		$root_s = "$tab<pay_per_call>\n";
+		$root_e = "$tab</pay_per_call>\n";
+
+		$value = $root_s . $value . $root_e;
+		
+	}
+	
+
+}
+?>

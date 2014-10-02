@@ -1,0 +1,31 @@
+<?php
+//***************************************************************************************//
+//●タグそのものの独自実装のプログラムについて                                           //
+//      XMLTree.class.phpのクラス内部関数tag_sp_logicでそのまま使用されるＰＨＰです      //
+//      ＸＭＬロードマップの独自実装名でタグに付けた名前を                               //
+//      そのままファイル名にし、$logic_name とファイル名を比較して通してください         //
+//      使用できる変数は以下の通りです                                                   //
+//          $source                     （現在のタグポジションのデータ）                 //
+//          $logic_name                 （ロジックの名前）                               //
+//          $tab                        （現在のクラスの階層スペース）                   //
+//          と、XMLツリークラスの内部変数です                                            //
+//          ($this -> database や $this -> tag など）                                    //
+//                                                                                       //
+//***************************************************************************************//
+if($logic_name == 'CTG_ENTAME_SS'){
+	
+	$pri[0] = $this -> database['aggregation_all_ctg'][$source['ID'] . "~1"];
+	$pri[1] = $this -> database['aggregation_all_ctg'][$source['ID'] . "~2"];
+	
+	for($i = 0; $i < 2; $i++){
+		if(!empty($pri[$i])){
+			for($j = 0; $j < count($pri[$i]); $j++){
+				if(preg_match("/^RFCTGEN9[\d]{4}$/", $pri[$i][$j]['WID']) && $pri[$i][$j]['WID'] != 'RFCTGEN00000'){
+					$value .= $tab . "<ctg_entame_ss code=\"" . $pri[$i][$j]['WID'] . "\" order=\"" . $i . "\">" 
+						. $this -> database['word_name_all'][$pri[$i][$j]['WID']][0]['NAME'] . "</ctg_entame_ss>\n";
+				}
+			}
+		}
+	}
+}
+?>

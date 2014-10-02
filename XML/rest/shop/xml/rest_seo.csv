@@ -1,0 +1,17 @@
+項目名,XMLタグ見本,備考,ＤＢポジション（見本）,XMLタグ,タグアトリビュート,タグバリュー,システム内名称,親名称,取得ＤＢ名,取得時検索ＤＢKey,使用カラム名,必須,複数回,正規表現,タグ内必須,ＯＲＤＥＲ補正,現在の時刻変換,独自実装ナンバー
+<SEO情報ルートノード>,<rest_seo>,,,rest_seo,,,rest_seo,root,,,,●,,,,,,
+店舗番号(G番),    <id>,,,id,,&ID,id,rest_seo,shop_word,ID,,●,,,,,,
+,,,,,,,&ID,id,,,SID,●,,,,,,
+XMLファイル更新日時,    <update_date>,,,update_date,,&DATE,update_date,rest_seo,shop_word,ID,,●,,,,,,
+,,,,,,,&DATE,update_date,,,UPDATEDATE,●,,,,,●,
+,    <aliases>,,,aliases,,,aliases,rest_seo,,,,●,,,,,,
+,        <areas>,,,areas,,,areas,aliases,,,,●,,,,,,
+,            <area>,,,area,,,areas_area,areas,,,,●,,,,,,AREA_ALIASES
+新業態SEO情報ノード,    <foodstyles>,,,foodstyles,,,foodstyle,rest_seo,,,,●,,,,,,FOODSTYLE
+,"        <foodstyle_l order=(0-4) code=""RSFSTxxxxxx"" alias_jp=""XXXX"" alias_en=""XXXX"">",,,,,,,,,,,,,,,,,
+,"        <foodstyle order=(0-4) code=""RSFSTxxxxx"" alias_jp=""XXXX"" alias_en=""XXXX"">",,,,,,,,,,,,,,,,,
+新業態SEO情報ノード（ランチ）,    <foodstyles_lunch>,,,foodstyles_lunch,,,foodstyle_lunch,rest_seo,,,,●,,,,,,FOODSTYLE_LUNCH
+,"        <foodstyle_l order=(0-4) code=""RSFSTxxxxxx"" alias_jp=""XXXX"" alias_en=""XXXX"">",,,,,,,,,,,,,,,,,
+,"        <foodstyle order=(0-4) code=""RSFSTxxxxx"" alias_jp=""XXXX"" alias_en=""XXXX"">",,,,,,,,,,,,,,,,,
+新SEOこだわり情報ノード,    <particulars>,,,particulars,,,particulars,rest_seo,,,,,,,,,,PARTICULAR
+,"        <particular order=(0-n) code=""RSKWDxxxxx"">",,,,,,,,,,,,,,,,,

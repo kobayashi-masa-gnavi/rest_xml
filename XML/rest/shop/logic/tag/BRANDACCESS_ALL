@@ -1,0 +1,67 @@
+<?php
+//***************************************************************************************//
+//●タグそのものの独自実装のプログラムについて                                           //
+//      XMLTree.class.phpのクラス内部関数tag_sp_logicでそのまま使用されるＰＨＰです      //
+//      ＸＭＬロードマップの独自実装名でタグに付けた名前を                               //
+//      そのままファイル名にし、$logic_name とファイル名を比較して通してください         //
+//      使用できる変数は以下の通りです                                                   //
+//          $source                     （現在のタグポジションのデータ）                 //
+//          $logic_name                 （ロジックの名前）                               //
+//          $tab                        （現在のクラスの階層スペース）                   //
+//          と、XMLツリークラスの内部変数です                                            //
+//          ($this -> database や $this -> tag など）                                    //
+//                                                                                       //
+//***************************************************************************************//
+if($logic_name == 'BRANDACCESS_ALL'){
+	
+	$line = "";
+	$ID = $source['ID'];
+	
+	$shop_access = $this -> database['shop_tmp'][$ID];
+	
+	$lines = '';
+	unset($line);
+	
+	for($i = 1; $i <= 10; $i++){
+		$line[$i] .= $shop_access[0]['LINE' . $i];
+		$line[$i] .= $shop_access[0]['STATION' . $i];
+		$line[$i] .= $shop_access[0]['EXIT' . $i];
+		if(preg_match("/[^.0-9]+[.0-9]+/", $shop_access[0]['WALK' . $i])){
+			if($line[$i] != ''){
+				$line[$i] .= (empty($shop_access[0]['WALK' . $i]) ? "" : " " . $shop_access[0]['WALK' . $i] . "分");
+			} else {
+				$line[$i] .= (empty($shop_access[0]['WALK' . $i]) ? "" : $shop_access[0]['WALK' . $i] . "分");
+			}
+		} else {
+			if($line[$i] != ''){
+				$line[$i] .= (empty($shop_access[0]['WALK' . $i]) ? "" : " 徒歩" . $shop_access[0]['WALK' . $i] . "分");
+			} else {
+				$line[$i] .= (empty($shop_access[0]['WALK' . $i]) ? "" : "徒歩" . $shop_access[0]['WALK' . $i] . "分");
+			}
+		}
+		if($line[$i] != ''){
+			$line[$i] .= (empty($shop_access[0]['NOTE' . $i]) ? "" : " " . $shop_access[0]['NOTE' . $i]);
+		} else {
+			$line[$i] .= (empty($shop_access[0]['NOTE' . $i]) ? "" : $shop_access[0]['NOTE' . $i]);
+		}
+	}
+	
+	for($i = 1; $i <= 10; $i++){
+		if($line[$i] != ""){
+			if(!empty($lines)){
+				$lines .= " <BR>" . $line[$i];
+			} else {
+				$lines .= $line[$i];
+			}
+		}
+	}
+	
+	if(!($line == "")){
+		$lines = $this -> e($lines);
+		$value = $tab . "<" . $this -> tag . ">" . $lines . "</" . $this -> tag . ">\n";
+	} else {
+		$value = $tab . "<" . $this -> tag . "/>\n";
+	}
+}
+
+?>

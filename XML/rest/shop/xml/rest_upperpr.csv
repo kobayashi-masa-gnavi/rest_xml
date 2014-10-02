@@ -1,0 +1,20 @@
+項目名,XMLタグ見本,備考,ＤＢポジション（見本）,XMLタグ,タグアトリビュート,タグバリュー,システム内名称,親名称,取得ＤＢ名,取得時検索ＤＢKey,使用カラム名,必須,複数回,正規表現,タグ内必須,ＯＲＤＥＲ補正,現在の時刻変換,独自実装ナンバー
+RestWordのルート,<rest_uppperpr>,,,rest_upperpr,,,rest_upperpr,root,,,,●,,,,,,
+店舗番号(G番),    <id>xxxxx</id>,,,id,,&ID,id,rest_upperpr,,,,●,,,,,,
+店舗番号(G番)の値,,,,,,,&ID,id,,,ID,●,,,,,,
+ＸＭＬファイル更新日時,    <update_date>xxxxxx</update_date>,,,update_date,,&DATE,update_date,rest_upperpr,pr_banner_0,ID,,●,,,,,,
+ＸＭＬファイル更新日時の値,,,,,,,&DATE,update_date,,,ID,●,,,,,●,
+,    <upperpr_pc>,,,upperpr_pc,,,upperpr_pc,rest_upperpr,pr_banner_0,ID,,●,,,,,,
+,        <id>,,,id,,&ID,upperpr_pc_id,upperpr_pc,,,,●,,,,,,
+,,,,,,,&ID,upperpr_pc_id,,,FRAME_ID,,,,,,,
+,        <start_date>,,,start_date,,&DATE,upperpr_pc_start_date,upperpr_pc,,,,●,,,,,,
+,,,,,,,&DATE,upperpr_pc_start_date,,,START_DATE,,,,,,,
+,        <end_date>,,,end_date,,&DATE,upperpr_pc_end_date,upperpr_pc,,,,●,,,,,,
+,,,,,,,&DATE,upperpr_pc_end_date,,,END_DATE,,,,,,,
+,    <upperpr_mobile>,,,upperpr_mobile,,,upperpr_mobile,rest_upperpr,pr_banner_1,ID,,●,,,,,,
+,        <id>,,,id,,&ID,upperpr_mobile_id,upperpr_mobile,,,,●,,,,,,
+,,,,,,,&ID,upperpr_mobile_id,,,FRAME_ID,,,,,,,
+,        <start_date>,,,start_date,,&DATE,upperpr_mobile_start_date,upperpr_mobile,,,,●
+,,,,,,,&DATE,upperpr_mobile_start_date,,,START_DATE,
+,        <end_date>,,,end_date,,&DATE,upperpr_mobile_end_date,upperpr_mobile,,,,●
+,,,,,,,&DATE,upperpr_mobile_end_date,,,END_DATE,

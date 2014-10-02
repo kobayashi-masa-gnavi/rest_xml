@@ -1,0 +1,129 @@
+<?php
+//***************************************************************************************//
+//●タグそのものの独自実装のプログラムについて                                           //
+//      XMLTree.class.phpのクラス内部関数tag_sp_logicでそのまま使用されるＰＨＰです      //
+//      ＸＭＬロードマップの独自実装名でタグに付けた名前を                               //
+//      そのままファイル名にし、$logic_name とファイル名を比較して通してください         //
+//      使用できる変数は以下の通りです                                                   //
+//          $source                     （現在のタグポジションのデータ）                 //
+//          $logic_name                 （ロジックの名前）                               //
+//          $tab                        （現在のクラスの階層スペース）                   //
+//          と、XMLツリークラスの内部変数です                                            //
+//          ($this -> database や $this -> tag など）                                    //
+//                                                                                       //
+//***************************************************************************************//
+if($logic_name == 'MOBILE_COUPON_F_FLAG'){
+	
+	$ID = $source['ID'];
+	
+	$use_shop = "";
+	$svf063_f = 0;
+	$svf06301_f = 0;
+	$clt006_f = 0;
+	$clt017_f = 0;
+	$clt007_f = 0;
+	$shop_word = $this -> database['shop_word'][$ID];
+	
+	if(!empty($shop_word)){
+		for($i = 0; $i < count($shop_word); $i++){
+			
+			if($shop_word[$i]['WID'] == 'SVF063' && $shop_word[$i]['STATE'] == 'A'){
+				$svf063_f = 1;
+			}
+			if($shop_word[$i]['WID'] == 'SVF06301' && $shop_word[$i]['STATE'] == 'A'){
+				$svf06301_f = 1;
+			}
+			if($shop_word[$i]['WID'] == 'CLT017' && $shop_word[$i]['STATE'] == 'A'){
+				$clt017_f = 1;
+			}	
+			if($shop_word[$i]['WID'] == 'CLT006' && $shop_word[$i]['STATE'] == 'A'){
+				$clt006_f = 1;
+			}
+			if($shop_word[$i]['WID'] == 'CLT007' && $shop_word[$i]['STATE'] == 'A'){
+				$clt007_f = 1;
+			}
+		}
+	}
+	
+	if($clt007_f == 1){
+		$clt017_f = 0;
+	}
+	
+	if(($svf063_f == 1 || $svf06301_f == 1) && $clt006_f == 0 && $clt017_f == 0){
+		$use_shop = "shop_tmp";
+	} else {
+		$use_shop = "shop";
+	}
+	
+	$SVF005 = 0;
+	$STA003 = 0;
+	$STA022 = 0;
+	$STA010 = 0;
+	$shop_word = $this -> database['shop_word'][$ID];
+	
+	if(!empty($shop_word)){
+		for($i = 0; $i < count($shop_word); $i++){
+			
+			if($shop_word[$i]['WID'] == 'SVF005' && $shop_word[$i]['STATE'] == 'A'){
+				$SVF005 = 1;
+			}
+			if($shop_word[$i]['WID'] == 'STA003' && $shop_word[$i]['STATE'] == 'A'){
+				$STA003 = 1;
+			}
+			if($shop_word[$i]['WID'] == 'STA022' && $shop_word[$i]['STATE'] == 'A'){
+				$STA022 = 1;
+			}
+			if($shop_word[$i]['WID'] == 'STA010' && $shop_word[$i]['STATE'] == 'A'){
+				$STA010 = 1;
+			}
+		}
+	}
+	
+	$coupon_start_date = $this -> database[$use_shop][$ID][0]['COUPONSTART'];
+	$coupon_end_date = $this -> database[$use_shop][$ID][0]['COUPONEND'];
+	$active_coupon = 0;
+	
+	if(!empty($coupon_end_date)){
+		
+		if(!empty($coupon_start_date)){
+			$start_year = substr($coupon_start_date, 0, 4);
+			$start_month = substr($coupon_start_date, 5, 2);
+			$start_day  = substr($coupon_start_date, 8, 2);
+			//$start_hour = substr($coupon_start_date, 11, 2);
+			//$start_minute = substr($coupon_start_date, 14, 2);
+			//$start_second = substr($coupon_start_date, 17, 2);
+			
+			//$start_date = $start_year . $start_month . $start_day . $start_hour . $start_minute . $start_second;
+			$start_date = $start_year . $start_month . $start_day;
+		} else {
+			
+			$start_date = 0;
+		}
+		
+		$end_year = substr($coupon_end_date, 0, 4);
+		$end_month = substr($coupon_end_date, 5, 2);
+		$end_day  = substr($coupon_end_date, 8, 2);
+		//$end_hour = substr($coupon_end_date, 11, 2);
+		//$end_minute = substr($coupon_end_date, 14, 2);
+		//$end_second = substr($coupon_end_date, 17, 2);
+		
+		//$end_date = $end_year . $end_month . $end_day . $end_hour . $end_minute . $end_second;
+		$end_date = $end_year . $end_month . $end_day;
+		
+		
+		if(($start_date <= date("Ymd", time())) && ($end_date >= date("Ymd", time()))){
+			$active_coupon = 1;
+		}
+		
+	}
+	
+	if($STA010 == 1){
+		$active_coupon = 1;
+	}
+	
+	
+	if($SVF005 == 1 && $STA003 == 1 && (($active_coupon == 1 && $STA022 == 1) || $STA022 == 0)){
+		$value = $tab . "<mobile_coupon_f>1</mobile_coupon_f>\n";
+	}
+}
+?>

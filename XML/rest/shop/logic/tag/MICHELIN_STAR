@@ -1,0 +1,100 @@
+<?php
+//***************************************************************************************//
+//●タグそのものの独自実装のプログラムについて                                           //
+//      XMLTree.class.phpのクラス内部関数tag_sp_logicでそのまま使用されるＰＨＰです      //
+//      ＸＭＬロードマップの独自実装名でタグに付けた名前を                               //
+//      そのままファイル名にし、$logic_name とファイル名を比較して通してください         //
+//      使用できる変数は以下の通りです                                                   //
+//          $source                     （現在のタグポジションのデータ）                 //
+//          $logic_name                 （ロジックの名前）                               //
+//          $tab                        （現在のクラスの階層スペース）                   //
+//          と、XMLツリークラスの内部変数です                                            //
+//          ($this -> database や $this -> tag など）                                    //
+//                                                                                       //
+//***************************************************************************************//
+if($logic_name == 'MICHELIN_STAR'){
+    
+    $ID = $source['ID'];
+    $shop_word     = $this -> database['shop_word'][$ID];
+    $word_name_all = $this -> database['word_name_all'];
+
+    /*
+    $word_all      = $this -> database['word_all'][$ID];
+    $wid_pid_rlt = array();
+    $siz = sizeof($word_all);
+    
+    for($i=0;$i<$siz;$i++){
+        $wid = $word_all[$i]['WID'];
+        $wid_pid_rlt[$wid]['PID']     = $word_all[$i]['PID'];
+        $wid_pid_rlt[$wid]['STATE']   = $word_all[$i]['STATE'];
+    }
+    */
+
+    if(!empty($shop_word)){
+        $cnt = count($shop_word);
+        for($i = 0; $i < $cnt ; $i++){
+
+            if(($shop_word[$i]['WID'] == 'STA05201' || 
+                $shop_word[$i]['WID'] == 'STA05301' || 
+                $shop_word[$i]['WID'] == 'STA07501' || 
+                $shop_word[$i]['WID'] == 'STA08001' || 
+                $shop_word[$i]['WID'] == 'STA09201')
+                && $shop_word[$i]['STATE'] == 'A')
+            {
+                $pid = $shop_word[$i]['PID'];
+                //$pid = $wid_pid_rlt[$shop_word[$i]['WID']]['PID'];
+                $star = 1;
+                break;
+            }
+            if(($shop_word[$i]['WID'] == 'STA05202' || 
+                $shop_word[$i]['WID'] == 'STA05302' || 
+                $shop_word[$i]['WID'] == 'STA07502' || 
+                $shop_word[$i]['WID'] == 'STA08002' || 
+                $shop_word[$i]['WID'] == 'STA09202')
+                && $shop_word[$i]['STATE'] == 'A')
+            {
+                $pid = $shop_word[$i]['PID'];
+                //$pid = $wid_pid_rlt[$shop_word[$i]['WID']]['PID'];
+                $star = 2;
+                break;
+            }
+            if(($shop_word[$i]['WID'] == 'STA05203' || 
+                $shop_word[$i]['WID'] == 'STA05303' || 
+                $shop_word[$i]['WID'] == 'STA07503' || 
+                $shop_word[$i]['WID'] == 'STA08003' || 
+                $shop_word[$i]['WID'] == 'STA09203')
+                && $shop_word[$i]['STATE'] == 'A')
+            {
+                $pid = $shop_word[$i]['PID'];
+                //$pid = $wid_pid_rlt[$shop_word[$i]['WID']]['PID'];
+                $star = 3;
+                break;
+            }
+            //ビブグルマン
+            if(($shop_word[$i]['WID'] == 'STA05209' || 
+                $shop_word[$i]['WID'] == 'STA05309' ||
+                $shop_word[$i]['WID'] == 'STA07509' ||
+                $shop_word[$i]['WID'] == 'STA08009' ||
+                $shop_word[$i]['WID'] == 'STA09209')
+                && $shop_word[$i]['STATE'] == 'A')
+            {
+                $pid = $shop_word[$i]['PID'];
+                //$pid = $wid_pid_rlt[$shop_word[$i]['WID']]['PID'];
+                $star = 9;
+                break;
+            }
+
+        }
+        
+    }
+    if($star){
+        $value  = $tab . "<book code=\"" . $pid . "\">" . $word_name_all[$pid][0]['NAME'] . "</book>\n";
+        $value .= $tab . "<star>$star</star>\n";
+    }else{
+        $value = "";
+    }
+}
+
+
+
+?>

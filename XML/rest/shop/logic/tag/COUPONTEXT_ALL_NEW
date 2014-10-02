@@ -1,0 +1,34 @@
+<?php
+//***************************************************************************************//
+//●タグそのものの独自実装のプログラムについて                                           //
+//      XMLTree.class.phpのクラス内部関数tag_sp_logicでそのまま使用されるＰＨＰです      //
+//      ＸＭＬロードマップの独自実装名でタグに付けた名前を                               //
+//      そのままファイル名にし、$logic_name とファイル名を比較して通してください         //
+//      使用できる変数は以下の通りです                                                   //
+//          $source                     （現在のタグポジションのデータ）                 //
+//          $logic_name                 （ロジックの名前）                               //
+//          $tab                        （現在のクラスの階層スペース）                   //
+//          と、XMLツリークラスの内部変数です                                            //
+//          ($this -> database や $this -> tag など）                                    //
+//                                                                                       //
+//***************************************************************************************//
+if($logic_name == 'COUPONTEXT_ALL_NEW'){
+	$ID = $source['ID'];
+	
+	$coupon_new= $this -> database['coupon_new'][$ID];
+	$value     = "";
+
+	for($i = 0; $i < count($coupon_new); $i++){
+		if($coupon_new[$i]["ACTIVE_F"]==1 && $coupon_new[$i]["COUPON_TYPE"]==1){
+			if($coupon_new[$i]["COUPON_CONTENT"]){
+				$value .= $this -> e($coupon_new[$i]["COUPON_CONTENT"])." ";
+			}
+		}
+	}
+
+	if($value){
+		$value = $tab . "<" . $this -> tag . ">" . trim($value) ."</" . $this -> tag . ">\n";
+	}
+
+}
+?>

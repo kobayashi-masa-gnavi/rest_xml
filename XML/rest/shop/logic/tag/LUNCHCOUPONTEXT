@@ -1,0 +1,47 @@
+<?php
+//***************************************************************************************//
+//●タグそのものの独自実装のプログラムについて                                           //
+//      XMLTree.class.phpのクラス内部関数tag_sp_logicでそのまま使用されるＰＨＰです      //
+//      ＸＭＬロードマップの独自実装名でタグに付けた名前を                               //
+//      そのままファイル名にし、$logic_name とファイル名を比較して通してください         //
+//      使用できる変数は以下の通りです                                                   //
+//          $source                     （現在のタグポジションのデータ）                 //
+//          $logic_name                 （ロジックの名前）                               //
+//          $tab                        （現在のクラスの階層スペース）                   //
+//          と、XMLツリークラスの内部変数です                                            //
+//          ($this -> database や $this -> tag など）                                    //
+//                                                                                       //
+//***************************************************************************************//
+if($logic_name == 'LUNCHCOUPONTEXT'){
+	
+	$flag = 0;
+	$line = " ";
+	
+	$coupon_source = $this -> database['lunch'][$source['ID']][0];
+	
+	if(!empty($coupon_source['LUNCH_COUPON_CONTENTS1'])){
+		$flag = 1;
+		$line .= $coupon_source['LUNCH_COUPON_CONTENTS1'] . " ";
+	}
+	if(!empty($coupon_source['LUNCH_COUPON_CONTENTS2'])){
+		$flag = 1;
+		$line .= $coupon_source['LUNCH_COUPON_CONTENTS2'] . " ";
+	}
+	if(!empty($coupon_source['LUNCH_COUPON_CONTENTS3'])){
+		$flag = 1;
+		$line .= $coupon_source['LUNCH_COUPON_CONTENTS3'] . " ";
+	}
+	
+	if(preg_match("/[<>]/", $line) || preg_match("/&/", $line)){
+		$line = html_entity_decode($line);
+		$line = htmlspecialchars($line);
+	}
+	
+	if(!empty($flag)){
+		$value .= $tab . "<" . $this -> tag . ">" . $line ."</" . $this -> tag . ">\n";
+	}
+	
+}
+
+
+?>

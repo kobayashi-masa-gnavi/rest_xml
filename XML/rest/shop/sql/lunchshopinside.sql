@@ -1,0 +1,10 @@
+SELECT
+ ID,
+ SHOPINSIDE_NO,
+ SHOPPICTURE,
+ CAPTION,
+ DISP_ORDER,
+ REGISTDATE
+ FROM restaurant.lunch_shopinside 
+ WHERE @WHERE
+ 

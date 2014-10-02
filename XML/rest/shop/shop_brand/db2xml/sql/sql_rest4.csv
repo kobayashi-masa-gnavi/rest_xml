@@ -1,0 +1,9 @@
+配列名,SQLファイル名,格納分散KEY(継続の場合、取得ＫＥＹの対応カラム）,取得要素KEY,親配列名,WHERE句,格納分散ＫＥＹの継続,データマージ,コネクション
+        aggregation,aggregation.sql,PID,WID,root,WID IN (@KEY),●,ag_word_all,ORACLE
+            aggregation_2,aggregation_loop.sql,PID,WID,aggregation,WID IN (@KEY),●,ag_word_all,ORACLE
+                aggregation_3,aggregation_loop.sql,PID,WID,aggregation_2,WID IN (@KEY),●,ag_word_all,ORACLE
+                    aggregation_4,aggregation_loop.sql,PID,WID,aggregation_3,WID IN (@KEY),●,ag_word_all,ORACLE
+                        aggregation_5,aggregation_loop.sql,PID,WID,aggregation_4,WID IN (@KEY),●,ag_word_all,ORACLE
+                            aggregation_6,aggregation_loop.sql,PID,WID,aggregation_5,WID IN (@KEY),●,ag_word_all,ORACLE
+                                aggregation_7,aggregation_loop.sql,PID,WID,aggregation_6,WID IN (@KEY),●,ag_word_all,ORACLE
+                                    aggregation_8,aggregation_loop.sql,PID,WID,aggregation_7,WID IN (@KEY),●,ag_word_all,ORACLE

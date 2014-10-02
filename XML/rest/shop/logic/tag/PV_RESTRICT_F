@@ -1,0 +1,61 @@
+<?php
+//***************************************************************************************//
+//●タグそのものの独自実装のプログラムについて                                           //
+//      XMLTree.class.phpのクラス内部関数tag_sp_logicでそのまま使用されるＰＨＰです      //
+//      ＸＭＬロードマップの独自実装名でタグに付けた名前を                               //
+//      そのままファイル名にし、$logic_name とファイル名を比較して通してください         //
+//      使用できる変数は以下の通りです                                                   //
+//          $source                     （現在のタグポジションのデータ）                 //
+//          $logic_name                 （ロジックの名前）                               //
+//          $tab                        （現在のクラスの階層スペース）                   //
+//          と、XMLツリークラスの内部変数です                                            //
+//          ($this -> database や $this -> tag など）                                    //
+//                                                                                       //
+//***************************************************************************************//
+if($logic_name == 'PV_RESTRICT_F'){
+	
+	$ID = $source['ID'];
+	
+	$CLT003 = 0;
+	$CLT001 = 0;
+	$CLT004 = 0;
+	$CLT013 = 0;
+	$CLT014 = 0;
+	$SVF050 = 0;
+	$shop_word = $this -> database['shop_word'][$ID];
+	
+	if(!empty($shop_word)){
+		for($i = 0; $i < count($shop_word); $i++){
+			
+			if($shop_word[$i]['WID'] == 'CLT003' && $shop_word[$i]['STATE'] == 'A'){
+				$CLT003 = 1;
+			}
+			
+			if($shop_word[$i]['WID'] == 'CLT001' && $shop_word[$i]['STATE'] == 'A'){
+				$CLT001 = 1;
+			}
+			
+			if($shop_word[$i]['WID'] == 'CLT004' && $shop_word[$i]['STATE'] == 'A'){
+				$CLT004 = 1;
+			}
+			
+			if($shop_word[$i]['WID'] == 'CLT013' && $shop_word[$i]['STATE'] == 'A'){
+				$CLT013 = 1;
+			}
+			
+			if($shop_word[$i]['WID'] == 'CLT014' && $shop_word[$i]['STATE'] == 'A'){
+				$CLT014 = 1;
+			}
+			
+			if($shop_word[$i]['WID'] == 'SVF050' && $shop_word[$i]['STATE'] == 'A'){
+				$SVF050 = 1;
+			}
+		}
+	}
+	
+	
+	if($CLT003 == 1 && $CLT001 == 0 && $CLT004 == 0 && $CLT013 == 0 && $CLT014 == 0 && $SVF050 == 0){
+		$value = $tab . "<pv_restrict_f>1</pv_restrict_f>\n";
+	}
+}
+?>

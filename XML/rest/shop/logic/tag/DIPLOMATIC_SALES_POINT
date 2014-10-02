@@ -1,0 +1,330 @@
+<?php
+//***************************************************************************************//
+//●タグそのものの独自実装のプログラムについて                                           //
+//      XMLTree.class.phpのクラス内部関数tag_sp_logicでそのまま使用されるＰＨＰです      //
+//      ＸＭＬロードマップの独自実装名でタグに付けた名前を                               //
+//      そのままファイル名にし、$logic_name とファイル名を比較して通してください         //
+//      使用できる変数は以下の通りです                                                   //
+//          $source                     （現在のタグポジションのデータ）                 //
+//          $logic_name                 （ロジックの名前）                               //
+//          $tab                        （現在のクラスの階層スペース）                   //
+//          と、XMLツリークラスの内部変数です                                            //
+//          ($this -> database や $this -> tag など）                                    //
+//                                                                                       //
+//***************************************************************************************//
+if($logic_name == 'DIPLOMATIC_SALES_POINT'){
+    $ID = $source['ID'];
+    $shop_word     = $this -> database['shop_word'][$ID];
+    $giftcard      = $this -> database['giftcard'][$ID][0];
+    //$asp_basepoint = $this -> database['asp_basepoint'][$ID][0];
+    
+    $SVF12103 = 0;
+    $SVF13001 = 0;
+    $SVF13002 = 0;
+    $SVF13003 = 0;
+    $STA069   = 0;
+    $SVF12105 = 0;
+    $SVF14301 = 0;
+    $SVF143011 = 0;
+    $SVF14302 = 0;
+    $SVF045   = 0;
+    $SVF147   = 0;
+    $SVF12106 = 0;
+    $SVF14308 = 0;
+    $SVF12111 = 0;
+    $SVF12113 = 0;
+    $SVF12120 = 0;
+    $SVF03603 = 0;
+    $SVF03601 = 0;
+    $SVF13101 = 0;
+    $SVF04502 = 0;
+    $STA007   = 0;
+    $STA008   = 0;
+    
+    $diplomatic_f = array(); //タグの出力判定に使用
+
+    if(!empty($shop_word)){
+        $cnt = count($shop_word);
+        for($i = 0; $i < $cnt ; $i++){
+
+            if( $shop_word[$i]['WID'] == 'SVF12103' && $shop_word[$i]['STATE'] == 'A' ){
+                $SVF12103 = 1;
+            }
+            if( $shop_word[$i]['WID'] == 'STA064' && $shop_word[$i]['STATE'] == 'A' ){
+                $STA064 = 1;
+                $diplomatic_f['coupon'] = 1;
+            }
+            
+
+            if( $shop_word[$i]['WID'] == 'STA069' && $shop_word[$i]['STATE'] == 'A' ){
+                $STA069 = 1;
+            }
+
+            if( $shop_word[$i]['WID'] == 'SVF13001' && $shop_word[$i]['STATE'] == 'A' ){
+                $SVF13001 = 1;
+            }
+            if( $shop_word[$i]['WID'] == 'SVF13002' && $shop_word[$i]['STATE'] == 'A' ){
+                $SVF13002 = 1;
+            }
+            if( $shop_word[$i]['WID'] == 'SVF13003' && $shop_word[$i]['STATE'] == 'A' ){
+                $SVF13003 = 1;
+            }
+            if($shop_word[$i]['WID'] == 'SVF12105' && $shop_word[$i]['STATE'] == 'A'){
+                $SVF12105 = 1;
+            }
+            if($shop_word[$i]['WID'] == 'SVF14301' && $shop_word[$i]['STATE'] == 'A'){
+                $SVF14301 = 1;
+            }
+            if($shop_word[$i]['WID'] == 'SVF143011' && $shop_word[$i]['STATE'] == 'A'){
+                $SVF143011 = 1;
+            }
+            if($shop_word[$i]['WID'] == 'SVF14302' && $shop_word[$i]['STATE'] == 'A'){
+                $SVF14302 = 1;
+            }
+            if($shop_word[$i]['WID'] == 'SVF045' && $shop_word[$i]['STATE'] == 'A'){
+                $SVF045 = 1;
+            }
+            if($shop_word[$i]['WID'] == 'STA007' && $shop_word[$i]['STATE'] == 'A'){
+                $STA007 = 1;
+            }
+            if($shop_word[$i]['WID'] == 'STA008' && $shop_word[$i]['STATE'] == 'A'){
+                $STA008 = 1;
+            }
+            if($shop_word[$i]['WID'] == 'SVF147' && $shop_word[$i]['STATE'] == 'A'){
+                $SVF147 = 1;
+            }
+            if( $shop_word[$i]['WID'] == 'SVF12106' && $shop_word[$i]['STATE'] == 'A' ){
+                $SVF12106 = 1;
+            }
+            if($shop_word[$i]['WID'] == 'SVF14308' && $shop_word[$i]['STATE'] == 'A'){
+                $SVF14308 = 1;
+            }
+            if( $shop_word[$i]['WID'] == 'SVF12111' && $shop_word[$i]['STATE'] == 'A' ){
+                $SVF12111 = 1;
+            }
+            if( $shop_word[$i]['WID'] == 'SVF12113' && $shop_word[$i]['STATE'] == 'A' ){
+                $SVF12113 = 1;
+            }
+            if( $shop_word[$i]['WID'] == 'SVF12120' && $shop_word[$i]['STATE'] == 'A' ){
+                $SVF12120 = 1;
+            }
+
+            if( $shop_word[$i]['WID'] == 'SVF03603' && $shop_word[$i]['STATE'] == 'A' ){
+                $SVF03603 = 1;
+            }
+            if( $shop_word[$i]['WID'] == 'SVF03601' && $shop_word[$i]['STATE'] == 'A' ){
+                $SVF03601 = 1;
+            }
+            if( $shop_word[$i]['WID'] == 'SVF13101' && $shop_word[$i]['STATE'] == 'A' ){
+                $SVF13101 = 1;
+            }
+            if( $shop_word[$i]['WID'] == 'SVF04502' && $shop_word[$i]['STATE'] == 'A' ){
+                $SVF04502 = 1;
+            }
+
+
+            //<pointin>
+            //if($SVF14301 && $SVF143011 && $SVF045) {
+            if(($SVF14301 && $SVF143011) && ($SVF045 || ($STA007 && $STA008))){
+                $diplomatic_f['condition'] = 1;
+            }
+            //<pointuse>
+            if($SVF13001 && $SVF13002){
+                $diplomatic_f['condition'] = 1;
+            }
+            //<giftuse>
+            if($SVF13001 && $SVF13003){
+                $diplomatic_f['condition'] = 1;
+            }
+            //<pointpay>
+            if($SVF12120){
+                $diplomatic_f['condition'] = 1;
+            }
+
+        }        
+    }
+
+    //
+    // mysql:rel_bisuness.point
+    //
+    //$point  = $this -> database['point'][$ID];
+    
+    //
+    // mysql:rel_bisuness.visitpoint
+    //
+    //$visitpoint  = $this -> database['visitpoint'][$ID][0];
+
+// 2014/07/01 ポイント関連削除
+//    if(!empty($point)){
+//        $cnt = count($point);
+//        for($i = 0; $i < $cnt ; $i++){
+//            //食市場ポイント
+//            if($point[$i]["SET_FLAG"] == 1 && $point[$i]["CONTENTS_TYPE"] == 7){
+//                $market_p  = $point[$i]["SET_POINT"];
+//                $diplomatic_f['market'] = 1;
+//            }
+//
+//            //デリバリーポイント
+//            if($point[$i]["SET_FLAG"] == 1 && $point[$i]["CONTENTS_TYPE"] == 5){
+//                $delivery_p = $point[$i]["SET_POINT"];
+//                $delivery_target_sid = $point[$i]["TARGET_SID"];
+//                $diplomatic_f['delivery'] = 1;
+//            }
+//            
+//            //テイクアウトポイント
+//            if($point[$i]["SET_FLAG"] == 1 && $point[$i]["CONTENTS_TYPE"] == 6){
+//                $takeout_p = $point[$i]["SET_POINT"];
+//                $takeout_target_sid = $point[$i]["TARGET_SID"];
+//                $diplomatic_f['takeout'] = 1;
+//            }
+//            
+//            //レストランポイントクーポン
+//            if($point[$i]["SET_FLAG"] == 1 && $point[$i]["CONTENTS_TYPE"] == 1){
+//                $restaurant_p = $point[$i]["SET_POINT"];
+//                $caution_comment1 = $point[$i]["COMMENT1"];
+//                $caution_comment2 = $point[$i]["COMMENT2"];
+//                $caution_comment3 = $point[$i]["COMMENT3"];
+//                $diplomatic_f['restaurant'] = 1;
+//            }
+//        }
+//    }
+    
+//    $regist_point = $visitpoint['REGIST_POINT'];
+//    if(!is_null($regist_point)){
+//        $diplomatic_f['regist_point'] = 1;
+//    }
+//    $visit_point  = $visitpoint['VISIT_POINT'];
+//    if(!is_null($visit_point)){
+//        $diplomatic_f['visit_point'] = 1;
+//    }
+    
+    
+    //==================================
+    // タグの編集
+    //==================================
+    $value = "";
+    $value .= $tab . "<diplomatic_sales_point>\n";        
+
+    //▼<condition>
+    if($diplomatic_f['condition']){
+        $value .= $tab . $tab . "<condition>\n";
+        //if($SVF14301 && $SVF143011 && $SVF045) {
+        if(($SVF14301 && $SVF143011) && ($SVF045 || ($STA007 && $STA008))){
+            $value .= $tab . $tab . $tab. "<pointin code='PSE010'>" . "ポイントが貯まる". "</pointin>\n";
+        }
+        if($SVF13001 && $SVF13002){
+            $value .= $tab . $tab . $tab. "<pointuse code='PSE030'>" . "ポイントご利用券が使える". "</pointuse>\n";
+        }
+        if($SVF13001 && $SVF13003){
+            $value .= $tab . $tab . $tab. "<giftuse code='PSE040'>" . "お食事券が使える". "</giftuse>\n";
+        }
+        if($SVF12120){
+            $value .= $tab . $tab . $tab. "<pointpay code='PSE020'>" . "ポイントが使える". "</pointpay>\n";
+        }
+
+        $value .= $tab . $tab . "</condition>\n";
+    }
+    
+    //▼<coupon>
+    if($diplomatic_f['coupon']){
+        $value .= $tab . $tab . "<coupon>\n";
+        if($STA064){
+            $value .= $tab . $tab . $tab. "<secret_coupon code='LSC010'>" . "シークレットクーポンあり". "</secret_coupon>\n";
+        }
+        $value .= $tab . $tab . "</coupon>\n";
+    }
+
+    //▼<gift>
+    if($SVF13001 && $SVF13003){
+        $diplomatic_f['gift'] = 1;
+        $value .= $tab . $tab . "<gift>\n";
+
+        //各注意文フラグ(caution[1-4]_flg)=1の注意文(caution[1-4])  
+        //active_fはSQL側で判定
+        for($suffix_no = 1; $suffix_no <=4 ; $suffix_no++){
+            if($giftcard["CAUTION".$suffix_no."_FLG"] == 1){
+                $value .= $tab . $tab . $tab. "<caution_comment order='$suffix_no'>" . $this -> e($giftcard["CAUTION".$suffix_no]). "</caution_comment>\n";
+            }
+        }
+
+        $value .= $tab . $tab . "</gift>\n";
+    }
+    
+    //▼<point>
+// 2014/07/01 ポイント関連削除
+//    if($diplomatic_f['market'] || $diplomatic_f['delivery'] || $diplomatic_f['takeout'] || $diplomatic_f['restaurant'] || $diplomatic_f['visit_point'] || $diplomatic_f['regist_point']){
+//        $value .= $tab . $tab . "<point>\n";
+//
+//        if($diplomatic_f['regist_point']){
+//            $value .= $tab . $tab . $tab . "<newtouch_regist>" . $regist_point ."</newtouch_regist>\n";        
+//        }
+//
+//        if($diplomatic_f['visit_point']){
+//            $value .= $tab . $tab . $tab . "<newtouch_comming>" . $visit_point ."</newtouch_comming>\n";        
+//        }
+//
+//        if($diplomatic_f['market']){
+//            $value .= $tab . $tab . $tab . "<market>" . $market_p ."</market>\n";        
+//        }
+//        if($diplomatic_f['delivery']){
+//            $value .= $tab . $tab . $tab . "<delivery url=\"delivery.gnavi.co.jp/mobile/{$delivery_target_sid}/\">" . $delivery_p ."</delivery>\n";        
+//        }
+//        if($diplomatic_f['takeout']){
+//            $value .= $tab . $tab . $tab . "<takeout url=\"takeout.gnavi.co.jp/mobile/{$takeout_target_sid}/\">" . $takeout_p ."</takeout>\n";        
+//        }
+//        if($diplomatic_f['restaurant']){
+//            $value .= $tab . $tab . $tab . "<restaurant>" . $restaurant_p ."\n";       
+//            if( !empty($restaurant_p) ){
+//                if( !is_null($caution_comment1)){
+//                    $value .= $tab . $tab . $tab . $tab . "<caution_comment1>" . $caution_comment1 ."</caution_comment1>\n";       
+//                }
+//                if( !is_null($caution_comment2)){
+//                    $value .= $tab . $tab . $tab . $tab . "<caution_comment2>" . $caution_comment2 ."</caution_comment2>\n";       
+//                }
+//                if( !is_null($caution_comment3)){
+//                    $value .= $tab . $tab . $tab . $tab . "<caution_comment3>" . $caution_comment3 ."</caution_comment3>\n";       
+//                }
+//            }
+//            $value .= $tab . $tab . $tab ."</restaurant>\n";
+//        }
+//        
+//        $value .= $tab . $tab . "</point>\n";
+//    }
+//
+//    //▼<asp_basepoint>
+//    if($SVF12103 && $SVF12111){
+//        $value_tmp = "";
+//        $diplomatic_f['asp_basepoint'] = 1;
+//        $value_tmp .= $tab . $tab . "<asp_basepoint>\n";
+//        if($SVF12113){
+//            //asp_basepoint.sum_pointから取得
+//            if($asp_basepoint['SUM_POINT']){
+//                $value_tmp .= $tab . $tab . $tab. "<sum_point>" . $asp_basepoint['SUM_POINT'] . "</sum_point>\n";
+//            }else{
+//                //取得できない場合はタグを消去
+//                $value_tmp = "";
+//            }
+//        }else{
+//            //50固定
+//            $value_tmp .= $tab . $tab . $tab. "<sum_point>" . "50" . "</sum_point>\n";
+//        }
+//        if($value_tmp){
+//            $value .= $value_tmp . $tab . $tab . "</asp_basepoint>\n";
+//        }
+//    }
+
+
+    $value .= $tab . "</diplomatic_sales_point>\n";
+    
+    
+    //<diplomatic_sales_point>以下のデータがない場合
+    if(! in_array('1',$diplomatic_f)){
+        //必須タグ
+        $value = $tab . "<diplomatic_sales_point/>\n";
+    }
+
+}
+
+
+
+?>
