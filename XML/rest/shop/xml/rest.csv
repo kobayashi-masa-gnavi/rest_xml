@@ -4,8 +4,7 @@
 ,,,,,,,&URL,id,shop_info,ID,LINK,,,,,,,
 ,,,,,,,&ID,id,,,ID,,,,,,,
 タイプ,    <type>,,,type,,30,type,rest,,,,●,,,,,,
-ex_rest_tbl のユニークＩＤ,    <unified_id>,,,unified_id,,&ID,unified_id,rest,,,,,,,,,,
-,,,,,,,&ID,unified_id,ex_rest_tbl,ID,UNIFIED_CD,●,,,,,,
+ex_rest_tbl のユニークＩＤ,    <unified_id>,,,unified_id,,&ID,unified_id,rest,ex_rest_tbl,ID,ID,,,,,,,UNIFIED_ID
 ＸＭＬファイル更新日時,    <update_date>,,,update_date,,&DATE,update_date,rest,,,,●,,,,,,
 ,,,,,,,&DATE,update_date,,,ID,,,,,,●,
 <店舗名称情報ノード開始タグ>,    <name>,,,name,,,name,rest,,,,●,,,,,,
