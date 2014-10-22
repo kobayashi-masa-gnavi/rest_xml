@@ -26,6 +26,7 @@ else
 	start=`date "+%Y-%m-%d %H:%M"`
 	(
 	    echo "-------- (`date "+%Y-%m-%d %H:%M"`)"
+	    echo "USER:"`logname`
 	    if ln -s $pname $log/$pname.new.lock; then
 		   echo "$1" | perl ../option.pl | php /home/www/batch/bin/XML/rest/shop/Make_rs_search_xml.php | php /home/www/batch/bin/XML/rest/shop/xml_control_update.php
 		rm -f $log/$pname.new.lock

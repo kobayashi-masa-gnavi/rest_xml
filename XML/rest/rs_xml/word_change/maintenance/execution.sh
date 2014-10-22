@@ -10,24 +10,24 @@ export ORACLE_SID=GNAVIDB.GNAVI.CO.JP
 
 
 host=`hostname`
-pname=execution2_non_xml_control.sh
+pname=execution.sh
 
-log=/home/www/batch/log/XML/rest/rs_xml/word_change/jank
+log=/home/www/batch/log/XML/rest/rs_xml/word_change/maintenance
 #log=/home/crossnet08/cron_xml/word_change
 
 old_log=$log/$pname.`date --date '7 days ago' "+%Y%m%d"`
 
-cd /home/www/batch/bin/XML/rest/rs_xml/word_change/jank
+cd /home/www/batch/bin/XML/rest/rs_xml/word_change/maintenance
 #cd /home/crossnet08/cron_xml/word_change
 
 start=`date "+%Y-%m-%d %H:%M"`
 (
     echo "-------- (`date "+%Y-%m-%d %H:%M"`)"
     if ln -s $pname $log/$pname.lock; then
-	   cat update_shop_id2.txt | perl ../option.pl | php /home/www/batch/bin/XML/rest/shop/Make_rs_search_xml.php
-	rm -f $log/$pname.lock
+	   cat update_shop_id.txt | perl ../option.pl | php /home/www/batch/bin/XML/rest/shop/Make_rs_search_xml.php | php /home/www/batch/bin/XML/rest/shop/xml_control_update.php
+   rm -f $log/$pname.lock
     else
-	echo 'already running'
+   echo 'already running'
     fi
     echo "end (`date "+%Y-%m-%d %H:%M"`)"
 ) 2>&1 |
@@ -37,5 +37,6 @@ do
 done
 
 if [ -f $old_log ]; then
-	rm -f $old_log
+   rm -f $old_log
 fi
+
