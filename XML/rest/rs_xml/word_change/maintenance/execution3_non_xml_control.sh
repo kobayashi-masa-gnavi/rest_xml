@@ -10,21 +10,21 @@ export ORACLE_SID=GNAVIDB.GNAVI.CO.JP
 
 
 host=`hostname`
-pname=execution6_non_xml_control.sh
+pname=execution3_non_xml_control.sh
 
-log=/home/www/batch/log/XML/rest/rs_xml/word_change/jank
+log=/home/www/batch/log/XML/rest/rs_xml/word_change/maintenance
 #log=/home/crossnet08/cron_xml/word_change
 
 old_log=$log/$pname.`date --date '7 days ago' "+%Y%m%d"`
 
-cd /home/www/batch/bin/XML/rest/rs_xml/word_change/jank
+cd /home/www/batch/bin/XML/rest/rs_xml/word_change/maintenance
 #cd /home/crossnet08/cron_xml/word_change
 
 start=`date "+%Y-%m-%d %H:%M"`
 (
     echo "-------- (`date "+%Y-%m-%d %H:%M"`)"
     if ln -s $pname $log/$pname.lock; then
-	   cat update_shop_id6.txt | perl ../option.pl | php /home/www/batch/bin/XML/rest/shop/Make_rs_search_xml.php
+	   cat update_shop_id3.txt | perl ../option.pl | php /home/www/batch/bin/XML/rest/shop/Make_rs_search_xml.php
 	rm -f $log/$pname.lock
     else
 	echo 'already running'

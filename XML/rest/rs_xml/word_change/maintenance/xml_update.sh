@@ -21,9 +21,9 @@ pname=xml_update.sh
 xml_update_file=xml_update.txt
 up_dir=/home/www/rw/admin/restaurant/Admin/XML/upload/
 hst_dir=/home/www/rw/admin/restaurant/Admin/XML/exe_histoty/
-log=/home/www/batch/log/XML/rest/rs_xml/word_change/jank
+log=/home/www/batch/log/XML/rest/rs_xml/word_change/maintenance
 
-cd /home/www/batch/bin/XML/rest/rs_xml/word_change/jank
+cd /home/www/batch/bin/XML/rest/rs_xml/word_change/maintenance
 
 
 #ファイル存在チェック
@@ -37,7 +37,7 @@ start=`date "+%Y-%m-%d %H:%M"`
 (
     echo "-------- (`date "+%Y-%m-%d %H:%M"`)"
     if ln -s $pname $log/$pname.new.lock; then
-           cat $up_dir$xml_update_file | tr -d \\r | perl ./option.pl | php /home/www/batch/bin/XML/rest/shop/Make_rs_search_xml.php | php /home/www/batch/bin/XML/rest/shop/xml_control_update.php 
+           cat $up_dir$xml_update_file | tr -d \\r | perl ../option.pl | php /home/www/batch/bin/XML/rest/shop/Make_rs_search_xml.php | php /home/www/batch/bin/XML/rest/shop/xml_control_update.php 
         rm -f $log/$pname.new.lock
     else
         echo 'already running'

@@ -12,12 +12,12 @@ LANG=ja_JP.UTF-8
 host=`hostname`
 pname=execution.sh
 
-log=/home/www/batch/log/XML/rest/rs_xml/word_change/jank
+log=/home/www/batch/log/XML/rest/rs_xml/word_change/maintenance
 #log=/home/crossnet08/cron_xml/word_change
 
 old_log=$log/$pname.`date --date '7 days ago' "+%Y%m%d"`
 
-cd /home/www/batch/bin/XML/rest/rs_xml/word_change/jank
+cd /home/www/batch/bin/XML/rest/rs_xml/word_change/maintenance
 #cd /home/crossnet08/cron_xml/word_change
 
 if [ $# -ne 1 ] ; then
@@ -27,7 +27,7 @@ else
 	(
 	    echo "-------- (`date "+%Y-%m-%d %H:%M"`)"
 	    if ln -s $pname $log/$pname.lock; then
-		   echo "$1" | perl ./option.pl | php /home/www/batch/bin/XML/rest/shop/Make_rs_search_xml.php | php /home/www/batch/bin/XML/rest/shop/xml_control_update.php
+		   echo "$1" | perl ../option.pl | php /home/www/batch/bin/XML/rest/shop/Make_rs_search_xml.php | php /home/www/batch/bin/XML/rest/shop/xml_control_update.php
 		rm -f $log/$pname.lock
 	    else
 		echo 'already running'

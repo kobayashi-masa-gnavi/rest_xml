@@ -2,29 +2,29 @@
 
 PATH=/usr/local/bin:/bin:/usr/bin
 LANG=ja_JP.UTF-8
-#export PATH LANG
-#export ORACLE_BASE=/usr/local/oracle/instantclient10_1
-#export ORACLE_HOME=/usr/local/oracle/instantclient10_1
-#export NLS_LANG=Japanese_Japan.UTF8
-#export ORACLE_SID=GNAVIDB.GNAVI.CO.JP
+export PATH LANG
+export ORACLE_BASE=/usr/local/oracle
+export ORACLE_HOME=/usr/local/oracle
+export NLS_LANG=Japanese_Japan.UTF8
+export ORACLE_SID=GNAVIDB.GNAVI.CO.JP
 
 
 host=`hostname`
-pname=pr_execution.sh
+pname=execution2.sh
 
-log=/home/www/batch/log/XML/rest/rs_xml/word_change/jank
+log=/home/www/batch/log/XML/rest/rs_xml/word_change/maintenance
 #log=/home/crossnet08/cron_xml/word_change
 
 old_log=$log/$pname.`date --date '7 days ago' "+%Y%m%d"`
 
-cd /home/www/batch/bin/XML/rest/rs_xml/word_change/jank
+cd /home/www/batch/bin/XML/rest/rs_xml/word_change/maintenance
 #cd /home/crossnet08/cron_xml/word_change
 
 start=`date "+%Y-%m-%d %H:%M"`
 (
     echo "-------- (`date "+%Y-%m-%d %H:%M"`)"
     if ln -s $pname $log/$pname.lock; then
-	   cat pr_search_shop_id.txt | perl ./pr_option.pl | php /home/www/batch/bin/XML/rest/shop/Make_pr_search_xml.php
+	   cat update_shop_id2.txt | perl ../option.pl | php /home/www/batch/bin/XML/rest/shop/Make_rs_search_xml.php | php /home/www/batch/bin/XML/rest/shop/xml_control_update.php
 	rm -f $log/$pname.lock
     else
 	echo 'already running'
