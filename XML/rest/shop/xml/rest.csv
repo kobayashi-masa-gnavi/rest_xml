@@ -615,6 +615,7 @@ JALマイルフラグ,        <jalmile_f>,,,jalmile_f,,1,rest_jalmile_f,flags,shop_wor
 ,,,,,,,&FLAG_CHECK,rest_smart_checkin_f,,,WID,●,,/^SVF12124$/,,,,
 ,,,,,,,&STATE_CHECK,rest_smart_checkin_f,,,STATE,●,,/^A$/,,,,
 ポイントバックフラグ,        <pointback_f>,,,pointback_f,,1,flags_pointback_f,flags,,ID,,,●,,,,,POINTBACK_F
+,        <rest_search_default_f>,,,rest_search_default_f,,1,flags_rest_search_default_f,flags,,ID,,,●,,,,,REST_SEARCH_DEFAULT_F_FLAG
 ,    <group_limit>,,,group_limit,,,rest_group_limit,rest,restrict_shop,ID,,●,,,,,,
 ,        <lmt_restaurant>,,,lmt_restaurant,,&NUM,rest_group_limit_lmt_restaurant,rest_group_limit,,,,,,,,,,
 ,,,,,,,&NUM,rest_group_limit_lmt_restaurant,,,LMT_RESTAURANT,●,,/^1$/,,,,
