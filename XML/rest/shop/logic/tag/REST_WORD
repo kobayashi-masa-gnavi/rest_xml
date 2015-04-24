@@ -62,6 +62,7 @@ if($logic_name == 'REST_WORD'){
 	$sta007   = 0;
 	$sta008   = 0;
 	$sta096   = 0; //レストラン検索非表示フラグ
+	$svf181   = 0;
 	$dhf001   = 0;
 	$svf12106 = 0;
 	$svf14308 = 0;
@@ -265,6 +266,9 @@ if($logic_name == 'REST_WORD'){
             //クラブミシュランリニューアルに伴い、SVF162の条件変更
             if($shop_word[$i]['WID'] == 'STA096' && $shop_word[$i]['STATE'] == 'A'){
                 $sta096 = 1;
+            }
+            if($shop_word[$i]['WID'] == 'SVF181' && $shop_word[$i]['STATE'] == 'A'){
+                $svf181 = 1;
             }
 
 		}
@@ -524,9 +528,10 @@ if($logic_name == 'REST_WORD'){
 
 	//20121226 SVF162追加
 	//20130404 条件変更
-	//20140105 条件追加(STA096)
+	//20150105 条件追加(STA096)
+	//20150331 条件追加(SVF181)
 	//if($clt006_f == 1 && $clt005_f != 1 && $clt007_f != 1 && $clt019_f != 1 && $clt011_f != 1){
-	if($clt006_f == 1 && $non_CLT006 != 1 && $clt005_f != 1 && $clt007_f != 1 && $clt019_f != 1 && $clt011_f != 1 && $sta096 != 1){
+	if($clt006_f == 1 && $non_CLT006 != 1 && $clt005_f != 1 && $clt007_f != 1 && $clt019_f != 1 && $clt011_f != 1 && $sta096 != 1 && $svf181 != 1){
 		$line .= "SVF162" . " ";
 	}
 
