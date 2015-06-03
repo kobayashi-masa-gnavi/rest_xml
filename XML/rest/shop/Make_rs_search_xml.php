@@ -7,7 +7,7 @@ define('XML_PHP_BASE_DIR', '/home/www/batch/bin/XML/rest/shop');
 define('STDIN', fopen("php://stdin", "r"));
 define('STDERR', fopen('php://stderr', 'w'));
 
-define('MAIL_TO', 'ikegami-s@gnavi.co.jp,itohara@gnavi.co.jp');
+define('MAIL_TO', 'itohara@gnavi.co.jp,develop-search@gnavi.co.jp');
 //define('MAIL_TO', 'tomiyama-d@gnavi.co.jp,itohara@gnavi.co.jp');
 
 define('PRE_MAIL_SUBJECT','【本番環境】');

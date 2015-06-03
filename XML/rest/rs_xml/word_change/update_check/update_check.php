@@ -46,7 +46,7 @@ define("WORD_LASTUPDATE","SYS021");
 define("SPECIFIED_MINUTES", 180);
 
 // エラーメール送信アドレス
-define("MAIL_TO","ikegami-s@gnavi.co.jp,itohara@gnavi.co.jp,plan1-pfdev-search@gnavi.co.jp");
+define("MAIL_TO","itohara@gnavi.co.jp,plan1-pfdev-search@gnavi.co.jp,develop-search@gnavi.co.jp");
 // メールタイトル
 define("MAIL_TITLE","XML再生成更新チェックバッチ 実行結果");
 

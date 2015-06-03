@@ -3,7 +3,7 @@
 mb_language('ja');
 mb_internal_encoding("utf-8");
 
-define('MAIL_TO', 'ikegami-s@gnavi.co.jp,itohara@gnavi.co.jp');
+define('MAIL_TO', 'itohara@gnavi.co.jp,develop-search@gnavi.co.jp');
 define('MAIL_SUBJECT', '【レストランXML】シャッフルバッチ終了');
 
 $to = MAIL_TO;

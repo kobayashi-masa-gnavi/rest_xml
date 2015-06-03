@@ -19,7 +19,7 @@ set_time_limit(0);
 define('STDIN', fopen("php://stdin", "r"));
 define('STDERR', fopen('php://stderr', 'w'));
 
-define('MAIL_TO', 'itohara@gnavi.co.jp,ikegami-s@gnavi.co.jp');
+define('MAIL_TO', 'itohara@gnavi.co.jp,develop-search@gnavi.co.jp');
 //define('MAIL_TO', 'itohara@gnavi.co.jp,tomiyama-d@gnavi.co.jp');
 
 define('PRE_MAIL_SUBJECT','【本番環境】');
