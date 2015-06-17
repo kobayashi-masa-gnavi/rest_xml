@@ -71,7 +71,7 @@ sub main{
 	%shop = &checkShopWord($ora, $date);
 	%shop = &checkShop($ora, $date, %shop);
 	%shop = &checkShopInfo($ora, $date, %shop);
-	%shop = &checkCoupon($ora, $date, %shop);
+	#%shop = &checkCoupon($ora, $date, %shop); #旧クーポン検出廃止 20150616
 	%shop = &checkMode($ora, $date, %shop);
 
 #-----upperprの処理を追加<始>------
