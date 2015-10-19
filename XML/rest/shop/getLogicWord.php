@@ -51,21 +51,24 @@ function getLogicWord(&$database, $ID){
 			if($shop_word[$i]['WID'] == 'STA014' && $shop_word[$i]['STATE'] == 'A'){
 				$sta014 = 1;
 			}
-			if($shop_word[$i]['WID'] == 'STA010' && $shop_word[$i]['STATE'] == 'A'){
-				$sta010 = 1;
-			}
-			if($shop_word[$i]['WID'] == 'SVF005' && $shop_word[$i]['STATE'] == 'A'){
-				$svf005 = 1;
-			}
 			if($shop_word[$i]['WID'] == 'STA003' && $shop_word[$i]['STATE'] == 'A'){
 				$sta003 = 1;
 			}
-			if($shop_word[$i]['WID'] == 'STA022' && $shop_word[$i]['STATE'] == 'A'){
-				$sta022 = 1;
-			}
-			if($shop_word[$i]['WID'] == 'DHF001' && $shop_word[$i]['STATE'] == 'A'){
-				$dhf001 = 1;
-			}
+
+// 2015/10/01 SVF00501廃止に伴い、判定用ワード取得廃止
+//			if($shop_word[$i]['WID'] == 'STA010' && $shop_word[$i]['STATE'] == 'A'){
+//				$sta010 = 1;
+//			}
+//			if($shop_word[$i]['WID'] == 'SVF005' && $shop_word[$i]['STATE'] == 'A'){
+//				$svf005 = 1;
+//			}
+//			if($shop_word[$i]['WID'] == 'STA022' && $shop_word[$i]['STATE'] == 'A'){
+//				$sta022 = 1;
+//			}
+//			if($shop_word[$i]['WID'] == 'DHF001' && $shop_word[$i]['STATE'] == 'A'){
+//				$dhf001 = 1;
+//			}
+
 			if($shop_word[$i]['WID'] == 'CARD0004' && $shop_word[$i]['STATE'] == 'A'){
 				$words['SVF027'] = 1;
 			}
@@ -78,9 +81,10 @@ function getLogicWord(&$database, $ID){
 			if($shop_word[$i]['WID'] == 'CARD0010' && $shop_word[$i]['STATE'] == 'A'){
 				$words['SVF049'] = 1;
 			}
-			if($shop_word[$i]['WID'] == 'SVF02601' && $shop_word[$i]['STATE'] == 'A'){
-				$words['SVF005'] = 1;
-			}
+			//廃止
+			//if($shop_word[$i]['WID'] == 'SVF02601' && $shop_word[$i]['STATE'] == 'A'){
+			//	$words['SVF005'] = 1;
+			//}
 			if($shop_word[$i]['WID'] == 'LNC01001' && $shop_word[$i]['STATE'] == 'A'){
 				$LNC01001 = 1;
 			}
@@ -151,78 +155,79 @@ function getLogicWord(&$database, $ID){
 		$words['SVF014'] = 1;
 	}
 
-	// --- mobile_coupon_fと同等のチェック
-	$coupon_start_date = array();
-	$coupon_end_date   = array();
-	$display_date_f    = array();
-	$autoreload_f      = array();
-	$coupon_active     = array();
-	$coupon_enabled    = array();
-
-	if($dhf001 == 1){
-		$coupon_start_date[0] = $database[$use_shop][$ID][0]['COUPONSTART'];
-		$coupon_end_date[0] = $database[$use_shop][$ID][0]['COUPONEND'];
-		$display_date_f[0] = $sta022;
-		$autoreload_f[0] = $sta010;
-		if($svf005==1 && $sta003==1){
-			$coupon_active[0] = 1;
-		}else{
-			$coupon_active[0] = 0;
-		}
-	}else{
-		$i=0;
-		foreach((array)$database['coupon_new'][$ID] as $cp){
-			if($cp['COUPON_TYPE'] == 0){
-				$coupon_start_date[$i] = $cp['START_DATE'];
-				$coupon_end_date[$i] = $cp['END_DATE'];
-				$display_date_f[$i] = $cp['DISPLAY_DATE_F'];
-				$autoreload_f[$i] = $cp['AUTORELOAD_F'];
-				if($cp['COUPON_STATUS']==2 && $cp['ACTIVE_F']==1){
-					$coupon_active[$i] = "1";
-				}else{
-					$coupon_active[$i] = "0";
-				}
-				$i++;
-			}
-		}
-	}
-	
-	for($i=0;$i<count($coupon_start_date);$i++){
-		if(!empty($coupon_end_date[$i])){
-			
-			if(!empty($coupon_start_date[$i])){
-				$start_year = substr($coupon_start_date[$i], 0, 4);
-				$start_month = substr($coupon_start_date[$i], 5, 2);
-				$start_day  = substr($coupon_start_date[$i], 8, 2);
-				$start_date = $start_year . $start_month . $start_day;
-			} else {
-				
-				$start_date = 0;
-			}
-			
-			$end_year = substr($coupon_end_date[$i], 0, 4);
-			$end_month = substr($coupon_end_date[$i], 5, 2);
-			$end_day  = substr($coupon_end_date[$i], 8, 2);
-			$end_date = $end_year . $end_month . $end_day;
-			
-			
-			if(($start_date <= date("Ymd", time())) && ($end_date >= date("Ymd", time()))){
-				$coupon_enabled[$i] = 1;
-			}
-			
-		}
-	}
-	$coupon_show = 0;
-	for($i=0;$i<count($display_date_f);$i++){
-		if($coupon_active[$i] == 1 && ((($autoreload_f[$i] == 1 || $coupon_enabled[$i] == 1) && $display_date_f[$i] == 1) || $display_date_f[$i] == 0)){
-			$coupon_show = 1;
-		}
-	}
-	
-	if($coupon_show == 1){
-		$words['SVF00501'] = 1;
-	}
-	// --- mobile_coupon_fと同等のチェック ここまで
+// 2015/10/01 SVF00501廃止
+//	// --- mobile_coupon_fと同等のチェック
+//	$coupon_start_date = array();
+//	$coupon_end_date   = array();
+//	$display_date_f    = array();
+//	$autoreload_f      = array();
+//	$coupon_active     = array();
+//	$coupon_enabled    = array();
+//
+//	if($dhf001 == 1){
+//		$coupon_start_date[0] = $database[$use_shop][$ID][0]['COUPONSTART'];
+//		$coupon_end_date[0] = $database[$use_shop][$ID][0]['COUPONEND'];
+//		$display_date_f[0] = $sta022;
+//		$autoreload_f[0] = $sta010;
+//		if($svf005==1 && $sta003==1){
+//			$coupon_active[0] = 1;
+//		}else{
+//			$coupon_active[0] = 0;
+//		}
+//	}else{
+//		$i=0;
+//		foreach((array)$database['coupon_new'][$ID] as $cp){
+//			if($cp['COUPON_TYPE'] == 0){
+//				$coupon_start_date[$i] = $cp['START_DATE'];
+//				$coupon_end_date[$i] = $cp['END_DATE'];
+//				$display_date_f[$i] = $cp['DISPLAY_DATE_F'];
+//				$autoreload_f[$i] = $cp['AUTORELOAD_F'];
+//				if($cp['COUPON_STATUS']==2 && $cp['ACTIVE_F']==1){
+//					$coupon_active[$i] = "1";
+//				}else{
+//					$coupon_active[$i] = "0";
+//				}
+//				$i++;
+//			}
+//		}
+//	}
+//	
+//	for($i=0;$i<count($coupon_start_date);$i++){
+//		if(!empty($coupon_end_date[$i])){
+//			
+//			if(!empty($coupon_start_date[$i])){
+//				$start_year = substr($coupon_start_date[$i], 0, 4);
+//				$start_month = substr($coupon_start_date[$i], 5, 2);
+//				$start_day  = substr($coupon_start_date[$i], 8, 2);
+//				$start_date = $start_year . $start_month . $start_day;
+//			} else {
+//				
+//				$start_date = 0;
+//			}
+//			
+//			$end_year = substr($coupon_end_date[$i], 0, 4);
+//			$end_month = substr($coupon_end_date[$i], 5, 2);
+//			$end_day  = substr($coupon_end_date[$i], 8, 2);
+//			$end_date = $end_year . $end_month . $end_day;
+//			
+//			
+//			if(($start_date <= date("Ymd", time())) && ($end_date >= date("Ymd", time()))){
+//				$coupon_enabled[$i] = 1;
+//			}
+//			
+//		}
+//	}
+//	$coupon_show = 0;
+//	for($i=0;$i<count($display_date_f);$i++){
+//		if($coupon_active[$i] == 1 && ((($autoreload_f[$i] == 1 || $coupon_enabled[$i] == 1) && $display_date_f[$i] == 1) || $display_date_f[$i] == 0)){
+//			$coupon_show = 1;
+//		}
+//	}
+//	
+//	if($coupon_show == 1){
+//		$words['SVF00501'] = 1;
+//	}
+//	// --- mobile_coupon_fと同等のチェック ここまで
 	
 	$new_mark_date = $database[$use_shop][$ID][0]['NEW_MARK_LIMIT'];
 	$new_mark_date_string = '';
