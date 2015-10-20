@@ -18,6 +18,7 @@ if($logic_name == 'RESERVE_F_FLAG'){
 	
 	$SVF14302 = 0;
 	$SVF14301 = 0;
+	$SVF14310 = 0;
 	$STA008 = 0;
 	$shop_word = $this -> database['shop_word'][$ID];
 	
@@ -30,15 +31,16 @@ if($logic_name == 'RESERVE_F_FLAG'){
 			if($shop_word[$i]['WID'] == 'SVF14301' && $shop_word[$i]['STATE'] == 'A'){
 				$SVF14301 = 1;
 			}
+			if($shop_word[$i]['WID'] == 'SVF14310' && $shop_word[$i]['STATE'] == 'A'){
+				$SVF14310 = 1;
+			}
 			if($shop_word[$i]['WID'] == 'STA008' && $shop_word[$i]['STATE'] == 'A'){
 				$STA008 = 1;
 			}
 		}
 	}
 	
-	//2014/07/01条件変更(SVF14301=A || SVF14302=A) && STA008
-	//if($SVF007 == 1 && $STA007 == 1 && $STA008 == 1){
-	if(($SVF14302 == 1 || $SVF14301 == 1) && $STA008 == 1){
+	if(($SVF14302 == 1 || $SVF14301 == 1 || $SVF14310 == 1) && $STA008 == 1){
 		$value = $tab . "<reserve_f>1</reserve_f>\n";
 	}
 }
