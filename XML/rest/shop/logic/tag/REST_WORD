@@ -16,7 +16,7 @@ if($logic_name == 'REST_WORD'){
 	
 	$line = "";
 	$STA017 = 0;
-	$SVF02601 = 0;
+//	$SVF02601 = 0; //ワード廃止
 	$SVF005 = 0;
 	$non_CLT006 = 0;
 	
@@ -48,6 +48,7 @@ if($logic_name == 'REST_WORD'){
 	$svf14301 = 0;
 	$svf143011 = 0;
 	$svf14302 = 0;
+	$svf14310 = 0;
 	$svf045   = 0;
 	$svf147   = 0;
 	$sta043   = 0;
@@ -166,6 +167,9 @@ if($logic_name == 'REST_WORD'){
 			if($shop_word[$i]['WID'] == 'SVF14302' && $shop_word[$i]['STATE'] == 'A'){
 				$svf14302 = 1;
 			}
+			if($shop_word[$i]['WID'] == 'SVF14310' && $shop_word[$i]['STATE'] == 'A'){
+				$svf14310 = 1;
+			}
 			if($shop_word[$i]['WID'] == 'SVF045' && $shop_word[$i]['STATE'] == 'A'){
 				$svf045 = 1;
 			}
@@ -202,19 +206,20 @@ if($logic_name == 'REST_WORD'){
 				$svf050 = 1;
 			}
 
-			// モバイルクーポン関連
-			if($shop_word[$i]['WID'] == 'STA003' && $shop_word[$i]['STATE'] == 'A'){
-				$sta003 = 1;
-			}
-			if($shop_word[$i]['WID'] == 'STA022' && $shop_word[$i]['STATE'] == 'A'){
-				$sta022 = 1;
-			}
-			if($shop_word[$i]['WID'] == 'STA010' && $shop_word[$i]['STATE'] == 'A'){
-				$sta010 = 1;
-			}
-			if($shop_word[$i]['WID'] == 'DHF001' && $shop_word[$i]['STATE'] == 'A'){
-				$dhf001 = 1;
-			}
+//			// モバイルクーポン関連
+//			2015/10/01 判定用ワード取得廃止
+//			if($shop_word[$i]['WID'] == 'STA003' && $shop_word[$i]['STATE'] == 'A'){
+//				$sta003 = 1;
+//			}
+//			if($shop_word[$i]['WID'] == 'STA022' && $shop_word[$i]['STATE'] == 'A'){
+//				$sta022 = 1;
+//			}
+//			if($shop_word[$i]['WID'] == 'STA010' && $shop_word[$i]['STATE'] == 'A'){
+//				$sta010 = 1;
+//			}
+//			if($shop_word[$i]['WID'] == 'DHF001' && $shop_word[$i]['STATE'] == 'A'){
+//				$dhf001 = 1;
+//			}
 
 			if($shop_word[$i]['WID'] == 'SVF12106' && $shop_word[$i]['STATE'] == 'A'){
 				$svf12106 = 1;
@@ -344,16 +349,19 @@ if($logic_name == 'REST_WORD'){
 			if(preg_match("/^STA003$/", $shop_all[$i]['WID'])){
 				$STA003 = 1;
 			}
-			if(preg_match("/^SVF02601$/", $shop_all[$i]['WID'])){
-				$SVF02601 = 1;
-			}
+// ワード廃止
+//			if(preg_match("/^SVF02601$/", $shop_all[$i]['WID'])){
+//				$SVF02601 = 1;
+//			}
 			if(preg_match("/^SVF005$/", $shop_all[$i]['WID'])){
 				$SVF005 = 1;
 			}
 		}
 	}
 	
-	if($SVF005 == 1 && ($SVF02601 == 1 || $STA003 == 1)){
+// 2015/10/01 SVF02601廃止に伴い条件から削除
+	if($SVF005 == 1 && $STA003 == 1){
+//	if($SVF005 == 1 && ($SVF02601 == 1 || $STA003 == 1)){
 		$words['SVF005'] = 1;
 	}
 	if($clt001_f == 1){
@@ -426,7 +434,7 @@ if($logic_name == 'REST_WORD'){
 	//20130624 条件変更
 	//20140701 条件変更
 	//20140703 条件変更
-	if(($svf14301 && $svf143011) && ($svf045 || ($sta007 && $sta008))){
+	if((($svf14301 && $svf143011) || $svf14310) && ($svf045 || ($sta007 && $sta008))){
 		$line .= "PSE010" . " ";
 	}
 	
@@ -535,78 +543,79 @@ if($logic_name == 'REST_WORD'){
 		$line .= "SVF162" . " ";
 	}
 
-	// モバイルクーポン
-	$coupon_start_date = array();
-	$coupon_end_date   = array();
-	$display_date_f    = array();
-	$autoreload_f      = array();
-	$coupon_active     = array();
-	$coupon_enabled    = array();
-
-	if($dhf001 == 1){
-		$coupon_start_date[0] = $this -> database[$use_shop][$ID][0]['COUPONSTART'];
-		$coupon_end_date[0] = $this -> database[$use_shop][$ID][0]['COUPONEND'];
-		$display_date_f[0] = $sta022;
-		$autoreload_f[0] = $sta010;
-		if($SVF005==1 && $sta003==1){
-			$coupon_active[0] = 1;
-		}else{
-			$coupon_active[0] = 0;
-		}
-	}else{
-		$i=0;
-		foreach($this -> database['coupon_new'][$ID] as $cp){
-			if($cp['COUPON_TYPE'] == 0){
-				$coupon_start_date[$i] = $cp['START_DATE'];
-				$coupon_end_date[$i] = $cp['END_DATE'];
-				$display_date_f[$i] = $cp['DISPLAY_DATE_F'];
-				$autoreload_f[$i] = $cp['AUTORELOAD_F'];
-				if($cp['COUPON_STATUS']==2 && $cp['ACTIVE_F']==1){
-					$coupon_active[$i] = "1";
-				}else{
-					$coupon_active[$i] = "0";
-				}
-				$i++;
-			}
-		}
-	}
-	
-	for($i=0;$i<count($coupon_start_date);$i++){
-		if(!empty($coupon_end_date[$i])){
-			
-			if(!empty($coupon_start_date[$i])){
-				$start_year = substr($coupon_start_date[$i], 0, 4);
-				$start_month = substr($coupon_start_date[$i], 5, 2);
-				$start_day  = substr($coupon_start_date[$i], 8, 2);
-				$start_date = $start_year . $start_month . $start_day;
-			} else {
-				
-				$start_date = 0;
-			}
-			
-			$end_year = substr($coupon_end_date[$i], 0, 4);
-			$end_month = substr($coupon_end_date[$i], 5, 2);
-			$end_day  = substr($coupon_end_date[$i], 8, 2);
-			$end_date = $end_year . $end_month . $end_day;
-			
-			
-			if(($start_date <= date("Ymd", time())) && ($end_date >= date("Ymd", time()))){
-				$coupon_enabled[$i] = 1;
-			}
-			
-		}
-	}
-
-	$coupon_show = 0;
-	for($i=0;$i<count($display_date_f);$i++){
-		if($coupon_active[$i] == 1 && ((($autoreload_f[$i] == 1 || $coupon_enabled[$i] == 1) && $display_date_f[$i] == 1) || $display_date_f[$i] == 0)){
-			$coupon_show = 1;
-		}
-	}
-	
-	if($coupon_show == 1){
-		$line .= "CATK032" . " ";
-	}
+// 2015/10/01 CATK032廃止
+//	// モバイルクーポン
+//	$coupon_start_date = array();
+//	$coupon_end_date   = array();
+//	$display_date_f    = array();
+//	$autoreload_f      = array();
+//	$coupon_active     = array();
+//	$coupon_enabled    = array();
+//
+//	if($dhf001 == 1){
+//		$coupon_start_date[0] = $this -> database[$use_shop][$ID][0]['COUPONSTART'];
+//		$coupon_end_date[0] = $this -> database[$use_shop][$ID][0]['COUPONEND'];
+//		$display_date_f[0] = $sta022;
+//		$autoreload_f[0] = $sta010;
+//		if($SVF005==1 && $sta003==1){
+//			$coupon_active[0] = 1;
+//		}else{
+//			$coupon_active[0] = 0;
+//		}
+//	}else{
+//		$i=0;
+//		foreach($this -> database['coupon_new'][$ID] as $cp){
+//			if($cp['COUPON_TYPE'] == 0){
+//				$coupon_start_date[$i] = $cp['START_DATE'];
+//				$coupon_end_date[$i] = $cp['END_DATE'];
+//				$display_date_f[$i] = $cp['DISPLAY_DATE_F'];
+//				$autoreload_f[$i] = $cp['AUTORELOAD_F'];
+//				if($cp['COUPON_STATUS']==2 && $cp['ACTIVE_F']==1){
+//					$coupon_active[$i] = "1";
+//				}else{
+//					$coupon_active[$i] = "0";
+//				}
+//				$i++;
+//			}
+//		}
+//	}
+//	
+//	for($i=0;$i<count($coupon_start_date);$i++){
+//		if(!empty($coupon_end_date[$i])){
+//			
+//			if(!empty($coupon_start_date[$i])){
+//				$start_year = substr($coupon_start_date[$i], 0, 4);
+//				$start_month = substr($coupon_start_date[$i], 5, 2);
+//				$start_day  = substr($coupon_start_date[$i], 8, 2);
+//				$start_date = $start_year . $start_month . $start_day;
+//			} else {
+//				
+//				$start_date = 0;
+//			}
+//			
+//			$end_year = substr($coupon_end_date[$i], 0, 4);
+//			$end_month = substr($coupon_end_date[$i], 5, 2);
+//			$end_day  = substr($coupon_end_date[$i], 8, 2);
+//			$end_date = $end_year . $end_month . $end_day;
+//			
+//			
+//			if(($start_date <= date("Ymd", time())) && ($end_date >= date("Ymd", time()))){
+//				$coupon_enabled[$i] = 1;
+//			}
+//			
+//		}
+//	}
+//
+//	$coupon_show = 0;
+//	for($i=0;$i<count($display_date_f);$i++){
+//		if($coupon_active[$i] == 1 && ((($autoreload_f[$i] == 1 || $coupon_enabled[$i] == 1) && $display_date_f[$i] == 1) || $display_date_f[$i] == 0)){
+//			$coupon_show = 1;
+//		}
+//	}
+//	
+//	if($coupon_show == 1){
+//		$line .= "CATK032" . " ";
+//	}
 
 	//20120510
 	//ポイントが使える

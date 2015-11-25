@@ -83,7 +83,7 @@ sub main{
 	%shop = &checkPremiumFlg($ora, $date, %shop);
 	#%shop = &checkSuicaFlg($suica, $date, %shop);
 	%shop = &checkPremiumShop($ora, $date, %shop);
-	%shop = &checkCoupon($ora, $date, %shop);
+	#%shop = &checkCoupon($ora, $date, %shop); #旧クーポン検出廃止 20150616
 	%shop = &checkRestrictShop($ora, $date, %shop);
 	%shop = &checkSeries($ora, $date, %shop);
 	%shop = &checkExRestTbl($ora, $date, %shop);

@@ -39,7 +39,9 @@ if($logic_name == 'MICHELIN_STAR'){
                 $shop_word[$i]['WID'] == 'STA07501' || 
                 $shop_word[$i]['WID'] == 'STA08001' || 
                 $shop_word[$i]['WID'] == 'STA09201' || 
-                $shop_word[$i]['WID'] == 'STA10101')
+                $shop_word[$i]['WID'] == 'STA10101' || 
+                $shop_word[$i]['WID'] == 'STA10401' || 
+                $shop_word[$i]['WID'] == 'STA10501')
                 && $shop_word[$i]['STATE'] == 'A')
             {
                 $pid = $shop_word[$i]['PID'];
@@ -52,7 +54,9 @@ if($logic_name == 'MICHELIN_STAR'){
                 $shop_word[$i]['WID'] == 'STA07502' || 
                 $shop_word[$i]['WID'] == 'STA08002' || 
                 $shop_word[$i]['WID'] == 'STA09202' || 
-                $shop_word[$i]['WID'] == 'STA10102')
+                $shop_word[$i]['WID'] == 'STA10102' || 
+                $shop_word[$i]['WID'] == 'STA10402' || 
+                $shop_word[$i]['WID'] == 'STA10502')
                 && $shop_word[$i]['STATE'] == 'A')
             {
                 $pid = $shop_word[$i]['PID'];
@@ -65,7 +69,9 @@ if($logic_name == 'MICHELIN_STAR'){
                 $shop_word[$i]['WID'] == 'STA07503' || 
                 $shop_word[$i]['WID'] == 'STA08003' || 
                 $shop_word[$i]['WID'] == 'STA09203' || 
-                $shop_word[$i]['WID'] == 'STA10103')
+                $shop_word[$i]['WID'] == 'STA10103' || 
+                $shop_word[$i]['WID'] == 'STA10403' || 
+                $shop_word[$i]['WID'] == 'STA10503')
                 && $shop_word[$i]['STATE'] == 'A')
             {
                 $pid = $shop_word[$i]['PID'];
@@ -79,7 +85,9 @@ if($logic_name == 'MICHELIN_STAR'){
                 $shop_word[$i]['WID'] == 'STA07509' ||
                 $shop_word[$i]['WID'] == 'STA08009' ||
                 $shop_word[$i]['WID'] == 'STA09209' ||
-                $shop_word[$i]['WID'] == 'STA10109')
+                $shop_word[$i]['WID'] == 'STA10109' ||
+                $shop_word[$i]['WID'] == 'STA10409' ||
+                $shop_word[$i]['WID'] == 'STA10509')
                 && $shop_word[$i]['STATE'] == 'A')
             {
                 $pid = $shop_word[$i]['PID'];
