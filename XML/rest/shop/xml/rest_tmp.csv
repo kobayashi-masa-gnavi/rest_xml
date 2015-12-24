@@ -506,7 +506,6 @@ renewマーク,        <renew_f>,,,renew_f,,0,flags_renew_f,flags,,,,●,,,,,,
 グルナビＡＰＩ非表示フラグ,        <api_disable_f>,,,api_disable_f,,1,api_disable_f,flags,shop_word,ID,,,●,,,,,
 ,,,,,,,&FLAG_CHECK,api_disable_f,,,WID,●,,/^STA037$/,,,,
 ,,,,,,,&STATE_CHECK,api_disable_f,,,STATE,●,,/^A$/,,,,
-加盟店メールフラグ,        <rest_mail_f>,,,rest_mail_f,,,rest_mail_f,flags,,,,,,,,,,REST_MAIL_F_FLAG
 ブログボタンフラグ,        <blogbutton_f>,,,blogbutton_f,,,blogbutton_f,flags,,,,,,,,,,BLOGBUTTON_FLAG
 タッチフラグ,        <touch_f>,,,touch_f,,1,touch_f,flags,shop_word,ID,,,●,,,,,
 ,,,,,,,&FLAG_CHECK,touch_f,,,WID,●,,/^SVF08607$/,,,,
