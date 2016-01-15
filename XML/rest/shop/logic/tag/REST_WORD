@@ -64,6 +64,7 @@ if($logic_name == 'REST_WORD'){
 	$sta008   = 0;
 	$sta096   = 0; //レストラン検索非表示フラグ
 	$svf181   = 0;
+	$svf184   = 0; //LiveJapan単独契約
 	$dhf001   = 0;
 	$svf12106 = 0;
 	$svf14308 = 0;
@@ -274,6 +275,10 @@ if($logic_name == 'REST_WORD'){
             }
             if($shop_word[$i]['WID'] == 'SVF181' && $shop_word[$i]['STATE'] == 'A'){
                 $svf181 = 1;
+            }
+            //SVF162の条件変更、LiveJapan単独契約ワード(SVF184)の条件を追加
+            if($shop_word[$i]['WID'] == 'SVF184' && $shop_word[$i]['STATE'] == 'A'){
+                $svf184 = 1;
             }
 
 		}
@@ -538,8 +543,9 @@ if($logic_name == 'REST_WORD'){
 	//20130404 条件変更
 	//20150105 条件追加(STA096)
 	//20150331 条件追加(SVF181)
+	//20160229 条件追加(SVF184)
 	//if($clt006_f == 1 && $clt005_f != 1 && $clt007_f != 1 && $clt019_f != 1 && $clt011_f != 1){
-	if($clt006_f == 1 && $non_CLT006 != 1 && $clt005_f != 1 && $clt007_f != 1 && $clt019_f != 1 && $clt011_f != 1 && $sta096 != 1 && $svf181 != 1){
+	if($clt006_f == 1 && $non_CLT006 != 1 && $clt005_f != 1 && $clt007_f != 1 && $clt019_f != 1 && $clt011_f != 1 && $sta096 != 1 && $svf181 != 1 && $svf184 != 1){
 		$line .= "SVF162" . " ";
 	}
 
