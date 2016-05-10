@@ -41,7 +41,8 @@ if($logic_name == 'MICHELIN_STAR'){
                 $shop_word[$i]['WID'] == 'STA09201' || 
                 $shop_word[$i]['WID'] == 'STA10101' || 
                 $shop_word[$i]['WID'] == 'STA10401' || 
-                $shop_word[$i]['WID'] == 'STA10501')
+                $shop_word[$i]['WID'] == 'STA10501' || 
+                $shop_word[$i]['WID'] == 'STA10801')
                 && $shop_word[$i]['STATE'] == 'A')
             {
                 $pid = $shop_word[$i]['PID'];
@@ -56,7 +57,8 @@ if($logic_name == 'MICHELIN_STAR'){
                 $shop_word[$i]['WID'] == 'STA09202' || 
                 $shop_word[$i]['WID'] == 'STA10102' || 
                 $shop_word[$i]['WID'] == 'STA10402' || 
-                $shop_word[$i]['WID'] == 'STA10502')
+                $shop_word[$i]['WID'] == 'STA10502' || 
+                $shop_word[$i]['WID'] == 'STA10802')
                 && $shop_word[$i]['STATE'] == 'A')
             {
                 $pid = $shop_word[$i]['PID'];
@@ -71,7 +73,8 @@ if($logic_name == 'MICHELIN_STAR'){
                 $shop_word[$i]['WID'] == 'STA09203' || 
                 $shop_word[$i]['WID'] == 'STA10103' || 
                 $shop_word[$i]['WID'] == 'STA10403' || 
-                $shop_word[$i]['WID'] == 'STA10503')
+                $shop_word[$i]['WID'] == 'STA10503' || 
+                $shop_word[$i]['WID'] == 'STA10803')
                 && $shop_word[$i]['STATE'] == 'A')
             {
                 $pid = $shop_word[$i]['PID'];
@@ -87,7 +90,8 @@ if($logic_name == 'MICHELIN_STAR'){
                 $shop_word[$i]['WID'] == 'STA09209' ||
                 $shop_word[$i]['WID'] == 'STA10109' ||
                 $shop_word[$i]['WID'] == 'STA10409' ||
-                $shop_word[$i]['WID'] == 'STA10509')
+                $shop_word[$i]['WID'] == 'STA10509' ||
+                $shop_word[$i]['WID'] == 'STA10809')
                 && $shop_word[$i]['STATE'] == 'A')
             {
                 $pid = $shop_word[$i]['PID'];
