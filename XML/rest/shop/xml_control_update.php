@@ -54,7 +54,7 @@ if(empty($xml_control)){
 
 //‚c‚aƒRƒlƒNƒVƒ‡ƒ“‚ðŒq‚°‚é
 $params = array(
-    'dsn'     => 'mysql:host=bdb01a;dbname=xml_control',
+    'dsn'     => 'mysql:host=bdb02;dbname=xml_control',
     'user'    => 'rs',
     'password'=> 'G=S~xBiw',
     'options' => array(),
@@ -74,8 +74,7 @@ try{
     throw new Exception('Connection failed : '.$e->getMessage());
 }
 
-//$db = DB::connect('mysql://rs:' . rawurlencode('NE-7YUSY') . '@test-db6/xml_control');
-////$db = DB::connect('mysql://rs:' . rawurlencode('G=S~xBiw') . '@miscdb3a/xml_control');
+//$db = DB::connect('mysql://rs:' . rawurlencode('NE-7YUSY') . '@test-db7/xml_control');
 
 unset($sql);
 unset($sql_search);

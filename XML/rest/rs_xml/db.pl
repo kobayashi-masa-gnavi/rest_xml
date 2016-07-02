@@ -5,8 +5,8 @@ use DBI;
 my $ORACLE_TEST  = 'test-ora2';
 my $ORACLE  = 'gnavidb.gnavi.co.jp';
 my $PREMIUM_REAL = 'rdb';
-my $XML_CTRL_TEST = 'test-db6';
-my $XML_CTRL = 'bdb01a';
+my $XML_CTRL_TEST = 'test-db7';
+my $XML_CTRL = 'bdb02';
 my $SUICA = 'db4';
 my $REL_BUSINESS = 'fdb02a';
 
@@ -25,7 +25,7 @@ my %DB = (
   xml_ctrl_test => {
       host => $XML_CTRL_TEST,
       dbname => 'xml_control',
-      user => 'rs', passwd => 'G=S~xBiw',
+      user => 'rs', passwd => 'NE-7YUSY',
       dbd => 'mysql',
   },
   xml_ctrl => {
