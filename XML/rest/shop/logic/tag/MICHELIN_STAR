@@ -17,6 +17,7 @@ if($logic_name == 'MICHELIN_STAR'){
     $ID = $source['ID'];
     $shop_word     = $this -> database['shop_word'][$ID];
     $word_name_all = $this -> database['word_name_all'];
+    $star = -1;
 
     /*
     $word_all      = $this -> database['word_all'][$ID];
@@ -119,7 +120,7 @@ if($logic_name == 'MICHELIN_STAR'){
         }
 
     }
-    if($star){
+    if($star >= 0){
         $value  = $tab . "<book code=\"" . $pid . "\">" . $word_name_all[$pid][0]['NAME'] . "</book>\n";
         $value .= $tab . "<star>$star</star>\n";
     }else{
