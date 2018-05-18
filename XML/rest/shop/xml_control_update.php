@@ -74,8 +74,6 @@ try{
     throw new Exception('Connection failed : '.$e->getMessage());
 }
 
-//$db = DB::connect('mysql://rs:' . rawurlencode('NE-7YUSY') . '@test-db7/xml_control');
-
 unset($sql);
 unset($sql_search);
 $commit_date = "";

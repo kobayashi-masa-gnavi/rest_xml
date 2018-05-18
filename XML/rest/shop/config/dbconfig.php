@@ -18,16 +18,4 @@ $DSN['ORACLE']['exterr'] = 1;
 $DSN['POSTGRE']['DSN'] = 'oci8://premium_batch:' . rawurlencode('A4CVTN-J') . '@batch';
 $DSN['POSTGRE']['exterr'] = 1;
 
-//20101012 MYSQLPOINTÄÉ²Ã
-//20140701 ÇÑ»ß
-//$DSN['MYSQLPOINT']['DSN'] = 'mysql://rs:' . rawurlencode('NKDJJ4-Y') . '@fdb02a/rel_business';
-//$DSN['MYSQLPOINT']['exterr'] = 1;
-//$DSN['MYSQLPOINT']['first_sql'] = "SET NAMES utf8";
-
-//MYSQLNEWTOUCHÄÉ²Ã
-//20140701 ÇÑ»ß
-//$DSN['MYSQLNEWTOUCH']['DSN'] = 'mysql://newtouch:' . rawurlencode('vE45yC') . '@fdb04a/newtouch';
-//$DSN['MYSQLNEWTOUCH']['exterr'] = 1;
-//$DSN['MYSQLNEWTOUCH']['first_sql'] = "SET NAMES utf8";
-
 ?>

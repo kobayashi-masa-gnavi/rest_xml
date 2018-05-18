@@ -2,12 +2,11 @@ package db;
 
 use DBI;
 
-my $ORACLE_TEST  = 'test-ora2';
+my $ORACLE_TEST  = 'gnavi';
 my $ORACLE  = 'gnavidb.gnavi.co.jp';
 my $PREMIUM_REAL = 'rdb';
 my $XML_CTRL_TEST = 'test-db7';
 my $XML_CTRL = 'bdb02';
-my $SUICA = 'db4';
 my $REL_BUSINESS = 'fdb02a';
 
 my %DB = (
@@ -17,11 +16,6 @@ my %DB = (
       passwd => 'M^TEPlb%',
       dbd => 'Oracle',
   },
-#  premium_real => {
-#      host => $PREMIUM_REAL,
-#      dbname => 'premium_real',
-#      user => 'postgres',
-#  },
   xml_ctrl_test => {
       host => $XML_CTRL_TEST,
       dbname => 'xml_control',
@@ -34,19 +28,6 @@ my %DB = (
       user => 'rs', passwd => 'G=S~xBiw',
       dbd => 'mysql',
   },
-  # suica => {
-  #     host => $SUICA,
-  #     dbname => 'suica',
-  #     user => 'suica', passwd => 'oYCTdUEI',
-  #     dbd => 'mysql',
-  # },
-  rel_business => {
-      host => $REL_BUSINESS,
-      dbname => 'rel_business',
-      user => 'rs', passwd => 'NKDJJ4-Y',
-      dbd => 'mysql',
-  },
-
 );
 
 

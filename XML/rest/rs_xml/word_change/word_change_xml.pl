@@ -21,7 +21,6 @@ use Time::Local;
 use Sys::Hostname;
 
 require '/home/www/batch/bin/XML/rest/rs_xml/db.pl';
-#require '/home/crossnet08/cron_xml/db.pl';
 
 # [入出力関連] 出力の自動フラッシュ
 # 0 以外が代入されると出力をバッファリングしなくなります。
@@ -50,9 +49,6 @@ sub main{
 	print STDERR "$PNAME: start\n";
 	
 	my $ora = db::open('ora');
-	#my $suica = db::open('suica');
-	#my $premium_real = db::open('premium_real');
-	#my $rel_business = db::open('rel_business');
 	
 	my $date = &getTime($ora);
 
@@ -81,21 +77,17 @@ sub main{
 	#%shop = &checkLunchMenuTax($ora, $date, %shop);
 	%shop = &checkCustom($ora, $date, %shop);
 	%shop = &checkPremiumFlg($ora, $date, %shop);
-	#%shop = &checkSuicaFlg($suica, $date, %shop);
 	%shop = &checkPremiumShop($ora, $date, %shop);
 	#%shop = &checkCoupon($ora, $date, %shop); #旧クーポン検出廃止 20150616
 	%shop = &checkRestrictShop($ora, $date, %shop);
 	%shop = &checkSeries($ora, $date, %shop);
 	%shop = &checkExRestTbl($ora, $date, %shop);
-	%shop = &checkBrandInfo($ora, $date, %shop);
-	%shop = &checkBrandShop($ora, $date, %shop);
 	%shop = &checkMallInfo($ora, $date, %shop);
 	%shop = &checkPrBanner($ora, $date, %shop);
 	%shop = &checkExPromotionWord($ora, $date, %shop);
 	%shop = &checkTel($ora, $date, %shop);
 	%shop = &checkCouponSecret($ora, $date, %shop);
 	%shop = &checkCouponTbl($ora, $date, %shop);
-	#%shop = &checkVisitpoint($rel_business, $date, %shop);
 	%shop = &checkSecretaryFlg($ora, $date, %shop);
 	%shop = &checkSecretaryShop($ora, $date, %shop);
 	%shop = &checkGiftcard($ora, $date, %shop);
@@ -126,7 +118,6 @@ sub main{
 	# 更新時間の更新
 	&updateWord($ora, $date, $n);
 	
-	#$premium_real->disconnect;
 	$ora->disconnect;
 	print STDERR "$PNAME: end (total $n shops)\n";
 
@@ -1115,60 +1106,6 @@ sub checkSecretaryFlg{
 
 #--------------------------------
 #
-# METHOD_NAME : checkSuicaFlg
-#
-# PARAM1: DB接続
-# PARAM2: 日付情報ハッシュ
-# PARAM3: ショップ情報ハッシュ
-# RETURN: 更新対象のIDを保存したハッシュ
-# 機能	: スイカ対象店舗の変化検出
-#
-#--------------------------------
-sub checkSuicaFlg{
-
-	my ($con,$date,%shop) = @_;
-	my $n = 0;
-	
-	# メソッドに必要な時間を取り出す
-	my $date1 = $date->{date1};
-	my $date2 = $date->{date2};
-	
-	if($con){
-		my $st = $con->prepare(qq{
-				select 
-					gid
-				from 
-					suica
-				where 
-					suica_uptime >= ?
-				});
-					
-		$st->bind_param(1, $date1);
-		
-		if ($st->execute) {
-			while (my ($sid) = $st->fetchrow_array) {
-				
-				$shop{$sid}->{suica} = 1;
-				############ debug ###############
-				#print STDERR "textbanner_mobile.sid : $sid \n";
-				##################################
-				
-				$n++;
-			}
-			$st->finish;
-		}
-	} else {
-		print STDERR "$PNAME: Suica NO Connection\n";
-	}
-	print STDERR "$PNAME: Suica ($n shops)\n";
-	
-	return %shop;
-	
-}
-
-
-#--------------------------------
-#
 # METHOD_NAME : checkPremiumShop
 #
 # PARAM1: DB接続
@@ -1491,123 +1428,6 @@ sub checkExRestTbl{
 	return %shop;
 }
 
-#--------------------------------
-#
-# METHOD_NAME : checkBrandInfo
-#
-# PARAM1: DB接続
-# PARAM2: 日付情報ハッシュ
-# PARAM3: ショップ情報ハッシュ
-# RETURN: 更新対象のIDを保存したハッシュ
-# 機能	: restaurant.brand_infoから
-#		  更新対象のお店IDの取得
-#
-#--------------------------------
-sub checkBrandInfo{
-
-
-	my ($con,$date,%shop) = @_;
-	my $n = 0;
-	
-	
-	# メソッドに必要な時間を取り出す
-	my $date1 = $date->{date1};
-	my $date2 = $date->{date2};
-	
-	# shopテーブルの更新が前回更新日以降かつ
-	my $st = $con->prepare(qq{
-		SELECT 
-		 distinct BS.SHOP_ID as shop_id
-		FROM 
-		 BRANDADMIN.BRAND_INFO BF,
-		 BRANDADMIN.BRAND_SHOP BS,
-		 BRANDADMIN.BRAND BB
-		WHERE 
-		 BF.BRAND_ID = BS.BRAND_ID AND
-		 BS.BRAND_ID = BB.BRAND_ID AND
-		 ((BF.OPEN_DATE > to_date(?,'yyyy-mm-dd hh24:mi:ss') and
-		 BF.OPEN_DATE <= to_date(?,'yyyy-mm-dd hh24:mi:ss')) or
-		 (BF.UPDATE_DATE > to_date(?,'yyyy-mm-dd hh24:mi:ss') and
-		 BF.UPDATE_DATE <= to_date(?,'yyyy-mm-dd hh24:mi:ss')) or
-		 (BB.UPDATE_DATE > to_date(?,'yyyy-mm-dd hh24:mi:ss') and
-		 BB.UPDATE_DATE <= to_date(?,'yyyy-mm-dd hh24:mi:ss'))) and
-		 BS.SHOP_ID IS NOT NULL
-		
-		});
-		
-	$st->bind_param(1, $date1);
-	$st->bind_param(2, $date2);
-	$st->bind_param(3, $date1);
-	$st->bind_param(4, $date2);
-	$st->bind_param(5, $date1);
-	$st->bind_param(6, $date2);
-	
-	if ($st->execute) {
-		while (my ($sid) = $st->fetchrow_array) {
-			$shop{$sid}->{shop} = 1;
-			
-			############ debug ###############
-			#print STDERR "shop.sid : $sid \n";
-			##################################
-			
-			$n++;
-		}
-		$st->finish;
-	}
-	print STDERR "$PNAME: oracle.restaurant.BrandInfo ($n shops)\n";
-	
-	return %shop;
-}
-
-#--------------------------------
-#
-# METHOD_NAME : checkBrandShop
-#
-# PARAM1: DB接続
-# PARAM2: 日付情報ハッシュ
-# PARAM3: ショップ情報ハッシュ
-# RETURN: 更新対象のIDを保存したハッシュ
-# 機能	: restaurant.brand_shopから
-#		  更新対象のお店IDの取得
-#
-#--------------------------------
-sub checkBrandShop{
-
-
-	my ($con,$date,%shop) = @_;
-	my $n = 0;
-	
-	
-	# メソッドに必要な時間を取り出す
-	my $date1 = $date->{date1};
-	my $date2 = $date->{date2};
-	
-	# brand_shopテーブルの更新が前回更新日以降かつ現在まで
-	my $st = $con->prepare(qq{
-		SELECT 
-		 distinct SHOP_ID
-		FROM 
-		 BRANDADMIN.BRAND_SHOP
-		WHERE 
-		 UPDATE_DATE > to_date(?,'yyyy-mm-dd hh24:mi:ss') AND
-		 UPDATE_DATE <= to_date(?,'yyyy-mm-dd hh24:mi:ss')
-		});
-		
-	$st->bind_param(1, $date1);
-	$st->bind_param(2, $date2);
-	
-	if ($st->execute) {
-		while (my ($sid) = $st->fetchrow_array) {
-			$shop{$sid}->{shop} = 1;
-			$n++;
-		}
-		$st->finish;
-	}
-	print STDERR "$PNAME: oracle.restaurant.BrandShop ($n shops)\n";
-	
-	return %shop;
-}
-
 
 #--------------------------------
 #
@@ -1925,54 +1745,6 @@ sub checkCouponTbl{
 		$st->finish;
 	}
 	print STDERR "$PNAME: oracle.restaurant.coupon ($n shops)\n";
-	
-	return %shop;
-}
-
-#--------------------------------
-#
-# METHOD_NAME : checkVisitpoint
-#
-# PARAM1: DB接続
-# PARAM2: 日付情報ハッシュ
-# PARAM3: ショップ情報ハッシュ
-# RETURN: 更新対象のIDを保存したハッシュ
-# 機能	: rel_business.visitpointから
-#		  更新対象の店IDの取得
-#
-#--------------------------------
-sub checkVisitpoint{
-
-	my ($con,$date,%shop) = @_;
-	my $n = 0;
-	
-	# メソッドに必要な時間を取り出す
-	my $date1 = $date->{date1};
-	my $date2 = $date->{date2};
-	
-	my $st = $con->prepare("
-		SELECT
-			sid
-		FROM
-			rel_business.visitpoint
-		WHERE
-			update_date >= date_format(?,'%Y-%m-%d %H:%i:%s') and
-			update_date <= date_format(?,'%Y-%m-%d %H:%i:%s') 
-
-		");
-	
-	$st->bind_param(1, $date1);
-	$st->bind_param(2, $date2);
-	
-	if ($st->execute) {
-		while (my ($sid) = $st->fetchrow_array) {
-			$shop{$sid}->{visitpoint} = 1;
-			
-			$n++;
-		}
-		$st->finish;
-	}
-	print STDERR "$PNAME: mysql.rel_business.visitpoint ($n shops)\n";
 	
 	return %shop;
 }

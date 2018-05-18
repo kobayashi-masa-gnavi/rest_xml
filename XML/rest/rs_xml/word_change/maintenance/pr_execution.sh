@@ -2,23 +2,16 @@
 
 PATH=/usr/local/bin:/bin:/usr/bin
 LANG=ja_JP.UTF-8
-#export PATH LANG
-#export ORACLE_BASE=/usr/local/oracle/instantclient10_1
-#export ORACLE_HOME=/usr/local/oracle/instantclient10_1
-#export NLS_LANG=Japanese_Japan.UTF8
-#export ORACLE_SID=GNAVIDB.GNAVI.CO.JP
 
 
 host=`hostname`
 pname=pr_execution.sh
 
 log=/home/www/batch/log/XML/rest/rs_xml/word_change/maintenance
-#log=/home/crossnet08/cron_xml/word_change
 
 old_log=$log/$pname.`date --date '7 days ago' "+%Y%m%d"`
 
 cd /home/www/batch/bin/XML/rest/rs_xml/word_change/maintenance
-#cd /home/crossnet08/cron_xml/word_change
 
 start=`date "+%Y-%m-%d %H:%M"`
 (

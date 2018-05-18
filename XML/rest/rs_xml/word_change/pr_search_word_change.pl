@@ -20,8 +20,6 @@ use Encode qw/decode encode/;
 use Digest::MD5 qw(md5_hex);
 use Time::Local;
 require '/home/www/batch/bin/XML/rest/rs_xml/db.pl';
-#require '/home/crossnet08/cron_xml/db.pl';
-#require '/home/crossnet16/cron_xml/db.pl';						#someya
 
 # [入出力関連] 出力の自動フラッシュ
 # 0 以外が代入されると出力をバッファリングしなくなります。
@@ -58,8 +56,6 @@ sub main{
 	print STDERR "$PNAME: start\n";
 	
 	my $ora = db::open('ora');
-#	my $suica = db::open('suica');
-#	my $premium_real = db::open('premium_real');
 	
 	my $date = &getTime($ora);
 

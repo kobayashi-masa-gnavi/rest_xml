@@ -16,7 +16,6 @@ log=/home/www/batch/log/XML/rest/rs_xml/order_change
 old_log=$log/$pname.`date --date '7 days ago' "+%Y%m%d"`
 
 cd /home/www/batch/bin/XML/rest/rs_xml/order_change
-#cd /home/crossnet08/cron_xml/order_change
 
 start=`date "+%Y-%m-%d %H:%M"`
 (
@@ -40,15 +39,6 @@ while read msg;
 do
     echo `date "+%Y-%m-%d %H:%M:%S "`"$host $msg" >> $log/$pname.`date "+%Y%m%d"`
 done
-
-# 2013/06/17 リニューアルにて新着廃止
-#(
-#	perl /home/www/batch/bin/XML/rest/rs_xml/order_change/order_change_shinchaku.pl | php /home/www/batch/bin/XML/rest/shop/M#ake_rs_search_xml.php | php /home/www/batch/bin/XML/rest/shop/xml_control_update.php 
-#) 2>&1 |
-#while read msg;
-#do
-#    echo `date "+%Y-%m-%d %H:%M:%S "`"$host $msg" >> $log/$pname.`date "+%Y%m%d"`
-#done
 
 php /home/www/batch/bin/XML/rest/rs_xml/order_change/end_mail.php
 
