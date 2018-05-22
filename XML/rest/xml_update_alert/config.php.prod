@@ -21,7 +21,7 @@ define("LAST_UPDATE_FILE", "xml_bat_lastupdate.txt");
 define("MAIL_FROM", "gn@gnavi.co.jp");
 
 //to：アラートメールの宛先を設定ファイルで指定できるようにする(複数名を指定可能とする)
-define("MAIL_TO", "ss-1g-search@gnavi.co.jp,sysreport-my@gnavi.co.jp,ss-2g-arch@gnavi.co.jp,ss-2g-cps-srch@gnavi.co.jp,ss-2g-cps-restcenter@gnavi.co.jp,tec-qc@gnavi.co.jp,soma@gnavi.co.jp,itohara@gnavi.co.jp,develop-search@gnavi.co.jp");
+define("MAIL_TO", "ss-1g-search@gnavi.co.jp,sysreport-my@gnavi.co.jp,ss-2g-arch@gnavi.co.jp,ss-2g-cps-srch@gnavi.co.jp,ss-2g-cps-restcenter@gnavi.co.jp,tec-qc@gnavi.co.jp,soma@gnavi.co.jp,develop-search@gnavi.co.jp");
 
 //件名：
 define("MAIL_TITLE", "【ALERT】XML Update");
