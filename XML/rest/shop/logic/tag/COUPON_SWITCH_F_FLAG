@@ -13,20 +13,6 @@
 //                                                                                       //
 //***************************************************************************************//
 if($logic_name == 'COUPON_SWITCH_F_FLAG'){
-	
-	$DHF001 = 0;
-	$shop_word = $this -> database['shop_word'][$source['ID']];
-	
-	if(!empty($shop_word)){
-		for($i = 0; $i < count($shop_word); $i++){
-			if($shop_word[$i]['WID'] == 'DHF001' && $shop_word[$i]['STATE'] == 'A'){
-				$DHF001 = 1;
-			}
-		}
-	}
-	
-	if($DHF001 == 0){
-		$value = $tab . "<coupon_switch_f>1</coupon_switch_f>\n";
-	}
+	$value = $tab . "<coupon_switch_f>1</coupon_switch_f>\n";
 }
 ?>

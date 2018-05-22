@@ -31,7 +31,6 @@ if($logic_name == 'MOBILE_COUPON_F_FLAG'){
 	$STA003 = 0;
 	$STA022 = 0;
 	$STA010 = 0;
-	$DHF001 = 0;
 	$shop_word = $this -> database['shop_word'][$ID];
 	
 	if(!empty($shop_word)){
@@ -49,9 +48,6 @@ if($logic_name == 'MOBILE_COUPON_F_FLAG'){
 			if($shop_word[$i]['WID'] == 'STA010' && $shop_word[$i]['STATE'] == 'A'){
 				$STA010 = 1;
 			}
-			if($shop_word[$i]['WID'] == 'DHF001' && $shop_word[$i]['STATE'] == 'A'){
-				$DHF001 = 1;
-			}
 		}
 	}
 	
@@ -62,31 +58,19 @@ if($logic_name == 'MOBILE_COUPON_F_FLAG'){
 	$coupon_active     = array();
 	$coupon_enabled    = array();
 
-	if($DHF001 == 1){
-		$coupon_start_date[0] = $this -> database[$use_shop][$ID][0]['COUPONSTART'];
-		$coupon_end_date[0] = $this -> database[$use_shop][$ID][0]['COUPONEND'];
-		$display_date_f[0] = $STA022;
-		$autoreload_f[0] = $STA010;
-		if($SVF005==1 && $STA003==1){
-			$coupon_active[0] = 1;
-		}else{
-			$coupon_active[0] = 0;
-		}
-	}else{
-		$i=0;
-		foreach($this -> database['coupon_new'][$ID] as $cp){
-			if($cp['COUPON_TYPE'] == 0){
-				$coupon_start_date[$i] = $cp['START_DATE'];
-				$coupon_end_date[$i] = $cp['END_DATE'];
-				$display_date_f[$i] = $cp['DISPLAY_DATE_F'];
-				$autoreload_f[$i] = $cp['AUTORELOAD_F'];
-				if($cp['COUPON_STATUS']==2 && $cp['ACTIVE_F']==1){
-					$coupon_active[$i] = "1";
-				}else{
-					$coupon_active[$i] = "0";
-				}
-				$i++;
+	$i=0;
+	foreach($this -> database['coupon_new'][$ID] as $cp){
+		if($cp['COUPON_TYPE'] == 0){
+			$coupon_start_date[$i] = $cp['START_DATE'];
+			$coupon_end_date[$i] = $cp['END_DATE'];
+			$display_date_f[$i] = $cp['DISPLAY_DATE_F'];
+			$autoreload_f[$i] = $cp['AUTORELOAD_F'];
+			if($cp['COUPON_STATUS']==2 && $cp['ACTIVE_F']==1){
+				$coupon_active[$i] = "1";
+			}else{
+				$coupon_active[$i] = "0";
 			}
+			$i++;
 		}
 	}
 	$coupon_enabled = array();
