@@ -14,7 +14,6 @@ ex_rest_tbl のユニークＩＤ,    <unified_id>,,,unified_id,,&ID,unified_id,rest,ex
 ,,,,,,,&NAME,name_name_kana,,,NAME_KANA,,,,,,,KANA_TO_ZENKAKU
 店名（ひらがな）,        <name_hira>,,,name_hira,,&NAME,name_name_hira,name,,,,●,,,,,,
 ,,,,,,,&NAME,name_name_hira,,,NAME_KANA,,,,,,,KANA_TO_HIRA
-屋号（カナ）,        <branch_name>,,,branch_name,,&NAME,branch_name,name,,,,,,,,,,
 <店舗詳細名称情報ノード開始タグ>,        <detail>,,,detail,,,detail,name,shop_name,ID,,●,,,,,,
 修飾語(前),            <pre_name>,,,pre_name,,&NAME,detail_pre_name,detail,,,,●,,,,,,
 ,,,,,,,&NAME,detail_pre_name,,,BEFORE_MODIFIER,,,,,,,

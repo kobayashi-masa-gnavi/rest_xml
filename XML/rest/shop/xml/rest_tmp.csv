@@ -14,10 +14,6 @@ ex_rest_tbl のユニークＩＤ,    <unified_id>,,,unified_id,,&ID,unified_id,rest,ex
 ,,,,,,,&NAME,name_name_kana,,,NAME_KANA,,,,,,,KANA_TO_ZENKAKU
 店名（ひらがな）,        <name_hira>,,,name_hira,,&NAME,name_name_hira,name,,,,●,,,,,,
 ,,,,,,,&NAME,name_name_hira,,,NAME_KANA,,,,,,,KANA_TO_HIRA
-屋号（カナ）,        <branch_name>,,,branch_name,,&NAME,branch_name,name,,,,,,,,,,
-,,,,,,,&NAME,branch_name,brand_shop,ID,NAME,●,,,,,,
-屋号（ひらがな）,        <branch_name_kana>,,,branch_name_kana,,&NAME,branch_name_kana,name,,,,,,,,,,
-,,,,,,,&NAME,branch_name_kana,brand_shop,ID,NAME_KANA,●,,,,,,
 <店舗詳細名称情報ノード開始タグ>,        <detail>,,,detail,,,detail,name,shop_name,ID,,●,,,,,,
 修飾語(前),            <pre_name>,,,pre_name,,&NAME,detail_pre_name,detail,,,,●,,,,,,
 ,,,,,,,&NAME,detail_pre_name,,,BEFORE_MODIFIER,,,,,,,
@@ -79,8 +75,6 @@ ex_rest_tbl のユニークＩＤ,    <unified_id>,,,unified_id,,&ID,unified_id,rest,ex
 ,,,,,,,&PR,upper_pr_pc,,,PR1,●,,,,,,E_C
 形態上位ＰＲ,        <mobile>,,,mobile,,&PR,upper_pr_mobile,upper_pr,,,,,,,,,,
 ,,,,,,,&PR,upper_pr_mobile,,,PR1,●,,,,,,E_C
-ブランドＩＤ,    <brand_id>,,,brand_id,,&BRAND,brand_id,rest,,,,,,,,,,
-,,,,,,,&BRAND,brand_id,shop_info,ID,BRAND_ID,●,,,,,,
 系列店情報（モバイル向け）,    <ext_sites>,,,ext_sites,,,ext_sites,rest,series,ID,,,,,●,,,
 系列店ＩＤ,        <ext_site_id>,,,ext_site_id,,&ID,ext_site_id,ext_sites,,,,,,,,,,
 ,,,,,,,&ID,ext_site_id,,,SERIES_ID,●,,,,,,
@@ -91,9 +85,6 @@ ex_rest_tbl のユニークＩＤ,    <unified_id>,,,unified_id,,&ID,unified_id,rest,ex
 系列店リンクテキスト,        <ext_site_linktext>,,,ext_site_linktext,,&TEXT,ext_site_linktext,ext_sites,,,,,,,,,,
 ,,,,,,,&TEXT,ext_site_linktext,,,LINKTEXT,●,,,,,,
 ブランドアドミン,    <related_contents>,,,related_contents,,,related_contents,rest,,,,●,,,,,,
-ブランド名,        <brn_chn_name>,,,brn_chn_name,,,brn_chn_name,related_contents,,,,,,,,,,BRN_CHN_NAME
-ブランドディレクトリ,        <brn_chn_directory>,,,brn_chn_directory,,,brn_chn_directory,related_contents,,,,,,,,,,BRN_CHN_DIRECTORY
-ブランド店舗表示順,        <brn_chn_order>,,,brn_chn_order,,,brn_chn_order,related_contents,,,,,,,,,,BRN_CHN_ORDER
 モールＩＤ,        <mall_id>,,,mall_id,,,mall_id,related_contents,,,,,,,,,,MALL_ID
 モール名,        <mall_name>,,,mall_name,,,mall_name,related_contents,,,,,,,,,,MALL_NAME
 備考,    <note>,,,note,,&NOTE,note,rest,,,,,,,,,,
