@@ -87,12 +87,12 @@ if($logic_name == 'DIPLOMATIC_SALES_POINT'){
             if($shop_word[$i]['WID'] == 'SVF14310' && $shop_word[$i]['STATE'] == 'A'){
                 $SVF14310 = 1;
             }
-			if($shop_word[$i]['WID'] == 'SVF14311' && $shop_word[$i]['STATE'] == 'A'){
-				$SVF14311 = 1;
-			}
-			if($shop_word[$i]['WID'] == 'SVF14312' && $shop_word[$i]['STATE'] == 'A'){
-				$SVF14312 = 1;
-			}
+            if($shop_word[$i]['WID'] == 'SVF14311' && $shop_word[$i]['STATE'] == 'A'){
+                $SVF14311 = 1;
+            }
+            if($shop_word[$i]['WID'] == 'SVF14312' && $shop_word[$i]['STATE'] == 'A'){
+                $SVF14312 = 1;
+            }
             if($shop_word[$i]['WID'] == 'SVF045' && $shop_word[$i]['STATE'] == 'A'){
                 $SVF045 = 1;
             }
