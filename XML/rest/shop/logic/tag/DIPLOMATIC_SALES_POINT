@@ -140,7 +140,7 @@ if($logic_name == 'DIPLOMATIC_SALES_POINT'){
 
 
             //<pointin>
-            if((($SVF14311 || $SVF14312) || (($SVF14301 && $SVF143011) || $SVF14310) && !$SVF14313) && ($SVF045 || ($STA007 && $STA008))){
+            if((($SVF14311 || $SVF14312) || ((($SVF14301 && $SVF143011) || $SVF14310) && !$SVF14313)) && ($SVF045 || ($STA007 && $STA008))){
                 $diplomatic_f['condition'] = 1;
             }
             //<pointuse>
@@ -223,7 +223,7 @@ if($logic_name == 'DIPLOMATIC_SALES_POINT'){
     //▼<condition>
     if($diplomatic_f['condition']){
         $value .= $tab . $tab . "<condition>\n";
-        if((($SVF14311 || $SVF14312) || (($SVF14301 && $SVF143011) || $SVF14310) && !$SVF14313) && ($SVF045 || ($STA007 && $STA008))){
+        if((($SVF14311 || $SVF14312) || ((($SVF14301 && $SVF143011) || $SVF14310) && !$SVF14313)) && ($SVF045 || ($STA007 && $STA008))){
             $value .= $tab . $tab . $tab. "<pointin code='PSE010'>" . "ポイントが貯まる". "</pointin>\n";
         }
         if($SVF13001 && $SVF13002){
