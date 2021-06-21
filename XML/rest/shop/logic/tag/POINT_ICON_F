@@ -29,6 +29,7 @@ if($logic_name == 'POINT_ICON_F'){
     $SVF12105 = 0;
     $SVF14301 = 0;
     $SVF143011 = 0;
+    $COMPSVF005 = 0;
     $SVF14302 = 0;
     $SVF14310 = 0;
     $PNT010   = 0;
@@ -75,6 +76,9 @@ if($logic_name == 'POINT_ICON_F'){
             if($shop_word[$i]['WID'] == 'SVF143011' && $shop_word[$i]['STATE'] == 'A'){
                 $SVF143011 = 1;
             }
+            if($shop_word[$i]['WID'] == 'COMPSVF005' && $shop_word[$i]['STATE'] == 'A'){
+                $COMPSVF005 = 1;
+            }
             if($shop_word[$i]['WID'] == 'SVF14302' && $shop_word[$i]['STATE'] == 'A'){
                 $SVF14302 = 1;
             }
@@ -117,7 +121,7 @@ if($logic_name == 'POINT_ICON_F'){
     }
     
     $value = "";
-    if((($SVF14301 && $SVF143011) || $SVF14310) && ($SVF045 || ($STA007 && $STA008))){
+    if($COMPSVF005){
         $value .= $tab . "<point_icon_newtouch_f>1</point_icon_newtouch_f>\n";
     }
     if($SVF12103){
