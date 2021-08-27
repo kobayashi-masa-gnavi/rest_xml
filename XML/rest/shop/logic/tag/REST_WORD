@@ -49,6 +49,7 @@ if($logic_name == 'REST_WORD'){
 	$svf143011 = 0;
 	$svf14302 = 0;
 	$svf14310 = 0;
+	$compsvf005 = 0;
 	$svf045   = 0;
 	$svf147   = 0;
 	$sta043   = 0;
@@ -170,6 +171,9 @@ if($logic_name == 'REST_WORD'){
 			}
 			if($shop_word[$i]['WID'] == 'SVF14310' && $shop_word[$i]['STATE'] == 'A'){
 				$svf14310 = 1;
+			}
+			if($shop_word[$i]['WID'] == 'COMPSVF005' && $shop_word[$i]['STATE'] == 'A'){
+				$compsvf005 = 1;
 			}
 			if($shop_word[$i]['WID'] == 'SVF045' && $shop_word[$i]['STATE'] == 'A'){
 				$svf045 = 1;
@@ -439,7 +443,7 @@ if($logic_name == 'REST_WORD'){
 	//20130624 条件変更
 	//20140701 条件変更
 	//20140703 条件変更
-	if((($svf14301 && $svf143011) || $svf14310) && ($svf045 || ($sta007 && $sta008))){
+	if($compsvf005){
 		$line .= "PSE010" . " ";
 	}
 	
