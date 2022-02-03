@@ -6,14 +6,18 @@
  */
 
 define('FREQ_SQL_OR', 30);
-define('AURORA_DB_HOST', '***');
-
 
 /**
  *	DBアクセス時のユーザー設定
  *
  */
-$DSN['AWS_AURORA']['DSN'] = 'mysql:host=' . AURORA_DB_HOST . rawurlencode('x9eaubvb7') . '@t_batch';
+$dsn = array(
+    "phptype"  => "mysql",
+    "username" => "rest_search_rw",
+    "password" => "x9eaubvb7",
+    "hostspec" => "***"
+);
+$DSN['AWS_AURORA']['DSN'] = $dsn;
 $DSN['AWS_AURORA']['exterr'] = 1;
 
 $DSN['POSTGRE']['DSN'] = 'oci8://premium_batch:' . rawurlencode('MLTqGE0I') . '@t_batch';
