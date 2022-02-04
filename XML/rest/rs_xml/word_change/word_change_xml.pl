@@ -279,7 +279,7 @@ sub checkShop{
 							wid = 'CLT006'
 							and state = 'A'
 							)
-			and updatedate >= to_date(?,'yyyy-mm-dd hh24:mi:ss')
+			and updatedate >= date_format(?,'%Y-%m-%d %T')
 			
 		});
 		
@@ -342,7 +342,7 @@ sub checkShopInfo{
 							wid = 'CLT006'
 							and state = 'A'
 							)
-			and updatedate >= to_date(?,'yyyy-mm-dd hh24:mi:ss')
+			and updatedate >= date_format(?,'%Y-%m-%d %T')
 			
 		});
 
@@ -387,7 +387,7 @@ sub checkMenu{
 	# メソッドに必要な時間を取り出す
 	my $date1 = $date->{date1};
 	
-	my $st = $con->prepare("select distinct id from restaurant.menu where updatedate >= to_date(?,'yyyy-mm-dd hh24:mi:ss')");
+	my $st = $con->prepare("select distinct id from restaurant.menu where updatedate >= date_format(?,'%Y-%m-%d %T')");
 	
 	$st->bind_param(1, $date1);
 	
@@ -429,7 +429,7 @@ sub checkMenuTab{
 	# メソッドに必要な時間を取り出す
 	my $date1 = $date->{date1};
 	
-	my $st = $con->prepare("select distinct id from restaurant.menutab where menutab_show = 1 and menutab_updatetime >= to_date(?,'yyyy-mm-dd hh24:mi:ss')");
+	my $st = $con->prepare("select distinct id from restaurant.menutab where menutab_show = 1 and menutab_updatetime >= date_format(?,'%Y-%m-%d %T')");
 	
 	$st->bind_param(1, $date1);
 	
@@ -471,7 +471,7 @@ sub checkMenuBase{
 	# メソッドに必要な時間を取り出す
 	my $date1 = $date->{date1};
 	
-	my $st = $con->prepare("select distinct shop_id from restaurant.menu_base_info where up_datetime >= to_date(?,'yyyy-mm-dd hh24:mi:ss')");
+	my $st = $con->prepare("select distinct shop_id from restaurant.menu_base_info where up_datetime >= date_format(?,'%Y-%m-%d %T')");
 	
 	$st->bind_param(1, $date1);
 	
@@ -512,7 +512,7 @@ sub checkMenuDetail{
 	# メソッドに必要な時間を取り出す
 	my $date1 = $date->{date1};
 	
-	my $st = $con->prepare("select distinct shop_id from restaurant.menu_detail_info where up_datetime >= to_date(?,'yyyy-mm-dd hh24:mi:ss')");
+	my $st = $con->prepare("select distinct shop_id from restaurant.menu_detail_info where up_datetime >= date_format(?,'%Y-%m-%d %T')");
 	
 	$st->bind_param(1, $date1);
 	
@@ -553,7 +553,7 @@ sub checkMenuTabBase{
 	# メソッドに必要な時間を取り出す
 	my $date1 = $date->{date1};
 	
-	my $st = $con->prepare("select distinct shop_id from restaurant.menutab_base_info where up_datetime >= to_date(?,'yyyy-mm-dd hh24:mi:ss')");
+	my $st = $con->prepare("select distinct shop_id from restaurant.menutab_base_info where up_datetime >= date_format(?,'%Y-%m-%d %T')");
 	
 	$st->bind_param(1, $date1);
 	
@@ -595,7 +595,7 @@ sub checkLunchTop{
 	# メソッドに必要な時間を取り出す
 	my $date1 = $date->{date1};
 	
-	my $st = $con->prepare("select id from restaurant.lunch_top where updatedate >= to_date(?,'yyyy-mm-dd hh24:mi:ss')");
+	my $st = $con->prepare("select id from restaurant.lunch_top where updatedate >= date_format(?,'%Y-%m-%d %T')");
 	
 	$st->bind_param(1, $date1);
 	
@@ -636,7 +636,7 @@ sub checkLunchKeyword{
 	# メソッドに必要な時間を取り出す
 	my $date1 = $date->{date1};
 	
-	my $st = $con->prepare("select id from restaurant.lunch_keyword where updatedate >= to_date(?,'yyyy-mm-dd hh24:mi:ss')");
+	my $st = $con->prepare("select id from restaurant.lunch_keyword where updatedate >= date_format(?,'%Y-%m-%d %T')");
 	
 	$st->bind_param(1, $date1);
 	
@@ -678,7 +678,7 @@ sub checkLunchMenu{
 	# メソッドに必要な時間を取り出す
 	my $date1 = $date->{date1};
 	
-	my $st = $con->prepare("select id from restaurant.lunch_menu where updatedate >= to_date(?,'yyyy-mm-dd hh24:mi:ss')");
+	my $st = $con->prepare("select id from restaurant.lunch_menu where updatedate >= date_format(?,'%Y-%m-%d %T')");
 	
 	$st->bind_param(1, $date1);
 	
@@ -721,7 +721,7 @@ sub checkLunchSearch{
 	# メソッドに必要な時間を取り出す
 	my $date1 = $date->{date1};
 	
-	my $st = $con->prepare("select id from restaurant.lunch_search where updatedate >= to_date(?,'yyyy-mm-dd hh24:mi:ss')");
+	my $st = $con->prepare("select id from restaurant.lunch_search where updatedate >= date_format(?,'%Y-%m-%d %T')");
 	
 	$st->bind_param(1, $date1);
 	
@@ -763,7 +763,7 @@ sub checkLunchSpecial{
 	# メソッドに必要な時間を取り出す
 	my $date1 = $date->{date1};
 	
-	my $st = $con->prepare("select id from restaurant.lunch_special where updatedate >= to_date(?,'yyyy-mm-dd hh24:mi:ss')");
+	my $st = $con->prepare("select id from restaurant.lunch_special where updatedate >= date_format(?,'%Y-%m-%d %T')");
 	
 	$st->bind_param(1, $date1);
 	
@@ -805,7 +805,7 @@ sub checkLunchCoupon{
 	# メソッドに必要な時間を取り出す
 	my $date1 = $date->{date1};
 	
-	my $st = $con->prepare("select id from restaurant.lunch_coupon where updatedate >= to_date(?,'yyyy-mm-dd hh24:mi:ss')");
+	my $st = $con->prepare("select id from restaurant.lunch_coupon where updatedate >= date_format(?,'%Y-%m-%d %T')");
 	
 	$st->bind_param(1, $date1);
 	
@@ -847,7 +847,7 @@ sub checkLunchShopinside{
 	# メソッドに必要な時間を取り出す
 	my $date1 = $date->{date1};
 	
-	my $st = $con->prepare("select id from restaurant.lunch_shopinside where updatedate >= to_date(?,'yyyy-mm-dd hh24:mi:ss')");
+	my $st = $con->prepare("select id from restaurant.lunch_shopinside where updatedate >= date_format(?,'%Y-%m-%d %T')");
 	
 	$st->bind_param(1, $date1);
 	
@@ -889,7 +889,7 @@ sub checkLunchCategory{
 	# メソッドに必要な時間を取り出す
 	my $date1 = $date->{date1};
 	
-	my $st = $con->prepare("select id from restaurant.lunch_category where updatedate >= to_date(?,'yyyy-mm-dd hh24:mi:ss')");
+	my $st = $con->prepare("select id from restaurant.lunch_category where updatedate >= date_format(?,'%Y-%m-%d %T')");
 	
 	$st->bind_param(1, $date1);
 	
@@ -930,7 +930,7 @@ sub checkLunchMenuTax{
 	# メソッドに必要な時間を取り出す
 	my $date1 = $date->{date1};
 	
-	my $st = $con->prepare("select id from restaurant.lunch_menutax where updatedate >= to_date(?,'yyyy-mm-dd hh24:mi:ss')");
+	my $st = $con->prepare("select id from restaurant.lunch_menutax where updatedate >= date_format(?,'%Y-%m-%d %T')");
 	
 	$st->bind_param(1, $date1);
 	
@@ -983,7 +983,7 @@ sub checkCustom{
 				common.shop_word
 			where 
 				wid in ('CLT001','SVF066')
-				and updatedate >= to_date(?,'yyyy-mm-dd hh24:mi:ss')
+				and updatedate >= date_format(?,'%Y-%m-%d %T')
 				
 				});
 	
@@ -1033,7 +1033,7 @@ sub checkPremiumFlg{
 				common.shop_word
 			where 
 				wid in ('SVF131','SVF13101','SVF172','SVF17201')
-				and updatedate >= to_date(?,'yyyy-mm-dd hh24:mi:ss')
+				and updatedate >= date_format(?,'%Y-%m-%d %T')
 			});
 				
 	$st->bind_param(1, $date1);
@@ -1083,7 +1083,7 @@ sub checkSecretaryFlg{
 				common.shop_word
 			where 
 				wid in ('SVF036','SVF03603')
-				and updatedate >= to_date(?,'yyyy-mm-dd hh24:mi:ss')
+				and updatedate >= date_format(?,'%Y-%m-%d %T')
 			});
 				
 	$st->bind_param(1, $date1);
@@ -1131,7 +1131,7 @@ sub checkPremiumShop{
 				restaurant.shop_tmp
 			where 
 				id in (select sid from common.shop_word where (wid = 'SVF131' or wid = 'SVF172') and state = 'A')
-				and updatedate >= to_date(?,'yyyy-mm-dd hh24:mi:ss')
+				and updatedate >= date_format(?,'%Y-%m-%d %T')
 			
 			});
 				
@@ -1184,7 +1184,7 @@ sub checkSecretaryShop{
 				restaurant.shop_tmp
 			where 
 				id in (select sid from common.shop_word where wid = 'SVF036' and state = 'A')
-				and updatedate >= to_date(?,'yyyy-mm-dd hh24:mi:ss')
+				and updatedate >= date_format(?,'%Y-%m-%d %T')
 			
 			});
 				
@@ -1239,11 +1239,11 @@ sub checkCoupon{
 					from 
 						restaurant.shop 
 					where 
-						(couponstart > to_date(?,'yyyy-mm-dd hh24:mi:ss')
-						and couponstart <= to_date(?,'yyyy-mm-dd hh24:mi:ss'))
+						(couponstart > date_format(?,'%Y-%m-%d %T')
+						and couponstart <= date_format(?,'%Y-%m-%d %T'))
 						or
-						(couponend > to_date(?,'yyyy-mm-dd hh24:mi:ss')
-						and couponend <= to_date(?,'yyyy-mm-dd hh24:mi:ss'))
+						(couponend > date_format(?,'%Y-%m-%d %T')
+						and couponend <= date_format(?,'%Y-%m-%d %T'))
 						and
 						not exists(select distinct sid from common.shop_word where sid = id and wid = 'CLT007' and state = 'A')
 						
@@ -1298,7 +1298,7 @@ sub checkRestrictShop{
 			from 
 				restaurant.restrict_shop
 			where 
-				updatedate >= to_date(?,'yyyy-mm-dd hh24:mi:ss')
+				updatedate >= date_format(?,'%Y-%m-%d %T')
 			});
 				
 	$st->bind_param(1, $date1);
@@ -1348,8 +1348,8 @@ sub checkSeries{
 		from 
 			restaurant.series 
 		where 
-			update_date > to_date(?,'yyyy-mm-dd hh24:mi:ss') and 
-			update_date <= to_date(?,'yyyy-mm-dd hh24:mi:ss')
+			update_date > date_format(?,'%Y-%m-%d %T') and 
+			update_date <= date_format(?,'%Y-%m-%d %T')
 			
 		});
 		
@@ -1403,8 +1403,8 @@ sub checkExRestTbl{
 		from 
 			gbase.ex_rest_tbl 
 		where 
-			ex_rest_change_date > to_date(?,'yyyy-mm-dd hh24:mi:ss') and 
-			ex_rest_change_date <= to_date(?,'yyyy-mm-dd hh24:mi:ss') and 
+			ex_rest_change_date > date_format(?,'%Y-%m-%d %T') and 
+			ex_rest_change_date <= date_format(?,'%Y-%m-%d %T') and 
 			custcd is not null
 		});
 		
@@ -1463,12 +1463,12 @@ sub checkMallInfo{
 		WHERE 
 		 MF.MALL_ID = MR.MALL_ID AND
 		 MR.MALL_ID = MM.MALL_ID AND
-		 (MF.OPEN_DATE > to_date(?,'yyyy-mm-dd hh24:mi:ss') and
-		 MF.OPEN_DATE <= to_date(?,'yyyy-mm-dd hh24:mi:ss')) or
-		 (MF.UPDATE_DATE > to_date(?,'yyyy-mm-dd hh24:mi:ss') and
-		 MF.UPDATE_DATE <= to_date(?,'yyyy-mm-dd hh24:mi:ss')) or
-		 (MM.UPDATE_DATE > to_date(?,'yyyy-mm-dd hh24:mi:ss') and
-		 MM.UPDATE_DATE <= to_date(?,'yyyy-mm-dd hh24:mi:ss')) and
+		 (MF.OPEN_DATE > date_format(?,'%Y-%m-%d %T') and
+		 MF.OPEN_DATE <= date_format(?,'%Y-%m-%d %T')) or
+		 (MF.UPDATE_DATE > date_format(?,'%Y-%m-%d %T') and
+		 MF.UPDATE_DATE <= date_format(?,'%Y-%m-%d %T')) or
+		 (MM.UPDATE_DATE > date_format(?,'%Y-%m-%d %T') and
+		 MM.UPDATE_DATE <= date_format(?,'%Y-%m-%d %T')) and
 		 MR.SID IS NOT NULL 
 		
 		});
@@ -1529,9 +1529,9 @@ sub checkPrBanner{
 			restaurant.pr_banner
 		where
 			(pr_type = 0 or pr_type = 1) 
-			and  (( start_date > to_date(?,'yyyy-mm-dd hh24:mi:ss') and start_date <= to_date(?,'yyyy-mm-dd hh24:mi:ss') ) 
-			or  ( end_date > to_date(?,'yyyy-mm-dd hh24:mi:ss') and end_date <= to_date(?,'yyyy-mm-dd hh24:mi:ss') ) 
-			or  ( updatedate >= to_date(?,'yyyy-mm-dd hh24:mi:ss') ))
+			and  (( start_date > date_format(?,'%Y-%m-%d %T') and start_date <= date_format(?,'%Y-%m-%d %T') ) 
+			or  ( end_date > date_format(?,'%Y-%m-%d %T') and end_date <= date_format(?,'%Y-%m-%d %T') ) 
+			or  ( updatedate >= date_format(?,'%Y-%m-%d %T') ))
 	});
 		
 	$st->bind_param(1, $date1);
@@ -1594,8 +1594,8 @@ sub checkExPromotionWord{
 			a.delflg = '0' and
 			a.outer_del_flg = '0' and
 			a.close_flg = '0' and
-			b.update_date > to_date(?,'yyyy-mm-dd hh24:mi:ss') and
-			b.update_date <= to_date(?,'yyyy-mm-dd hh24:mi:ss') and
+			b.update_date > date_format(?,'%Y-%m-%d %T') and
+			b.update_date <= date_format(?,'%Y-%m-%d %T') and
 			b.custcd is not null
 	});
 		
@@ -1642,7 +1642,7 @@ sub checkTel{
 		FROM
 			RESTAURANT.TEL
 		WHERE
-			UPDATEDATE >= TO_DATE(?,'yyyy-mm-dd hh24:mi:ss')"
+			UPDATEDATE >= date_format(?,'%Y-%m-%d %T')"
 		);
 	
 	$st->bind_param(1, $date1);
@@ -1686,7 +1686,7 @@ sub checkCouponSecret{
 		FROM
 			RESTAURANT.COUPON_SECRET
 		WHERE
-			UPDATE_DATE >= TO_DATE(?,'yyyy-mm-dd hh24:mi:ss')
+			UPDATE_DATE >= date_format(?,'%Y-%m-%d %T')
 		");
 	
 	$st->bind_param(1, $date1);
@@ -1731,7 +1731,7 @@ sub checkCouponTbl{
 		FROM
 			RESTAURANT.COUPON
 		WHERE
-			UP_DATETIME >= TO_DATE(?,'yyyy-mm-dd hh24:mi:ss')
+			UP_DATETIME >= date_format(?,'%Y-%m-%d %T')
 		");
 	
 	$st->bind_param(1, $date1);
@@ -1776,8 +1776,8 @@ sub checkGiftcard{
 		FROM
 			restaurant.giftcard
 		WHERE
-			update_date >= to_date(?,'yy-mm-dd hh24:mi:ss') and
-			update_date <= to_date(?,'yy-mm-dd hh24:mi:ss') 
+			update_date >= date_format(?,'%y-%m-%d %T') and
+			update_date <= date_format(?,'%y-%m-%d %T')
 		");
 	
 	$st->bind_param(1, $date1);
@@ -1833,9 +1833,9 @@ sub checkMode{
 					from 
 						restaurant.shop_info
 					where
-						createdate > to_date(?,'yyyy-mm-dd hh24:mi:ss')
-						and createdate <= to_date(?,'yyyy-mm-dd hh24:mi:ss'))
-			and (deletedate > to_date(?,'yyyy-mm-dd hh24:mi:ss')
+						createdate > date_format(?,'%Y-%m-%d %T')
+						and createdate <= date_format(?,'%Y-%m-%d %T'))
+			and (deletedate > date_format(?,'%Y-%m-%d %T')
 				or deletedate is null)
 			
 	});
@@ -1884,7 +1884,7 @@ sub checkShopStyleGenre{
 			from 
 				common.shop_style_genre
 			where 
-				updatedate >= to_date(?,'yyyy-mm-dd hh24:mi:ss')
+				updatedate >= date_format(?,'%Y-%m-%d %T')
 			});
 				
 	$st->bind_param(1, $date1);
@@ -1930,7 +1930,7 @@ sub checkShopDishGenre{
 			from 
 				restaurant.shop_dish_genre
 			where 
-				up_datetime >= to_date(?,'yyyy-mm-dd hh24:mi:ss')
+				up_datetime >= date_format(?,'%Y-%m-%d %T')
 			});
 				
 	$st->bind_param(1, $date1);
@@ -1976,7 +1976,7 @@ sub checkShopParking{
 			from 
 				restaurant.shop_parking
 			where 
-				up_datetime >= to_date(?,'yyyy-mm-dd hh24:mi:ss')
+				up_datetime >= date_format(?,'%Y-%m-%d %T')
 			});
 				
 	$st->bind_param(1, $date1);
@@ -2022,7 +2022,7 @@ sub checkShopBusinessHour{
 			from 
 				restaurant.shop_business_hour
 			where 
-				UPDATEDATE >= to_date(?,'yyyy-mm-dd hh24:mi:ss')
+				UPDATEDATE >= date_format(?,'%Y-%m-%d %T')
 			});
 				
 	$st->bind_param(1, $date1);
@@ -2068,7 +2068,7 @@ sub checkShopLatestNews{
 			from 
 				restaurant.shop_latest_news
 			where 
-				up_datetime >= to_date(?,'yyyy-mm-dd hh24:mi:ss')
+				up_datetime >= date_format(?,'%Y-%m-%d %T')
 			});
 				
 	$st->bind_param(1, $date1);
@@ -2114,7 +2114,7 @@ sub checkShopRegularClosed{
 			from 
 				restaurant.shop_regular_closed
 			where 
-				up_datetime >= to_date(?,'yyyy-mm-dd hh24:mi:ss')
+				up_datetime >= date_format(?,'%Y-%m-%d %T')
 			});
 				
 	$st->bind_param(1, $date1);
@@ -2160,7 +2160,7 @@ sub checkShopIrregularClosed{
 			from 
 				restaurant.shop_irregular_closed
 			where 
-				up_datetime >= to_date(?,'yyyy-mm-dd hh24:mi:ss')
+				up_datetime >= date_format(?,'%Y-%m-%d %T')
 			});
 				
 	$st->bind_param(1, $date1);
@@ -2206,7 +2206,7 @@ sub checkShopExceptionBusinessHour{
 			from 
 				restaurant.shop_exception_business_hour
 			where 
-				up_datetime >= to_date(?,'yyyy-mm-dd hh24:mi:ss')
+				up_datetime >= date_format(?,'%Y-%m-%d %T')
 			});
 				
 	$st->bind_param(1, $date1);
