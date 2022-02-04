@@ -48,9 +48,9 @@ sub main{
 
 	print STDERR "$PNAME: start\n";
 	
-	my $ora = db::open('ora');
+	my $aws_aurora = db::open('aws_aurora');
 	
-	my $date = &getTime($ora);
+	my $date = &getTime($aws_aurora);
 
 	my %shop = ();
 	#my %shopOrder = ();
@@ -58,49 +58,49 @@ sub main{
 	my $n = 0;
 	
 	# 各テーブルのデータ変更をチェック
-	%shop = &checkShopWord($ora, $date);
-	%shop = &checkShop($ora, $date, %shop);
-	%shop = &checkShopInfo($ora, $date, %shop);
-	#%shop = &checkMenu($ora, $date, %shop);
-	%shop = &checkMenuBase($ora, $date, %shop);
-	%shop = &checkMenuDetail($ora, $date, %shop);
-	#%shop = &checkMenuTab($ora, $date, %shop);
-	%shop = &checkMenuTabBase($ora, $date, %shop);
-	#%shop = &checkLunchTop($ora, $date, %shop);
-	#%shop = &checkLunchKeyword($ora, $date, %shop);
-	#%shop = &checkLunchMenu($ora, $date, %shop);
-	#%shop = &checkLunchSearch($ora, $date, %shop);
-	#%shop = &checkLunchSpecial($ora, $date, %shop);
-	#%shop = &checkLunchCoupon($ora, $date, %shop);
-	#%shop = &checkLunchShopinside($ora, $date, %shop);
-	#%shop = &checkLunchCategory($ora, $date, %shop);
-	#%shop = &checkLunchMenuTax($ora, $date, %shop);
-	%shop = &checkCustom($ora, $date, %shop);
-	%shop = &checkPremiumFlg($ora, $date, %shop);
-	%shop = &checkPremiumShop($ora, $date, %shop);
-	#%shop = &checkCoupon($ora, $date, %shop); #旧クーポン検出廃止 20150616
-	%shop = &checkRestrictShop($ora, $date, %shop);
-	%shop = &checkSeries($ora, $date, %shop);
-	%shop = &checkExRestTbl($ora, $date, %shop);
-	%shop = &checkMallInfo($ora, $date, %shop);
-	%shop = &checkPrBanner($ora, $date, %shop);
-	%shop = &checkExPromotionWord($ora, $date, %shop);
-	%shop = &checkTel($ora, $date, %shop);
-	%shop = &checkCouponSecret($ora, $date, %shop);
-	%shop = &checkCouponTbl($ora, $date, %shop);
-	%shop = &checkSecretaryFlg($ora, $date, %shop);
-	%shop = &checkSecretaryShop($ora, $date, %shop);
-	%shop = &checkGiftcard($ora, $date, %shop);
-	#%shop = &checkShopStyleGenre($ora, $date, %shop);
-	%shop = &checkShopDishGenre($ora, $date, %shop);
-	%shop = &checkShopParking($ora, $date, %shop);
-	%shop = &checkShopBusinessHour($ora, $date, %shop);
-	#%shop = &checkShopLatestNews($ora, $date, %shop);
-	%shop = &checkShopRegularClosed($ora, $date, %shop);
-	%shop = &checkShopIrregularClosed($ora, $date, %shop);
-	%shop = &checkShopExceptionBusinessHour($ora, $date, %shop);
+	%shop = &checkShopWord($aws_aurora, $date);
+	%shop = &checkShop($aws_aurora, $date, %shop);
+	%shop = &checkShopInfo($aws_aurora, $date, %shop);
+	#%shop = &checkMenu($aws_aurora, $date, %shop);
+	%shop = &checkMenuBase($aws_aurora, $date, %shop);
+	%shop = &checkMenuDetail($aws_aurora, $date, %shop);
+	#%shop = &checkMenuTab($aws_aurora, $date, %shop);
+	%shop = &checkMenuTabBase($aws_aurora, $date, %shop);
+	#%shop = &checkLunchTop($aws_aurora, $date, %shop);
+	#%shop = &checkLunchKeyword($aws_aurora, $date, %shop);
+	#%shop = &checkLunchMenu($aws_aurora, $date, %shop);
+	#%shop = &checkLunchSearch($aws_aurora, $date, %shop);
+	#%shop = &checkLunchSpecial($aws_aurora, $date, %shop);
+	#%shop = &checkLunchCoupon($aws_aurora, $date, %shop);
+	#%shop = &checkLunchShopinside($aws_aurora, $date, %shop);
+	#%shop = &checkLunchCategory($aws_aurora, $date, %shop);
+	#%shop = &checkLunchMenuTax($aws_aurora, $date, %shop);
+	%shop = &checkCustom($aws_aurora, $date, %shop);
+	%shop = &checkPremiumFlg($aws_aurora, $date, %shop);
+	%shop = &checkPremiumShop($aws_aurora, $date, %shop);
+	#%shop = &checkCoupon($aws_aurora, $date, %shop); #旧クーポン検出廃止 20150616
+	%shop = &checkRestrictShop($aws_aurora, $date, %shop);
+	%shop = &checkSeries($aws_aurora, $date, %shop);
+	%shop = &checkExRestTbl($aws_aurora, $date, %shop);
+	%shop = &checkMallInfo($aws_aurora, $date, %shop);
+	%shop = &checkPrBanner($aws_aurora, $date, %shop);
+	%shop = &checkExPromotionWord($aws_aurora, $date, %shop);
+	%shop = &checkTel($aws_aurora, $date, %shop);
+	%shop = &checkCouponSecret($aws_aurora, $date, %shop);
+	%shop = &checkCouponTbl($aws_aurora, $date, %shop);
+	%shop = &checkSecretaryFlg($aws_aurora, $date, %shop);
+	%shop = &checkSecretaryShop($aws_aurora, $date, %shop);
+	%shop = &checkGiftcard($aws_aurora, $date, %shop);
+	#%shop = &checkShopStyleGenre($aws_aurora, $date, %shop);
+	%shop = &checkShopDishGenre($aws_aurora, $date, %shop);
+	%shop = &checkShopParking($aws_aurora, $date, %shop);
+	%shop = &checkShopBusinessHour($aws_aurora, $date, %shop);
+	#%shop = &checkShopLatestNews($aws_aurora, $date, %shop);
+	%shop = &checkShopRegularClosed($aws_aurora, $date, %shop);
+	%shop = &checkShopIrregularClosed($aws_aurora, $date, %shop);
+	%shop = &checkShopExceptionBusinessHour($aws_aurora, $date, %shop);
 
-	%shop = &checkMode($ora, $date, %shop);
+	%shop = &checkMode($aws_aurora, $date, %shop);
 
 	if(hostname() eq 'test-ora2.gnavi.co.jp'){
 		
@@ -108,17 +108,17 @@ sub main{
 		
 		if($numshop > 2000){
 			$n = 1;
-			&updateWord($ora, $date, $n);
+			&updateWord($aws_aurora, $date, $n);
 			exit();
 		}
 	}
 	
-	$n = &outputWord($ora, $date, %shop);
+	$n = &outputWord($aws_aurora, $date, %shop);
 	
 	# 更新時間の更新
-	&updateWord($ora, $date, $n);
+	&updateWord($aws_aurora, $date, $n);
 	
-	$ora->disconnect;
+	$aws_aurora->disconnect;
 	print STDERR "$PNAME: end (total $n shops)\n";
 
 }
