@@ -138,13 +138,13 @@ sub createShinkiNum{
 	# shopのnew_mark_limitがshop_wordのCLT006.start_dateの役目になっている
 	my $st = $con->prepare(qq{
 		select 
-			to_char(new_mark_limit,'yyyy-mm-dd hh24:mi:ss') as new_mark_limit
+			date_format(new_mark_limit,'%Y-%m-%d %T') as new_mark_limit
 		from 
 			restaurant.shop
 		where 
 			id = ?
-			and new_mark_limit >= sysdate + 21
-			and new_mark_limit <= sysdate + 365
+			and new_mark_limit >= now() + 21
+			and new_mark_limit <= now() + 365
 		});
 	
 	
