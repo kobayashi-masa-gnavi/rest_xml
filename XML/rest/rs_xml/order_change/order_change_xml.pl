@@ -55,9 +55,9 @@ sub main{
 	my %shop = ();
 	my $n = 0;
 
-	my $ora = db::open('ora');
+	my $aws_aurora = db::open('aws_aurora');
 	# SVF001,SVF002を落とす対象を取得
-	%svf_shop = &shop_SVF_target($ora);
+	%svf_shop = &shop_SVF_target($aws_aurora);
 	
 	# SVF001,SVF002を落とす対象を出力
 	$n = &output_SVF_target(%svf_shop);
@@ -66,27 +66,27 @@ sub main{
 	$n = 0;
 	
 	# 有効な店舗を取得
-	%shop = &selectActiveShop($ora);
+	%shop = &selectActiveShop($aws_aurora);
 	
 	# シャッフルオーダーを設定
 	%shop = &setShuffleOrder(%shop);
 
 	# 新規順序作成部
-	%shop = &selectShinki($ora,%shop);
+	%shop = &selectShinki($aws_aurora,%shop);
 
 	# 新規オーダーを設定
 	%shop = &setShinkiOrder(%shop);
 
 	# 会員毎にオーダーシャッフルする場合に使う
 	if($CAT_ORDER_RNK eq 1){
-		%shop = &createRandomNumCat($ora,%shop);
+		%shop = &createRandomNumCat($aws_aurora,%shop);
 	}
 
 	
 	# シャッフル＆新規オーダー出力
 	$n = &output(%shop);
 
-	$ora->disconnect;
+	$aws_aurora->disconnect;
 	print STDERR "$PNAME: end (total $n shops)\n";
 
 }

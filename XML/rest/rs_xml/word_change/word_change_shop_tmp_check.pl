@@ -48,21 +48,21 @@ sub main{
 
 	print STDERR "$PNAME: start\n";
 
-	my $ora = db::open('ora');
+	my $aws_aurora = db::open('aws_aurora');
 	
-	my $date = &getTime($ora);
+	my $date = &getTime($aws_aurora);
 
 	my %shop = ();
 	my $n = 0;
 	
 	# 各テーブルのデータ変更をチェック
-	&checkShop($ora, $date, %shop);
-	&checkShop_tmp($ora, $date, %shop);
+	&checkShop($aws_aurora, $date, %shop);
+	&checkShop_tmp($aws_aurora, $date, %shop);
 
 	# 更新時間の更新
-	&updateWord($ora, $date);
+	&updateWord($aws_aurora, $date);
 
-	$ora->disconnect;
+	$aws_aurora->disconnect;
 	print STDERR "$PNAME: end\n";
 
 }
