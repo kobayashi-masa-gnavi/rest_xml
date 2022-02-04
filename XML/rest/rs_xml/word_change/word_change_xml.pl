@@ -145,7 +145,7 @@ sub getTime{
 	my $buf_date = "";
 
 	# 前回更新時間を取得(夜間の基幹から書き込むタイミングで変化検出できない可能性があるので2分マイナス。)
-	my $st = $con->prepare("select to_char(updatedate - 1/1440,'yyyy-mm-dd hh24:mi:ss') from common.word where wid = 'SYS004'");
+	my $st = $con->prepare("select date_format(updatedate - 1/1440,'%Y-%d-%m %T') from common.word where wid = 'SYS004'");
 	if ($st->execute) {
 		if (my ($m) = $st->fetchrow_array) {
 			# ORACLEのtimestamp型をyyyy-mm-dd hh24:mi:ssに整形
@@ -215,7 +215,7 @@ sub checkShopWord{
 						where 
 							wid = 'CLT017' 
 							)
-			and updatedate >= to_date(?,'yyyy-mm-dd hh24:mi:ss')
+			and updatedate >= date_format(?,'%Y-%d-%m %T')
 			and (wid = 'PVSTA048' or wid not like 'PVSTA%')
 		
 		});
