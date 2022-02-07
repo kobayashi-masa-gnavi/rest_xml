@@ -16,8 +16,8 @@ SELECT
  EX_BH_CLOSE4,
  EX_BH_OVER_FLG4,
  DEL_FLG,
- to_char(REG_DATETIME,'yyyy-mm-dd hh24:mi:ss') as REG_DATETIME,
- to_char(UP_DATETIME,'yyyy-mm-dd hh24:mi:ss') as UP_DATETIME,
+ DATE_FORMAT(REG_DATETIME,'%Y-%m-%d %T') as REG_DATETIME,
+ DATE_FORMAT(UP_DATETIME,'%Y-%m-%d %T') as UP_DATETIME,
  REG_USER,
  UP_USER
  FROM restaurant.shop_exception_business_hour
