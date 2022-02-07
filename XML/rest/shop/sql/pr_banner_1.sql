@@ -9,5 +9,5 @@ SELECT
  UPDATEDATE
  FROM restaurant.pr_banner
  WHERE (@WHERE) and
- (sysdate <= END_DATE) and (PR_TYPE = 1)
+ (NOW() <= END_DATE) and (PR_TYPE = 1)
  ORDER BY START_DATE ASC, PR_ID DESC
