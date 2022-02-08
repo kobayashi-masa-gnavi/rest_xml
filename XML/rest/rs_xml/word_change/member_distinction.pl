@@ -384,7 +384,7 @@ sub setOrder{
 #						wid in ('SVF13101','SVF036','SVF03603')
 #						and state = 'A'
 #					)
-#			and deletedate > now() -1 
+#			and deletedate > (now() - interval 1 day)
 #			and deletedate < now()
 #	});
 #	
