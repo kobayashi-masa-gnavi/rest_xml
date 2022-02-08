@@ -475,8 +475,8 @@ sub checkShinchaku{
 			        restaurant.shop
 			       where 
 			        id = ? and
-			        new_mark_limit >= now() + 21 and 
-			        new_mark_limit <= now() + 365
+			        new_mark_limit >= (now() + interval 21 day) and
+			        new_mark_limit <= (now() + interval 365 day)
 			    ) sl
                 on s.id = sl.id
                 where
