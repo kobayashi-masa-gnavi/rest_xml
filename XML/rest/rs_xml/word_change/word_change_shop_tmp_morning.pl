@@ -145,8 +145,8 @@ sub checkShop_tmp{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.shop_tmp ($n shops)\n";
-	
+	print STDERR "$PNAME: aws_aurora.restaurant.shop_tmp ($n shops)\n";
+
 	return %shop;
 }
 
