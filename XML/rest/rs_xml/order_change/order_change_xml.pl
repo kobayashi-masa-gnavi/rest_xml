@@ -309,8 +309,8 @@ sub selectShinki{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.shop_word Shinki($n shops)\n";
-	
+	print STDERR "$PNAME: aws_aurora.shop_word Shinki($n shops)\n";
+
 	return %shop;
 
 
@@ -464,15 +464,4 @@ sub datetime {
 	my ($t) = @_;
 	my ($s, $mi, $h, $d, $m, $y) = (localtime($t))[0,1,2,3,4,5];
 	sprintf("%04d-%02d-%02d %02d:%02d:%02d", $y + 1900, $m + 1, $d, $h, $mi, $s);
-}
-
-
-# ORACLEのtimestamp型の先頭に20をつけ、.で区切りyyyy-mm-dd hh24:mi:ssの文字列を返す
-sub split_timestamp{
-
-	my($t) = @_;
-	$t = '20' . $t;
-	my $split_time = (split(/\./,$t))[0];
-	return $split_time;
-
 }

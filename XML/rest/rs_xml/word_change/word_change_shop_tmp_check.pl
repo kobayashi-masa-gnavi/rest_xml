@@ -92,7 +92,6 @@ sub getTime{
 	my $st = $con->prepare("select to_char(updatedate,'yyyy-mm-dd hh24:mi:ss') from common.word where wid = 'SYS007'");
 	if ($st->execute) {
 		if (my ($m) = $st->fetchrow_array) {
-			# ORACLEのtimestamp型をyyyy-mm-dd hh24:mi:ssに整形
 			$date1 = $m if $m;
 			
 		}
@@ -169,8 +168,8 @@ sub checkShop{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.shop ($n shops)\n";
-	
+	print STDERR "$PNAME: aws_aurora.restaurant.shop ($n shops)\n";
+
 	return $n;
 }
 
@@ -220,8 +219,8 @@ sub checkShop_tmp{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.shop_tmp ($n shops)\n";
-	
+	print STDERR "$PNAME: aws_aurora.restaurant.shop_tmp ($n shops)\n";
+
 	return $n;
 }
 

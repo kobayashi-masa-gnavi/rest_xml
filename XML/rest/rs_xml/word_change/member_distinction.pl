@@ -107,7 +107,6 @@ sub getTime{
 	my $st = $con->prepare("select date_format(updatedate - 1/1440, '%Y-%m-%d %T') from common.word where wid = 'SYS017'");
 	if ($st->execute) {
 		if (my ($m) = $st->fetchrow_array) {
-			# ORACLEのtimestamp型をyyyy-mm-dd hh24:mi:ssに整形
 			$date1 = $m if $m;
 			
 		}

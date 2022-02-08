@@ -148,7 +148,6 @@ sub getTime{
 	my $st = $con->prepare("select date_format(updatedate - 1/1440,'%Y-%d-%m %T') from common.word where wid = 'SYS004'");
 	if ($st->execute) {
 		if (my ($m) = $st->fetchrow_array) {
-			# ORACLEのtimestamp型をyyyy-mm-dd hh24:mi:ssに整形
 			$date1 = $m if $m;
 			
 		}
@@ -234,8 +233,8 @@ sub checkShopWord{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.common.shop_word ($n shops)\n";
-	
+	print STDERR "$PNAME: aws_aurora.common.shop_word ($n shops)\n";
+
 	return %shop;
 }
 
@@ -297,8 +296,8 @@ sub checkShop{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.shop ($n shops)\n";
-	
+	print STDERR "$PNAME: aws_aurora.restaurant.shop ($n shops)\n";
+
 	return %shop;
 }
 
@@ -360,8 +359,8 @@ sub checkShopInfo{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.shop_info ($n shops)\n";
-	
+	print STDERR "$PNAME: aws_aurora.restaurant.shop_info ($n shops)\n";
+
 	return %shop;
 }
 
@@ -403,8 +402,8 @@ sub checkMenu{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.menu ($n shops)\n";
-	
+	print STDERR "$PNAME: aws_aurora.restaurant.menu ($n shops)\n";
+
 	return %shop;
 }
 
@@ -445,8 +444,8 @@ sub checkMenuTab{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.menutab ($n shops)\n";
-	
+	print STDERR "$PNAME: aws_aurora.restaurant.menutab ($n shops)\n";
+
 	return %shop;
 }
 
@@ -487,8 +486,8 @@ sub checkMenuBase{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.menu_base_info ($n shops)\n";
-	
+	print STDERR "$PNAME: aws_aurora.restaurant.menu_base_info ($n shops)\n";
+
 	return %shop;
 }
 
@@ -528,8 +527,8 @@ sub checkMenuDetail{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.menu_detail_info ($n shops)\n";
-	
+	print STDERR "$PNAME: aws_aurora.restaurant.menu_detail_info ($n shops)\n";
+
 	return %shop;
 }
 
@@ -569,8 +568,8 @@ sub checkMenuTabBase{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.menutab_base_info ($n shops)\n";
-	
+	print STDERR "$PNAME: aws_aurora.restaurant.menutab_base_info ($n shops)\n";
+
 	return %shop;
 }
 
@@ -611,8 +610,8 @@ sub checkLunchTop{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.lunch_top ($n shops)\n";
-	
+	print STDERR "$PNAME: aws_aurora.restaurant.lunch_top ($n shops)\n";
+
 	return %shop;
 }
 
@@ -652,8 +651,8 @@ sub checkLunchKeyword{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.lunch_keyword ($n shops)\n";
-	
+	print STDERR "$PNAME: aws_aurora.restaurant.lunch_keyword ($n shops)\n";
+
 	return %shop;
 }
 
@@ -694,8 +693,8 @@ sub checkLunchMenu{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.lunch_menu ($n shops)\n";
-	
+	print STDERR "$PNAME: aws_aurora.restaurant.lunch_menu ($n shops)\n";
+
 	return %shop;
 }
 
@@ -737,8 +736,8 @@ sub checkLunchSearch{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.lunch_search ($n shops)\n";
-	
+	print STDERR "$PNAME: aws_aurora.restaurant.lunch_search ($n shops)\n";
+
 	return %shop;
 }
 
@@ -779,8 +778,8 @@ sub checkLunchSpecial{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.lunch_special ($n shops)\n";
-	
+	print STDERR "$PNAME: aws_aurora.restaurant.lunch_special ($n shops)\n";
+
 	return %shop;
 }
 
@@ -821,8 +820,8 @@ sub checkLunchCoupon{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.lunch_coupon ($n shops)\n";
-	
+	print STDERR "$PNAME: aws_aurora.restaurant.lunch_coupon ($n shops)\n";
+
 	return %shop;
 }
 
@@ -863,8 +862,8 @@ sub checkLunchShopinside{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.lunch_shopinside ($n shops)\n";
-	
+	print STDERR "$PNAME: aws_aurora.restaurant.lunch_shopinside ($n shops)\n";
+
 	return %shop;
 }
 
@@ -905,8 +904,8 @@ sub checkLunchCategory{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.lunch_category ($n shops)\n";
-	
+	print STDERR "$PNAME: aws_aurora.restaurant.lunch_category ($n shops)\n";
+
 	return %shop;
 }
 
@@ -946,8 +945,8 @@ sub checkLunchMenuTax{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.lunch_menutax ($n shops)\n";
-	
+	print STDERR "$PNAME: aws_aurora.restaurant.lunch_menutax ($n shops)\n";
+
 	return %shop;
 }
 
@@ -1266,8 +1265,8 @@ sub checkCoupon{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.shop coupon ($n shops)\n";
-	
+	print STDERR "$PNAME: aws_aurora.restaurant.shop coupon ($n shops)\n";
+
 	return %shop;
 }
 
@@ -1312,8 +1311,8 @@ sub checkRestrictShop{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle:restaurant.restrict_shop ($n shops)\n";
-	
+	print STDERR "$PNAME: aws_aurora:restaurant.restrict_shop ($n shops)\n";
+
 	return %shop;
 	
 }
@@ -1368,8 +1367,8 @@ sub checkSeries{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.series ($n shops)\n";
-	
+	print STDERR "$PNAME: aws_aurora.restaurant.series ($n shops)\n";
+
 	return %shop;
 }
 
@@ -1423,8 +1422,8 @@ sub checkExRestTbl{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.ExRestTbl ($n shops)\n";
-	
+	print STDERR "$PNAME: aws_aurora.restaurant.ExRestTbl ($n shops)\n";
+
 	return %shop;
 }
 
@@ -1492,8 +1491,8 @@ sub checkMallInfo{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.MallInfo ($n shops)\n";
-	
+	print STDERR "$PNAME: aws_aurora.restaurant.MallInfo ($n shops)\n";
+
 	return %shop;
 }
 
@@ -1552,8 +1551,8 @@ sub checkPrBanner{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.PrBanner ($n shops)\n";
-	
+	print STDERR "$PNAME: aws_aurora.restaurant.PrBanner ($n shops)\n";
+
 	return %shop;
 }
 
@@ -1611,8 +1610,8 @@ sub checkExPromotionWord{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.gbase.ex_promotion_word ($n shops)\n";
-	
+	print STDERR "$PNAME: aws_aurora.gbase.ex_promotion_word ($n shops)\n";
+
 	return %shop;
 }
 
@@ -1655,8 +1654,8 @@ sub checkTel{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.tel ($n shops)\n";
-	
+	print STDERR "$PNAME: aws_aurora.restaurant.tel ($n shops)\n";
+
 	return %shop;
 }
 
@@ -1699,8 +1698,8 @@ sub checkCouponSecret{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.coupon_secret ($n shops)\n";
-	
+	print STDERR "$PNAME: aws_aurora.restaurant.coupon_secret ($n shops)\n";
+
 	return %shop;
 }
 
@@ -1744,8 +1743,8 @@ sub checkCouponTbl{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.coupon ($n shops)\n";
-	
+	print STDERR "$PNAME: aws_aurora.restaurant.coupon ($n shops)\n";
+
 	return %shop;
 }
 
@@ -1791,8 +1790,8 @@ sub checkGiftcard{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.giftcard ($n shops)\n";
-	
+	print STDERR "$PNAME: aws_aurora.restaurant.giftcard ($n shops)\n";
+
 	return %shop;
 }
 
@@ -1898,8 +1897,8 @@ sub checkShopStyleGenre{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle:common.shop_style_genre ($n shops)\n";
-	
+	print STDERR "$PNAME: aws_aurora:common.shop_style_genre ($n shops)\n";
+
 	return %shop;
 	
 }
@@ -1944,8 +1943,8 @@ sub checkShopDishGenre{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle:restaurant.shop_dish_genre ($n shops)\n";
-	
+	print STDERR "$PNAME: aws_aurora:restaurant.shop_dish_genre ($n shops)\n";
+
 	return %shop;
 	
 }
@@ -1990,8 +1989,8 @@ sub checkShopParking{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle:restaurant.shop_parking ($n shops)\n";
-	
+	print STDERR "$PNAME: aws_aurora:restaurant.shop_parking ($n shops)\n";
+
 	return %shop;
 	
 }
@@ -2036,8 +2035,8 @@ sub checkShopBusinessHour{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle:restaurant.shop_business_hour ($n shops)\n";
-	
+	print STDERR "$PNAME: aws_aurora:restaurant.shop_business_hour ($n shops)\n";
+
 	return %shop;
 	
 }
@@ -2082,8 +2081,8 @@ sub checkShopLatestNews{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle:restaurant.shop_latest_news ($n shops)\n";
-	
+	print STDERR "$PNAME: aws_aurora:restaurant.shop_latest_news ($n shops)\n";
+
 	return %shop;
 	
 }
@@ -2128,8 +2127,8 @@ sub checkShopRegularClosed{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle:restaurant.shop_regular_closed ($n shops)\n";
-	
+	print STDERR "$PNAME: aws_aurora:restaurant.shop_regular_closed ($n shops)\n";
+
 	return %shop;
 	
 }
@@ -2174,8 +2173,8 @@ sub checkShopIrregularClosed{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle:restaurant.shop_irregular_closed ($n shops)\n";
-	
+	print STDERR "$PNAME: aws_aurora:restaurant.shop_irregular_closed ($n shops)\n";
+
 	return %shop;
 	
 }
@@ -2220,8 +2219,8 @@ sub checkShopExceptionBusinessHour{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle:restaurant.shop_exception_business_hour ($n shops)\n";
-	
+	print STDERR "$PNAME: aws_aurora:restaurant.shop_exception_business_hour ($n shops)\n";
+
 	return %shop;
 	
 }
