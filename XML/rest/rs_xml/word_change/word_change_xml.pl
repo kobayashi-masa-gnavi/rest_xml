@@ -82,7 +82,6 @@ sub main{
 	%shop = &checkRestrictShop($aws_aurora, $date, %shop);
 	%shop = &checkSeries($aws_aurora, $date, %shop);
 	%shop = &checkExRestTbl($aws_aurora, $date, %shop);
-	%shop = &checkMallInfo($aws_aurora, $date, %shop);
 	%shop = &checkPrBanner($aws_aurora, $date, %shop);
 	%shop = &checkExPromotionWord($aws_aurora, $date, %shop);
 	%shop = &checkTel($aws_aurora, $date, %shop);
@@ -1426,76 +1425,6 @@ sub checkExRestTbl{
 
 	return %shop;
 }
-
-
-#--------------------------------
-#
-# METHOD_NAME : checkMallInfo
-#
-# PARAM1: DB接続
-# PARAM2: 日付情報ハッシュ
-# PARAM3: ショップ情報ハッシュ
-# RETURN: 更新対象のIDを保存したハッシュ
-# 機能	: restaurant.mall_infoから
-#		  更新対象のお店IDの取得
-#
-#--------------------------------
-sub checkMallInfo{
-
-
-	my ($con,$date,%shop) = @_;
-	my $n = 0;
-	
-	
-	# メソッドに必要な時間を取り出す
-	my $date1 = $date->{date1};
-	my $date2 = $date->{date2};
-	
-	# shopテーブルの更新が前回更新日以降かつ
-	my $st = $con->prepare(qq{
-		SELECT 
-		 distinct MR.SID as sid
-		FROM 
-		 MALLADMIN.MALL_INFO MF,
-		 MALLADMIN.RESTAURANT MR,
-		 MALLADMIN.MALL MM
-		WHERE 
-		 MF.MALL_ID = MR.MALL_ID AND
-		 MR.MALL_ID = MM.MALL_ID AND
-		 (MF.OPEN_DATE > date_format(?,'%Y-%m-%d %T') and
-		 MF.OPEN_DATE <= date_format(?,'%Y-%m-%d %T')) or
-		 (MF.UPDATE_DATE > date_format(?,'%Y-%m-%d %T') and
-		 MF.UPDATE_DATE <= date_format(?,'%Y-%m-%d %T')) or
-		 (MM.UPDATE_DATE > date_format(?,'%Y-%m-%d %T') and
-		 MM.UPDATE_DATE <= date_format(?,'%Y-%m-%d %T')) and
-		 MR.SID IS NOT NULL 
-		
-		});
-		
-	$st->bind_param(1, $date1);
-	$st->bind_param(2, $date2);
-	$st->bind_param(3, $date1);
-	$st->bind_param(4, $date2);
-	$st->bind_param(5, $date1);
-	$st->bind_param(6, $date2);
-	
-	if ($st->execute) {
-		while (my ($sid) = $st->fetchrow_array) {
-			if($sid){
-				$shop{$sid}->{shop} = 1;
-				$n++;
-			}
-			############ debug ###############
-			#print STDERR "shop.sid : $sid \n";
-			##################################
-		}
-		$st->finish;
-	}
-	print STDERR "$PNAME: aws_aurora.restaurant.MallInfo ($n shops)\n";
-
-	return %shop;
-}
-
 
 #--------------------------------
 #

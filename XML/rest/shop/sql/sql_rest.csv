@@ -67,7 +67,6 @@ restrict_shop,restrict_shop.sql,ID,root,root,ID IN (@KEY),,,AWS_AURORA
 series,series.sql,ID,root,root,ID IN (@KEY),,,AWS_AURORA
 series_master,series_master.sql,SERIES_ID,SERIES_ID,series,SERIES_ID IN (@KEY),,,AWS_AURORA
 ex_rest_tbl,ex_rest_tbl.sql,CUSTCD,root,root,CUSTCD IN (@KEY),,,AWS_AURORA
-mall_info,mall_info.sql,SID,root,root,MR.SID IN (@KEY),,,AWS_AURORA
 recommend_menu,recommend_menu.sql,ID,root,root,ID IN (@KEY),,,AWS_AURORA
 tel,tel.sql,SID,root,root,SID IN (@KEY),,,AWS_AURORA
 coupon,coupon.sql,SID,root,root,SID IN (@KEY),,,AWS_AURORA
