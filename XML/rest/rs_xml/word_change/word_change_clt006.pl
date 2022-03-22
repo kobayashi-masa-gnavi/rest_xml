@@ -57,7 +57,7 @@ sub main{
 	
 	print STDERR "$PNAME: start\n";
 	
-	my $ora = db::open('ora');
+	my $aws_aurora = db::open('aws_aurora');
 
 	my $date = &getTime();
 
@@ -65,11 +65,11 @@ sub main{
 	my $n = 0;
 
 	# 各テーブルのデータ変更をチェック
-	%shop = &checkShop_word($ora, $date, %shop);
+	%shop = &checkShop_word($aws_aurora, $date, %shop);
 
-	$n = &outputWord($ora, $date, %shop);
+	$n = &outputWord($aws_aurora, $date, %shop);
 	
-	$ora->disconnect;
+	$aws_aurora->disconnect;
 	print STDERR "$PNAME: end (total $n shops)\n";
 
 }

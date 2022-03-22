@@ -3,11 +3,11 @@ SELECT
  FRAME_ID,
  PR_TYPE,
  ID,
- to_char(START_DATE,'yyyy-mm-dd"T"hh24:mi:ss"Z"ss') as START_DATE,
- to_char(END_DATE,'yyyy-mm-dd"T"hh24:mi:ss"Z"ss') as END_DATE,
+ DATE_FORMAT(START_DATE,'%Y-%m-%dT%TZ%s') as START_DATE,
+ DATE_FORMAT(END_DATE,'%Y-%m-%dT%TZ%s') as END_DATE,
  REGISTDATE,
  UPDATEDATE
  FROM restaurant.pr_banner
- WHERE (@WHERE) and 
- (sysdate <= END_DATE) and (PR_TYPE = 1)
+ WHERE (@WHERE) and
+ (NOW() <= END_DATE) and (PR_TYPE = 1)
  ORDER BY START_DATE ASC, PR_ID DESC

@@ -48,7 +48,7 @@ sub main{
 
 	print STDERR "$PNAME: start\n";
 	
-	my $ora = db::open('ora');
+	my $aws_aurora = db::open('aws_aurora');
 	
 	my $date = &getTime();
 
@@ -56,11 +56,11 @@ sub main{
 	my $n = 0;
 	
 	# 各テーブルのデータ変更をチェック
-	%shop = &checkShop_tmp($ora, $date, %shop);
+	%shop = &checkShop_tmp($aws_aurora, $date, %shop);
 
-	$n = &outputWord($ora, $date, %shop);
+	$n = &outputWord($aws_aurora, $date, %shop);
 	
-	$ora->disconnect;
+	$aws_aurora->disconnect;
 	print STDERR "$PNAME: end (total $n shops)\n";
 
 }
@@ -126,8 +126,8 @@ sub checkShop_tmp{
 		from 
 			restaurant.shop_tmp
 		where 
-			updatedate >= to_date(?,'yyyy-mm-dd hh24:mi:ss')
-			and updatedate <= to_date(?,'yyyy-mm-dd hh24:mi:ss')
+			updatedate >= date_format(?,'%Y-%m-%d %T')
+			and updatedate <= date_format(?,'%Y-%m-%d %T')
 		});
 		
 	$st->bind_param(1, $date1);
@@ -145,8 +145,8 @@ sub checkShop_tmp{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.shop_tmp ($n shops)\n";
-	
+	print STDERR "$PNAME: aws_aurora.restaurant.shop_tmp ($n shops)\n";
+
 	return %shop;
 }
 

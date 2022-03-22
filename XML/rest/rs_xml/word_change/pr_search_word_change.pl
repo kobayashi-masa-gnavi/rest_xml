@@ -55,38 +55,38 @@ sub main{
 
 	print STDERR "$PNAME: start\n";
 	
-	my $ora = db::open('ora');
+	my $aws_aurora = db::open('aws_aurora');
 	
-	my $date = &getTime($ora);
+	my $date = &getTime($aws_aurora);
 
 	my %shop = ();
 	my %shopOrder = ();
 	my %shopResult = ();
 	my $n = 0;
 	# 各テーブルのデータ変更をチェック
-	%shop = &checkShopWord($ora, $date);
-	%shop = &checkShop($ora, $date, %shop);
-	%shop = &checkShopInfo($ora, $date, %shop);
-	#%shop = &checkCoupon($ora, $date, %shop); #旧クーポン検出廃止 20150616
-	%shop = &checkMode($ora, $date, %shop);
+	%shop = &checkShopWord($aws_aurora, $date);
+	%shop = &checkShop($aws_aurora, $date, %shop);
+	%shop = &checkShopInfo($aws_aurora, $date, %shop);
+	#%shop = &checkCoupon($aws_aurora, $date, %shop); #旧クーポン検出廃止 20150616
+	%shop = &checkMode($aws_aurora, $date, %shop);
 
 #-----upperprの処理を追加<始>------
 
-	%shop = &getXMLUpdateTarget($ora, $date, %shop);
+	%shop = &getXMLUpdateTarget($aws_aurora, $date, %shop);
 
 #	&outputTarget(%shop);
 
 #------upperprの処理を追加<終>-----
 
 
-	$n = &outputWord($ora, $date, %shop);
+	$n = &outputWord($aws_aurora, $date, %shop);
 	
 	# 更新時間の更新
-	&updateWord($ora, $date, $n);
+	&updateWord($aws_aurora, $date, $n);
 	
 
 #	$premium_real->disconnect;						someya
-	$ora->disconnect;
+	$aws_aurora->disconnect;
 	print STDERR "$PNAME: end (total $n shops)\n";
 
 }
