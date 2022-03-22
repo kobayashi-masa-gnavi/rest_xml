@@ -2,24 +2,24 @@ package db;
 
 use DBI;
 
-my $ORACLE_TEST  = 'gnavi';
-my $ORACLE  = 'gnavidb.gnavi.co.jp';
+my $AURORA_HOST_TEST = '***';
 my $PREMIUM_REAL = 'rdb';
-my $XML_CTRL_TEST = 'test-db7';
+my $XML_CTRL_TEST = 'test-myrestdb001s01';
 my $XML_CTRL = 'bdb02';
 my $REL_BUSINESS = 'fdb02a';
 
 my %DB = (
-  ora => {
-      dbname => 't_batch',
-      user => 'restaurant_batch',
-      passwd => 'lb%8:tA_',
-      dbd => 'Oracle',
+  aws_aurora => {
+      host => $AURORA_HOST_TEST,
+      dbname => 'common',
+      user => 'rest_search_rw',
+      passwd => 'x9eaubvb7',
+      dbd => 'mysql',
   },
   xml_ctrl_test => {
       host => $XML_CTRL_TEST,
       dbname => 'xml_control',
-      user => 'rs', passwd => 'NE-7YUSY',
+      user => 'rs', passwd => 'AGUayo1h',
       dbd => 'mysql',
   },
   xml_ctrl => {
@@ -42,12 +42,8 @@ sub open {
     my $passwd = $DB{$id}->{passwd} ? $DB{$id}->{passwd} : '';
     my $dbh = "";
     
-    if($dbd ne 'Oracle'){
-	    $dbh = DBI->connect("dbi:$dbd:dbname=$dbname;host=$host;port=$port",
+	$dbh = DBI->connect("dbi:$dbd:dbname=$dbname;host=$host;port=$port",
 				   $user, $passwd);
-	}else{
-		$dbh = DBI->connect("dbi:Oracle:$DB{$id}->{dbname}","$user","$passwd");
-	}
     if ($dbd eq 'Pg') {
 		# エラーは即死。AutoCommitを操作しつつevalを使うべし。
 		$dbh->{RaiseError} = 1;
@@ -59,9 +55,6 @@ sub open {
 			$dbh->{PrintError} = 0;
 			$dbh->do("set names utf8");
 		}
-    } elsif ($dbh eq 'Oracle') {
-    	$dbh->{RaiseError} = 1;
-		$dbh->{PrintError} = 0;
     }
     $dbh;
 }

@@ -54,9 +54,9 @@ if(empty($xml_control)){
 
 //ＤＢコネクションを繋げる
 $params = array(
-    'dsn'     => 'mysql:host=test-db7;dbname=xml_control',
+    'dsn'     => 'mysql:host=test-myrestdb001s01;dbname=xml_control',
     'user'    => 'rs',
-    'password'=> 'NE-7YUSY',
+    'password'=> 'AGUayo1h',
     'options' => array(),
 );
 
@@ -79,6 +79,8 @@ unset($sql_search);
 $commit_date = "";
 
 if(!is_array($xml_control) && $cmlf == 0){
+    // TODO デバッグコメントの削除
+    fputs(STDERR, "$xml_control[0][0] = " . $xml_control[0][0] . "\n");
 	//nothing
 	fputs(STDERR,"NO SYSTEM ARGC VALUE\n");
 } else {
