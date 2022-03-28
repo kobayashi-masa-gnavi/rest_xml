@@ -7,13 +7,18 @@
 
 define('FREQ_SQL_OR', 30);
 
-
 /**
  *	DBアクセス時のユーザー設定
  *
  */
-$DSN['ORACLE']['DSN'] = 'oci8://restaurant_batch:' . rawurlencode('lb%8:tA_') . '@t_batch';
-$DSN['ORACLE']['exterr'] = 1;
+$dsn = array(
+    "phptype"  => "mysql",
+    "username" => "rest_search_rw",
+    "password" => "x9eaubvb7",
+    "hostspec" => "***"
+);
+$DSN['AWS_AURORA']['DSN'] = $dsn;
+$DSN['AWS_AURORA']['exterr'] = 1;
 
 $DSN['POSTGRE']['DSN'] = 'oci8://premium_batch:' . rawurlencode('MLTqGE0I') . '@t_batch';
 $DSN['POSTGRE']['exterr'] = 1;

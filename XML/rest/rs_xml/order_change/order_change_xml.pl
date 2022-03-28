@@ -55,9 +55,9 @@ sub main{
 	my %shop = ();
 	my $n = 0;
 
-	my $ora = db::open('ora');
+	my $aws_aurora = db::open('aws_aurora');
 	# SVF001,SVF002を落とす対象を取得
-	%svf_shop = &shop_SVF_target($ora);
+	%svf_shop = &shop_SVF_target($aws_aurora);
 	
 	# SVF001,SVF002を落とす対象を出力
 	$n = &output_SVF_target(%svf_shop);
@@ -66,27 +66,27 @@ sub main{
 	$n = 0;
 	
 	# 有効な店舗を取得
-	%shop = &selectActiveShop($ora);
+	%shop = &selectActiveShop($aws_aurora);
 	
 	# シャッフルオーダーを設定
 	%shop = &setShuffleOrder(%shop);
 
 	# 新規順序作成部
-	%shop = &selectShinki($ora,%shop);
+	%shop = &selectShinki($aws_aurora,%shop);
 
 	# 新規オーダーを設定
 	%shop = &setShinkiOrder(%shop);
 
 	# 会員毎にオーダーシャッフルする場合に使う
 	if($CAT_ORDER_RNK eq 1){
-		%shop = &createRandomNumCat($ora,%shop);
+		%shop = &createRandomNumCat($aws_aurora,%shop);
 	}
 
 	
 	# シャッフル＆新規オーダー出力
 	$n = &output(%shop);
 
-	$ora->disconnect;
+	$aws_aurora->disconnect;
 	print STDERR "$PNAME: end (total $n shops)\n";
 
 }
@@ -309,8 +309,8 @@ sub selectShinki{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.shop_word Shinki($n shops)\n";
-	
+	print STDERR "$PNAME: aws_aurora.shop_word Shinki($n shops)\n";
+
 	return %shop;
 
 
@@ -464,15 +464,4 @@ sub datetime {
 	my ($t) = @_;
 	my ($s, $mi, $h, $d, $m, $y) = (localtime($t))[0,1,2,3,4,5];
 	sprintf("%04d-%02d-%02d %02d:%02d:%02d", $y + 1900, $m + 1, $d, $h, $mi, $s);
-}
-
-
-# ORACLEのtimestamp型の先頭に20をつけ、.で区切りyyyy-mm-dd hh24:mi:ssの文字列を返す
-sub split_timestamp{
-
-	my($t) = @_;
-	$t = '20' . $t;
-	my $split_time = (split(/\./,$t))[0];
-	return $split_time;
-
 }

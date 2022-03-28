@@ -48,21 +48,21 @@ sub main{
 
 	print STDERR "$PNAME: start\n";
 
-	my $ora = db::open('ora');
+	my $aws_aurora = db::open('aws_aurora');
 	
-	my $date = &getTime($ora);
+	my $date = &getTime($aws_aurora);
 
 	my %shop = ();
 	my $n = 0;
 	
 	# 各テーブルのデータ変更をチェック
-	&checkShop($ora, $date, %shop);
-	&checkShop_tmp($ora, $date, %shop);
+	&checkShop($aws_aurora, $date, %shop);
+	&checkShop_tmp($aws_aurora, $date, %shop);
 
 	# 更新時間の更新
-	&updateWord($ora, $date);
+	&updateWord($aws_aurora, $date);
 
-	$ora->disconnect;
+	$aws_aurora->disconnect;
 	print STDERR "$PNAME: end\n";
 
 }
@@ -92,7 +92,6 @@ sub getTime{
 	my $st = $con->prepare("select to_char(updatedate,'yyyy-mm-dd hh24:mi:ss') from common.word where wid = 'SYS007'");
 	if ($st->execute) {
 		if (my ($m) = $st->fetchrow_array) {
-			# ORACLEのtimestamp型をyyyy-mm-dd hh24:mi:ssに整形
 			$date1 = $m if $m;
 			
 		}
@@ -169,8 +168,8 @@ sub checkShop{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.shop ($n shops)\n";
-	
+	print STDERR "$PNAME: aws_aurora.restaurant.shop ($n shops)\n";
+
 	return $n;
 }
 
@@ -220,8 +219,8 @@ sub checkShop_tmp{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.shop_tmp ($n shops)\n";
-	
+	print STDERR "$PNAME: aws_aurora.restaurant.shop_tmp ($n shops)\n";
+
 	return $n;
 }
 
