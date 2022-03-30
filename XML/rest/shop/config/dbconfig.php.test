@@ -14,7 +14,7 @@ define('FREQ_SQL_OR', 30);
 $dsn = array(
     "phptype"  => "mysql",
     "username" => "rest_search_rw",
-    "password" => "x9eaubvb7",
+    "password" => "2uzeai8be",
     "hostspec" => "***"
 );
 $DSN['AWS_AURORA']['DSN'] = $dsn;
