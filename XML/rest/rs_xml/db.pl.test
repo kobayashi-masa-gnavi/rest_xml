@@ -13,7 +13,7 @@ my %DB = (
       host => $AURORA_HOST_TEST,
       dbname => 'common',
       user => 'rest_search_rw',
-      passwd => 'x9eaubvb7',
+      passwd => '2uzeai8be',
       dbd => 'mysql',
   },
   xml_ctrl_test => {
