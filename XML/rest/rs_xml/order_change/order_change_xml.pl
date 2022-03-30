@@ -116,8 +116,8 @@ sub shop_SVF_target{
 		from 
 		    restaurant.shop
 		where
-		    new_mark_limit < sysdate
-		    and new_mark_limit > sysdate -2
+		    new_mark_limit < NOW()
+		    and new_mark_limit > (NOW() - INTERVAL 2 DAY)
 		});
 	
 
@@ -185,12 +185,12 @@ sub selectActiveShop{
 
 	# 現在有効な店舗を取得
 	my $st = $con->prepare(qq{
-		select 
-			distinct sid 
-		from 
-			common.shop_word 
-		where 
-			regexp_like(sid,'^[2a-z][0-9a-z]{6}')
+		select
+			distinct sid
+		from
+			common.shop_word
+		where
+			sid REGEXP '^[2a-z][0-9a-z]{6}'
 			and ((wid = 'CLT007' and state <> 'A') or (wid != 'CLT007'))
 		});
 	
@@ -286,12 +286,12 @@ sub selectShinki{
 	my $st = $con->prepare(qq{
 		select
 			id,
-			to_char(new_mark_limit,'yyyy-mm-dd hh24:mi:ss') as start_date
+			DATE_FORMAT(new_mark_limit,'%Y-%m-%d %T') as start_date
 		from
 			restaurant.shop
-		where 
-			new_mark_limit >= sysdate + 21
-			and new_mark_limit <= sysdate + 365
+		where
+			new_mark_limit >= (NOW() + INTERVAL 21 DAY)
+			and new_mark_limit <= (NOW() + INTERVAL 365 DAY)
 		});
 	
 	if ($st->execute) {
