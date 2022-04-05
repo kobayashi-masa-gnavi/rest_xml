@@ -80,7 +80,9 @@ $commit_date = "";
 
 if(!is_array($xml_control) && $cmlf == 0){
     // TODO デバッグコメントの削除
-    fputs(STDERR, "$xml_control[0][0] = " . $xml_control[0][0] . "\n");
+    fputs(STDERR, "cmlf = " . $cmlf . "\n");
+    fputs(STDERR, "xml_control = " . $xml_control . "\n");
+    fputs(STDERR, "count(xml_control) = " . count($xml_control) . "\n");
 	//nothing
 	fputs(STDERR,"NO SYSTEM ARGC VALUE\n");
 } else {
