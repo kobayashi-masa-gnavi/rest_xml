@@ -229,7 +229,7 @@ function getbatchLastTime($db){
     $sql = "
         SELECT
           WID,
-          TO_CHAR(UPDATEDATE, 'YYYY-MM-DD HH24:MI:SS') AS UPDATEDATE
+          DATE_FORMAT(UPDATEDATE, '%Y-%m-%d %T') AS UPDATEDATE
         FROM
           COMMON.WORD
         WHERE
@@ -283,7 +283,7 @@ function getChangeShopWord($db, $between1, $between2){
         SELECT
           SID,
           WID,
-          TO_CHAR(UPDATEDATE, 'YYYY-MM-DD HH24:MI:SS') AS UPDATEDATE
+          DATE_FORMAT(UPDATEDATE, '%Y-%m-%d %T') AS UPDATEDATE
         FROM
           COMMON.SHOP_WORD
         WHERE
