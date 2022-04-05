@@ -36,14 +36,14 @@ sub open {
     my $dbd = $DB{$id}->{dbd} ? $DB{$id}->{dbd} : 'Pg';
     my $host = $DB{$id}->{host} ? $DB{$id}->{host} : 'db1';
     my $port = $DB{$id}->{port};
-    $port = $dbd eq 'mysql' ? 3306 : 5432 if !$port;
+    $port = $dbd eq 'mysql' ? 3306 : 5432 if !$port; # TODO 5432はpostgresql用？使用状況を調査
     my $dbname = $DB{$id}->{dbname} ? $DB{$id}->{dbname} : 'world';
     my $user = $DB{$id}->{user};
     my $passwd = $DB{$id}->{passwd} ? $DB{$id}->{passwd} : '';
     my $dbh = "";
-    
-	$dbh = DBI->connect("dbi:$dbd:dbname=$dbname;host=$host;port=$port",
-				   $user, $passwd);
+
+   $dbh = DBI->connect("dbi:$dbd:dbname=$dbname;host=$host;port=$port", $user, $passwd);
+
     if ($dbd eq 'Pg') {
 		# エラーは即死。AutoCommitを操作しつつevalを使うべし。
 		$dbh->{RaiseError} = 1;

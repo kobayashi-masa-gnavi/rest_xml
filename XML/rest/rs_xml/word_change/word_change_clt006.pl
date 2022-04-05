@@ -136,8 +136,8 @@ sub checkShop_word{
 			common.shop_word
 		where 
 			wid = 'CLT006'
-			and updatedate >= to_date(?,'yyyy-mm-dd hh24:mi:ss')
-			and updatedate <= to_date(?,'yyyy-mm-dd hh24:mi:ss')
+			and updatedate >= str_to_date(?, '%Y-%m-%d %T')
+			and updatedate <= str_to_date(?, '%Y-%m-%d %T')
 		});
 		
 	$st->bind_param(1, $date1);
@@ -155,7 +155,7 @@ sub checkShop_word{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.common.shop_word ($n shops)\n";
+	print STDERR "$PNAME: aws_aurora.common.shop_word ($n shops)\n";
 	
 	return %shop;
 }

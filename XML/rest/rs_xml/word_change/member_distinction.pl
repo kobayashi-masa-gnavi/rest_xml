@@ -467,7 +467,7 @@ sub checkShinchaku{
 			        wid = 'SVF154' and 
 			        state = 'A' 
 			    ) wt
-                on s.id = wt.sid
+			    on s.id = wt.sid
 			    left join (select
 			        id,
 			        new_mark_limit
