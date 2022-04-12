@@ -13,4 +13,6 @@ SELECT
  s.NOTE as NOTE
  FROM common.shop_word s, common.word w
  WHERE (s.WID = w.WID) and (@WHERE) and s.STATE = 'A' and (s.WID NOT REGEXP '^(CTG|LCT)' or PRIORITY in (1, 2))
- ORDER BY PRIORITY
+ORDER BY 
+PRIORITY IS NULL,
+PRIORITY
