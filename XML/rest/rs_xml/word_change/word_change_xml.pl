@@ -144,7 +144,7 @@ sub getTime{
 	my $buf_date = "";
 
 	# 前回更新時間を取得(夜間の基幹から書き込むタイミングで変化検出できない可能性があるので2分マイナス。)
-	my $st = $con->prepare("select date_format(updatedate - 1/1440,'%Y-%d-%m %T') from common.word where wid = 'SYS004'");
+	my $st = $con->prepare("select date_format(updatedate - 1/1440,'%Y-%m-%d %T') from common.word where wid = 'SYS004'");
 	if ($st->execute) {
 		if (my ($m) = $st->fetchrow_array) {
 			$date1 = $m if $m;
@@ -213,7 +213,7 @@ sub checkShopWord{
 						where 
 							wid = 'CLT017' 
 							)
-			and updatedate >= date_format(?,'%Y-%d-%m %T')
+			and updatedate >= date_format(?,'%Y-%m-%d %T')
 			and (wid = 'PVSTA048' or wid not like 'PVSTA%')
 		
 		});
