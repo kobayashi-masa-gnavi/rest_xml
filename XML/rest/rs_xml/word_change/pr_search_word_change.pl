@@ -55,38 +55,38 @@ sub main{
 
 	print STDERR "$PNAME: start\n";
 	
-	my $aws_aurora = db::open('aws_aurora');
+	my $restdb = db::open('restdb');
 	
-	my $date = &getTime($aws_aurora);
+	my $date = &getTime($restdb);
 
 	my %shop = ();
 	my %shopOrder = ();
 	my %shopResult = ();
 	my $n = 0;
 	# 各テーブルのデータ変更をチェック
-	%shop = &checkShopWord($aws_aurora, $date);
-	%shop = &checkShop($aws_aurora, $date, %shop);
-	%shop = &checkShopInfo($aws_aurora, $date, %shop);
-	#%shop = &checkCoupon($aws_aurora, $date, %shop); #旧クーポン検出廃止 20150616
-	%shop = &checkMode($aws_aurora, $date, %shop);
+	%shop = &checkShopWord($restdb, $date);
+	%shop = &checkShop($restdb, $date, %shop);
+	%shop = &checkShopInfo($restdb, $date, %shop);
+	#%shop = &checkCoupon($restdb, $date, %shop); #旧クーポン検出廃止 20150616
+	%shop = &checkMode($restdb, $date, %shop);
 
 #-----upperprの処理を追加<始>------
 
-	%shop = &getXMLUpdateTarget($aws_aurora, $date, %shop);
+	%shop = &getXMLUpdateTarget($restdb, $date, %shop);
 
 #	&outputTarget(%shop);
 
 #------upperprの処理を追加<終>-----
 
 
-	$n = &outputWord($aws_aurora, $date, %shop);
+	$n = &outputWord($restdb, $date, %shop);
 	
 	# 更新時間の更新
-	&updateWord($aws_aurora, $date, $n);
+	&updateWord($restdb, $date, $n);
 	
 
 #	$premium_real->disconnect;						someya
-	$aws_aurora->disconnect;
+	$restdb->disconnect;
 	print STDERR "$PNAME: end (total $n shops)\n";
 
 }
@@ -232,7 +232,7 @@ sub checkShopWord{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: aws_aurora.common.shop_word ($n shops)\n";
+	print STDERR "$PNAME: restdb.common.shop_word ($n shops)\n";
 
 	return %shop;
 }
@@ -297,7 +297,7 @@ sub checkShop{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: aws_aurora.restaurant.shop ($n shops)\n";
+	print STDERR "$PNAME: restdb.restaurant.shop ($n shops)\n";
 
 	return %shop;
 }
@@ -363,7 +363,7 @@ sub checkShopInfo{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: aws_aurora.restaurant.shop_info ($n shops)\n";
+	print STDERR "$PNAME: restdb.restaurant.shop_info ($n shops)\n";
 
 	return %shop;
 }
@@ -425,7 +425,7 @@ sub checkCoupon{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: aws_aurora.restaurant.shop coupon ($n shops)\n";
+	print STDERR "$PNAME: restdb.restaurant.shop coupon ($n shops)\n";
 
 	return %shop;
 }

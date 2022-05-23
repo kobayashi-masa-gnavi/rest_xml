@@ -1,14 +1,14 @@
 <?php
 
 /**
- *	orÊ¸ ºÙÊ¬²½¿ô
+ *	oræ–‡ ç´°åˆ†åŒ–æ•°
  *
  */
 
 define('FREQ_SQL_OR', 30);
 
 /**
- *	DB¥¢¥¯¥»¥¹»þ¤Î¥æ¡¼¥¶¡¼ÀßÄê
+ *	DBã‚¢ã‚¯ã‚»ã‚¹æ™‚ã®ãƒ¦ãƒ¼ã‚¶ãƒ¼è¨­å®š
  *
  */
 $dsn = array(
@@ -17,8 +17,8 @@ $dsn = array(
     "password" => "2uzeai8be",
     "hostspec" => "***"
 );
-$DSN['AWS_AURORA']['DSN'] = $dsn;
-$DSN['AWS_AURORA']['exterr'] = 1;
+$DSN['RESTDB']['DSN'] = $dsn;
+$DSN['RESTDB']['exterr'] = 1;
 
 $DSN['POSTGRE']['DSN'] = 'oci8://premium_batch:' . rawurlencode('MLTqGE0I') . '@t_batch';
 $DSN['POSTGRE']['exterr'] = 1;

@@ -52,31 +52,31 @@ sub main{
 	print STDERR "$PNAME: start\n";
 	
 	# DB接続
-	my $aws_aurora = db::open('aws_aurora');
+	my $restdb = db::open('restdb');
 	
-	my $date = &getTime($aws_aurora);
+	my $date = &getTime($restdb);
 	
 	# 標準出力から渡された値を受け取る
 	my %shop = &getData();
 	
 	# 正会員とかを抽出し、それぞれに掲出順序を振る
-	%shop = &setOrder($aws_aurora, %shop);
+	%shop = &setOrder($restdb, %shop);
 	
 	# 更新対象店舗に条件次第で新着のオーダーを振る処理
-	%shop = &checkShinchaku($aws_aurora, $date, %shop);
+	%shop = &checkShinchaku($restdb, $date, %shop);
 
 	# 会員毎にオーダーシャッフルする場合に使う
 	if($CAT_ORDER_RNK eq 1){
-		%shop = &createRandomNumCat($aws_aurora,%shop);
+		%shop = &createRandomNumCat($restdb,%shop);
 	}
 	# 標準出力
 	my $n = &outputWord(%shop);
 	
 	# 更新時間の更新
-	&updateWord($aws_aurora, $date, $n);
+	&updateWord($restdb, $date, $n);
 	
 	# DB切断
-	$aws_aurora->disconnect;
+	$restdb->disconnect;
 	
 	print STDERR "$PNAME: end (total $n shops)\n";
 

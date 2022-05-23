@@ -2,15 +2,15 @@ package db;
 
 use DBI;
 
-my $AURORA_HOST_TEST = '***';
+my $RESTDB_RW_TEST = '***';
 my $PREMIUM_REAL = 'rdb';
 my $XML_CTRL_TEST = 'test-myrestdb001s01';
 my $XML_CTRL = 'bdb02';
 my $REL_BUSINESS = 'fdb02a';
 
 my %DB = (
-  aws_aurora => {
-      host => $AURORA_HOST_TEST,
+  restdb => {
+      host => $RESTDB_RW_TEST,
       dbname => 'common',
       user => 'rest_search_rw',
       passwd => '2uzeai8be',

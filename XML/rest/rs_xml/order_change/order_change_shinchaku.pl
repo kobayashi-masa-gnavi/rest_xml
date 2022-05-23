@@ -21,17 +21,17 @@ sub main{
 
 	print STDERR "$PNAME: start\n";
 	
-	my $aws_aurora = db::open('aws_aurora');
+	my $restdb = db::open('restdb');
 	
 	my $n = 0;
 
-	#$d = &getRunDate($aws_aurora)
+	#$d = &getRunDate($restdb)
 
-	my %shops = &getTargetShop($aws_aurora);
+	my %shops = &getTargetShop($restdb);
 
-	$n = &outputData($aws_aurora, %shops);
+	$n = &outputData($restdb, %shops);
 
-	$aws_aurora->disconnect;
+	$restdb->disconnect;
 	print STDERR "$PNAME: end (total $n)\n";
 
 }
