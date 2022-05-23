@@ -50,28 +50,28 @@ sub main{
 
 	print STDERR "$PNAME: start\n";
 	
-	my $aws_aurora = db::open('aws_aurora');
+	my $restdb = db::open('restdb');
 	
 	my %shop = ();
 	my $n = 0;
 	
 	%shop = &getParam();
 	# 各テーブルのデータ変更をチェック
-	%shop = &createShinkiNum($aws_aurora, %shop);
+	%shop = &createShinkiNum($restdb, %shop);
 	# 新着値の生成(新着システムリリースまで)
-	%shop = &createShinchakuNum($aws_aurora, %shop);
-	%shop = &createMemberNum($aws_aurora, %shop);
+	%shop = &createShinchakuNum($restdb, %shop);
+	%shop = &createMemberNum($restdb, %shop);
 
 	# 会員毎にオーダーシャッフルする場合に使う
 	if($CAT_ORDER_RNK eq 1){
-		%shop = &createRandomNumCat($aws_aurora,%shop);
+		%shop = &createRandomNumCat($restdb,%shop);
 	}
 	%shop = &createRandomNum(%shop);
 
 
-	$n = &outputWord($aws_aurora, %shop);
+	$n = &outputWord($restdb, %shop);
 	
-	$aws_aurora->disconnect;
+	$restdb->disconnect;
 	print STDERR "$PNAME: end (total $n shops)\n";
 
 }

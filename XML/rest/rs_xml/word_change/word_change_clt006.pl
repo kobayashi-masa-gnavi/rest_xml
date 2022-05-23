@@ -57,7 +57,7 @@ sub main{
 	
 	print STDERR "$PNAME: start\n";
 	
-	my $aws_aurora = db::open('aws_aurora');
+	my $restdb = db::open('restdb');
 
 	my $date = &getTime();
 
@@ -65,11 +65,11 @@ sub main{
 	my $n = 0;
 
 	# 各テーブルのデータ変更をチェック
-	%shop = &checkShop_word($aws_aurora, $date, %shop);
+	%shop = &checkShop_word($restdb, $date, %shop);
 
-	$n = &outputWord($aws_aurora, $date, %shop);
+	$n = &outputWord($restdb, $date, %shop);
 	
-	$aws_aurora->disconnect;
+	$restdb->disconnect;
 	print STDERR "$PNAME: end (total $n shops)\n";
 
 }
@@ -155,7 +155,7 @@ sub checkShop_word{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: aws_aurora.common.shop_word ($n shops)\n";
+	print STDERR "$PNAME: restdb.common.shop_word ($n shops)\n";
 	
 	return %shop;
 }

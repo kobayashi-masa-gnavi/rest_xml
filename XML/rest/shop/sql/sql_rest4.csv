@@ -1,9 +1,9 @@
-”z—ñ–¼,SQLƒtƒ@ƒCƒ‹–¼,Ši”[•ªUKEY(Œp‘±‚Ìê‡Aæ“¾‚j‚d‚x‚Ì‘Î‰ƒJƒ‰ƒ€j,æ“¾—v‘fKEY,e”z—ñ–¼,WHERE‹å,Ši”[•ªU‚j‚d‚x‚ÌŒp‘±,ƒf[ƒ^ƒ}[ƒW,ƒRƒlƒNƒVƒ‡ƒ“
-        aggregation,aggregation.sql,PID,WID,root,WID IN (@KEY),œ,ag_word_all,AWS_AURORA
-            aggregation_2,aggregation_loop.sql,PID,WID,aggregation,WID IN (@KEY),œ,ag_word_all,AWS_AURORA
-                aggregation_3,aggregation_loop.sql,PID,WID,aggregation_2,WID IN (@KEY),œ,ag_word_all,AWS_AURORA
-                    aggregation_4,aggregation_loop.sql,PID,WID,aggregation_3,WID IN (@KEY),œ,ag_word_all,AWS_AURORA
-                        aggregation_5,aggregation_loop.sql,PID,WID,aggregation_4,WID IN (@KEY),œ,ag_word_all,AWS_AURORA
-                            aggregation_6,aggregation_loop.sql,PID,WID,aggregation_5,WID IN (@KEY),œ,ag_word_all,AWS_AURORA
-                                aggregation_7,aggregation_loop.sql,PID,WID,aggregation_6,WID IN (@KEY),œ,ag_word_all,AWS_AURORA
-                                    aggregation_8,aggregation_loop.sql,PID,WID,aggregation_7,WID IN (@KEY),œ,ag_word_all,AWS_AURORA
+é…åˆ—å,SQLãƒ•ã‚¡ã‚¤ãƒ«å,æ ¼ç´åˆ†æ•£KEY(ç¶™ç¶šã®å ´åˆã€å–å¾—ï¼«ï¼¥ï¼¹ã®å¯¾å¿œã‚«ãƒ©ãƒ ï¼‰,å–å¾—è¦ç´ KEY,è¦ªé…åˆ—å,WHEREå¥,æ ¼ç´åˆ†æ•£ï¼«ï¼¥ï¼¹ã®ç¶™ç¶š,ãƒ‡ãƒ¼ã‚¿ãƒãƒ¼ã‚¸,ã‚³ãƒã‚¯ã‚·ãƒ§ãƒ³
+        aggregation,aggregation.sql,PID,WID,root,WID IN (@KEY),â—,ag_word_all,RESTDB
+            aggregation_2,aggregation_loop.sql,PID,WID,aggregation,WID IN (@KEY),â—,ag_word_all,RESTDB
+                aggregation_3,aggregation_loop.sql,PID,WID,aggregation_2,WID IN (@KEY),â—,ag_word_all,RESTDB
+                    aggregation_4,aggregation_loop.sql,PID,WID,aggregation_3,WID IN (@KEY),â—,ag_word_all,RESTDB
+                        aggregation_5,aggregation_loop.sql,PID,WID,aggregation_4,WID IN (@KEY),â—,ag_word_all,RESTDB
+                            aggregation_6,aggregation_loop.sql,PID,WID,aggregation_5,WID IN (@KEY),â—,ag_word_all,RESTDB
+                                aggregation_7,aggregation_loop.sql,PID,WID,aggregation_6,WID IN (@KEY),â—,ag_word_all,RESTDB
+                                    aggregation_8,aggregation_loop.sql,PID,WID,aggregation_7,WID IN (@KEY),â—,ag_word_all,RESTDB

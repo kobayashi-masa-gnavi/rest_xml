@@ -60,7 +60,7 @@ include_once("MDB2.php");
 
 
 //DB接続
-$db = MDB2::connect($DSN['AWS_AURORA']['DSN']);
+$db = MDB2::connect($DSN['RESTDB']['DSN']);
 if (MDB2::isError($db)) {
     fputs(STDERR, $db->getMessage());
     exit;

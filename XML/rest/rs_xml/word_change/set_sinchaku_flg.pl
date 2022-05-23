@@ -21,21 +21,21 @@ sub main{
 
 	print STDERR "$PNAME: start\n";
 	
-	my $aws_aurora = db::open('aws_aurora');
+	my $restdb = db::open('restdb');
 	
 	my $n = 0;
 
 	my $date = datetime(time());
 
-	my $d = &getLastDate($aws_aurora);
+	my $d = &getLastDate($restdb);
 
-	resetWord($aws_aurora);
-	my %words = &getWordDate($aws_aurora,$d);
-	$n = &setWordDate($aws_aurora,%words);
+	resetWord($restdb);
+	my %words = &getWordDate($restdb,$d);
+	$n = &setWordDate($restdb,%words);
 
-	setLastDate($aws_aurora,$date);
+	setLastDate($restdb,$date);
 
-	$aws_aurora->disconnect;
+	$restdb->disconnect;
 	print STDERR "$PNAME: end (total $n)\n";
 
 }
