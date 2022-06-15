@@ -105,16 +105,20 @@ class DbConnection{
 			
 			for($i = 0; $i < $sql['cnt']; $i++){
 				if($sql['cnt'] == 1){
-                    $stmt = $this->db[$dbname]->prepare($sql['sql']['last']);
-					$getres =& $stmt->execute($sql['data'][$i]);
+                    $query = $sql['sql']['last'];
 				} else if($i != ($sql['cnt'] - 1)){
-                    $stmt = $this->db[$dbname]->prepare($sql['sql']['reg']);
-					$getres =& $stmt->execute($sql['data'][$i]);
+                    $query = $sql['sql']['reg'];
 				} else if($i == ($sql['cnt'] - 1)){
-                    $stmt = $this->db[$dbname]->prepare($sql['sql']['last']);
-					$getres =& $stmt->execute($sql['data'][$i]);
+                    $query = $sql['sql']['last'];
 				}
-				
+
+                if (empty($query)) {
+                    continue;
+                }
+
+                $stmt = $this->db[$dbname]->prepare($query);
+                $getres =& $stmt->execute($sql['data'][$i]);
+
 				if(MDB2::isError($getres)){
 					$this->error_flag = true;
 					if(!is_null($sql['data'][$i])){
@@ -242,15 +246,20 @@ class DbConnection{
 			
 			for($i = 0; $i < $sql['cnt']; $i++){
 				if($sql['cnt'] == 1){
-                    $stmt = $this->db[$dbname]->prepare($sql['sql']['last']);
-					$res =& $stmt->execute($sql['data'][$i]);
+                    $query = $sql['sql']['last'];
 				} else if($i != ($sql['cnt'] - 1)){
-                    $stmt = $this->db[$dbname]->prepare($sql['sql']['reg']);
-					$res =& $stmt->execute($sql['data'][$i]);
+                    $query = $sql['sql']['reg'];
 				} else if($i == ($sql['cnt'] - 1)){
-                    $stmt = $this->db[$dbname]->prepare($sql['sql']['last']);
-					$res =& $stmt->execute($sql['data'][$i]);
+                    $query = $sql['sql']['last'];
                 }
+
+                if (empty($query)) {
+                    continue;
+                }
+
+                $stmt = $this->db[$dbname]->prepare($query);
+                $res =& $stmt->execute($sql['data'][$i]);
+
 				if(MDB2::isError($res)){
 					$this->error_flag = true;
 					if(!is_null($sql['data'][$i])){
