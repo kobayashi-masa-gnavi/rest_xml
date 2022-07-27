@@ -83,8 +83,8 @@ class DbConnection{
                     $stmt->execute($sql['data'][$i]);
                 } catch(PDOException $e) {
                     $this->error_flag = true;
-                    fputs(STDERR,"DB QUERY ERROR :" . $e->getMessage() . "\n");
                     if(!is_null($sql['data'][$i])){
+                        fputs(STDERR,"DB QUERY ERROR :" . $e->getMessage() . "\n");
                         return false;
                     }
                 }
@@ -211,8 +211,8 @@ class DbConnection{
                     $stmt->execute($sql['data'][$i]);
                 } catch(PDOException $e) {
                     $this->error_flag = true;
-                    fputs(STDERR,"DB QUERY ERROR : " . $e->getMessage() . "\n");
                     if(!is_null($sql['data'][$i])){
+                        fputs(STDERR,"DB QUERY ERROR : " . $e->getMessage() . "\n");
                         return false;
                     }
                 }
