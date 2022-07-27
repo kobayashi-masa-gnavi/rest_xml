@@ -41,7 +41,7 @@ class DbConnection{
 
             } catch(PDOException $e) {
                 $this->error_flag = true;
-                fputs(STDERR,"DB CONNECTION ERROR : DB[" . $value['DB'] . "]\n");
+                fputs(STDERR,"DB CONNECTION ERROR : ". $e->getMessage() . "\n");
                 if($value['exterr'] == 1){
                     $this->connect_error = true;
                 }
@@ -80,18 +80,18 @@ class DbConnection{
 
                 try {
                     $stmt = $this->db[$dbname]->prepare($query);
-                    $getres = $stmt->execute($sql['data'][$i]);
+                    $stmt->execute($sql['data'][$i]);
                 } catch(PDOException $e) {
                     $this->error_flag = true;
+                    fputs(STDERR,"DB QUERY ERROR :" . $e->getMessage() . "\n");
                     if(!is_null($sql['data'][$i])){
-                        fputs(STDERR,"DB QUERY ERROR :" . $getres->getMessage() . "\n");
                         return false;
                     }
                 }
 
                 //DBの結果をFREQKEYを連想配列のＫＥＹにして格納
                 if($this->error_flag == false){
-                    while($row = $getres->fetch(PDO::FETCH_ASSOC)){
+                    while($row = $stmt->fetch(PDO::FETCH_ASSOC)){
                         $keyword = "";
                         for($j = 0; $j < count($freqkey); $j++){
                             $keyword .= $row[$freqkey[$j]];
@@ -208,17 +208,17 @@ class DbConnection{
 
                 try {
                     $stmt = $this->db[$dbname]->prepare($query);
-                    $res = $stmt->execute($sql['data'][$i]);
+                    $stmt->execute($sql['data'][$i]);
                 } catch(PDOException $e) {
                     $this->error_flag = true;
+                    fputs(STDERR,"DB QUERY ERROR : " . $e->getMessage() . "\n");
                     if(!is_null($sql['data'][$i])){
-                        fputs(STDERR,"DB QUERY ERROR : " . $res->getMessage() . "\n");
                         return false;
                     }
                 }
 
                 if($this->error_flag == false){
-                    while($row = $res->fetch(PDO::FETCH_ASSOC)){
+                    while($row = $stmt->fetch(PDO::FETCH_ASSOC)){
 
                         $keyword = "";
 
