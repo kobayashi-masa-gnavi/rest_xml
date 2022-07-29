@@ -20,7 +20,4 @@ $dsn = array(
 $DSN['RESTDB']['DSN'] = $dsn;
 $DSN['RESTDB']['exterr'] = 1;
 
-$DSN['POSTGRE']['DSN'] = 'oci8://premium_batch:' . rawurlencode('MLTqGE0I') . '@t_batch';
-$DSN['POSTGRE']['exterr'] = 1;
-
 ?>

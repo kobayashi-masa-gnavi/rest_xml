@@ -1,255 +1,204 @@
 <?php
 
 /**
- * DB¥¢¥¯¥»¥¹CLASS
+ * DBã‚¢ã‚¯ã‚»ã‚¹CLASS
  *
  *
  */
-
-set_include_path(get_include_path() . PATH_SEPARATOR . XML_PHP_BASE_DIR ."/PEAR/");
-require_once(XML_PHP_BASE_DIR ."/PEAR/MDB2.php");
-
-
 class DbConnection{
 
-	var $db;
-	var $error_flag;
-	var $error_msg;
-	var $connect_error;
-	
-	/**
-	 *	¥³¥ó¥¹¥È¥é¥¯¥¿
-	 *	¼ç¤Ë£Ä£Â¤Ø¤Î¥³¥Í¥¯¥·¥ç¥ó¤òÄ¥¤ë
-	 *	@param		$dsn		DSN(£Ä£Â¥Ç¡¼¥¿¥½¡¼¥¹)
-	 */
-	function DbConnection(){
-		//echo "-DbConnection-\n";
-		$this->connect_error = false;
-		
-		$error_flag = false;
-		
-		require( XML_PHP_BASE_DIR . "/config/dbconfig.php");
-		
-		foreach($DSN as $key => $value){
-            
-            // ¥Ç¡¼¥¿¥Ù¡¼¥¹¤ØÀÜÂ³¤¹¤ë
-            $this->db[$key] =& MDB2::connect($value['DSN']);
+    var $db;
+    var $error_flag;
+    var $error_msg;
+    var $connect_error;
 
-            // ÀÜÂ³¥¨¥é¡¼¤Î¥Á¥§¥Ã¥¯
-            if (MDB2::isError($this->db[$key])) {
+    /**
+     *	ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+     *	ä¸»ã«ï¼¤ï¼¢ã¸ã®ã‚³ãƒã‚¯ã‚·ãƒ§ãƒ³ã‚’å¼µã‚‹
+     *	@param		$dsn		DSN(ï¼¤ï¼¢ãƒ‡ãƒ¼ã‚¿ã‚½ãƒ¼ã‚¹)
+     */
+    function DbConnection(){
+        //echo "-DbConnection-\n";
+        $this->connect_error = false;
+
+        $error_flag = false;
+
+        require( XML_PHP_BASE_DIR . "/config/dbconfig.php");
+
+        foreach($DSN as $key => $value){
+
+            // ãƒ‡ãƒ¼ã‚¿ãƒ™ãƒ¼ã‚¹ã¸æŽ¥ç¶šã™ã‚‹
+            try {
+                $this->db[$key] = new PDO(
+                    sprintf('mysql:host=%s; dbname=', $value['DSN']['hostspec']),
+                    $value['DSN']['username'],
+                    $value['DSN']['password'],
+                    array(
+                        PDO::MYSQL_ATTR_INIT_COMMAND => "SET NAMES utf8",
+                        PDO::ATTR_CASE => PDO::CASE_UPPER
+                    )
+                );
+
+            } catch(PDOException $e) {
                 $this->error_flag = true;
-                fputs(STDERR,"DB CONNECTION ERROR : DB[" . $value['DB'] . "]\n");
+                fputs(STDERR,"DB CONNECTION ERROR : ". $e->getMessage() . "\n");
                 if($value['exterr'] == 1){
                     $this->connect_error = true;
                 }
-                //throw new Exception('Connection failed : '.$e->getMessage());
             }
-            $this->db[$key]->setOption('portability', MDB2_PORTABILITY_ALL ^ MDB2_PORTABILITY_FIX_CASE);
-            
-            if(!empty($value['first_sql'])){
-                $stmt = $this->db[$key]->prepare($value['first_sql']);
-                $stmt->execute();
+        }
+    }
+
+    /**
+     *	ã‚¯ã‚¨ãƒªã®é€ä¿¡ï¼ˆå‰å›žã®ï¼¤ï¼¢ï¼«ï¼¥ï¼¹ã§æ ¼ç´ã—ãŸï¼«ï¼¥ï¼¹ã‚’ç¶™ç¶šã—ãŸçµæžœã®é…åˆ—ã‚’è¿”ã™ï¼‰
+     *	@param		$sql		SQLæ–‡
+     *	@param		$freqkey	æ ¼ç´åˆ†æ•£ï¼«ï¼¥ï¼¹ï¼ˆã“ã“ã®å ´åˆã¯ï¼§ï¼¥ï¼´ï¼«ï¼¥ï¼¹ã«å¯¾å¿œã™ã‚‹ã‚«ãƒ©ãƒ åï¼‰
+     *	@param		$getkey		å–å¾—è¦ç´ ï¼«ï¼¥ï¼¹
+     *	@param		$res		å‰å›žã®è¦ªã®çµæžœ
+     *	@return		$data		å‰å›žã®ï¼¤ï¼¢ï¼«ï¼¥ï¼¹ã§æ ¼ç´ã—ãŸçµæžœã®é…åˆ— å¤±æ•—ï¼šfalse
+     */
+    function getFetchNoKeyAssoc($sql, $freqkey, $getkey, $res, $dbname){
+        //echo $dbname."-getFetchNoKeyAssoc-\n";
+
+        $res_array = array();
+        $this->error_flag = false;
+
+        if(!empty($this->db[$dbname])){
+
+            for($i = 0; $i < $sql['cnt']; $i++){
+                if($sql['cnt'] == 1){
+                    $query = $sql['sql']['last'];
+                } else if($i != ($sql['cnt'] - 1)){
+                    $query = $sql['sql']['reg'];
+                } else if($i == ($sql['cnt'] - 1)){
+                    $query = $sql['sql']['last'];
+                }
+
+                if (empty($query)) {
+                    continue;
+                }
+
+                try {
+                    $stmt = $this->db[$dbname]->prepare($query);
+                    $stmt->execute($sql['data'][$i]);
+                } catch(PDOException $e) {
+                    $this->error_flag = true;
+                    if(!is_null($sql['data'][$i])){
+                        fputs(STDERR,"DB QUERY ERROR :" . $e->getMessage() . "\n");
+                        return false;
+                    }
+                }
+
+                //DBã®çµæžœã‚’FREQKEYã‚’é€£æƒ³é…åˆ—ã®ï¼«ï¼¥ï¼¹ã«ã—ã¦æ ¼ç´
+                if($this->error_flag == false){
+                    while($row = $stmt->fetch(PDO::FETCH_ASSOC)){
+                        $keyword = "";
+                        for($j = 0; $j < count($freqkey); $j++){
+                            $keyword .= $row[$freqkey[$j]];
+                            if($j != count($freqkey) - 1){
+                                $keyword .= "~";
+                            }
+                        }
+
+                        if(!isset($res_array[$keyword][0])){
+                            $res_array[$keyword][0] = $row;
+                        }else{
+                            $res_array[$keyword][count($res_array[$keyword])] = $row;
+                        }
+                    }
+                }
             }
-		}
-	}
-	
-	/**
-	 *	´ðËÜÅª¤Ê¥¯¥¨¥êÁ÷¿®
-	 *	@param		$sql		SQLÊ¸
-	 *	@return		ÄÌ¾ï¡§¥«¥é¥à¤òÏ¢ÁÛÇÛÎó¤Ë¤·¤¿·ë²Ì ¥¨¥é¡¼¡§false
-	 */
-    function getFetchAssoc($sql, $dbname){
-		//echo $dbname."-getFetchAssoc-\n";
-        
-		$res_array = array();
-		
-		if(!MDB2::isError($this->db[$dbname])){
-			
-			$res =& $this->db[$dbname]->query($sql);
-			
-			if(MDB2::isError($res)){
-				$this->error_flag = true;
-				fputs(STDERR,"DB QUERY ERROR :" . $res->getMessage() . "\n");
-			}
-			
-			if($this->error_flag == false){
-				while($row = $res->fetchRow(MDB2_FETCHMODE_ASSOC)){
-					$res_array[] = $row;
-				}
-				$this->db[$dbname]->freeResult($res);
-				return $res_array;
-			} else {
-				return false;
-			}
-		}
+
+            if($this->error_flag == false){
+
+                //GETKEYã®å€¤ã‚’ãƒ¦ãƒ‹ãƒ¼ã‚¯ã«ã—ã¦å–å¾—
+                foreach($res as $reskey => $resvalue){
+
+                    $uniquekey = array();
+
+                    for($i = 0; $i < count($resvalue); $i++){
+                        $keyword = "";
+
+                        for($j = 0; $j < count($getkey); $j++){
+                            $keyword .= $resvalue[$i][$getkey[$j]];
+                            if($j != count($getkey) - 1){
+                                $keyword .= "~";
+                            }
+                        }
+
+                        $uniquekey[$keyword] += 1;
+                    }
+                    foreach($uniquekey as $unique => $value){
+
+                        if(!isset($res_getkey_value[$reskey][0])){
+                            $res_getkey_value[$reskey][0] = $unique;
+                        }else{
+                            $res_getkey_value[$reskey][count($res_getkey_value[$reskey])] = $unique;
+                        }
+                    }
+                }
+                //å‰å›žã®çµæžœã®ï¼«ï¼¥ï¼¹ã¨ä»Šå›žã®çµæžœã®å€¤ã®çµã³ä»˜ã‘
+
+                if(!is_array($res_getkey_value)){
+                    $res_getkey_value = array();
+                }
+
+                foreach($res_getkey_value as $keyvalue => $resvalue){
+                    for($i = 0; $i < count($resvalue); $i++){
+                        $iddata = $res_array[$resvalue[$i]];
+                        if(!empty($iddata)){
+                            for($j = 0; $j < count($iddata); $j++){
+                                if(!isset($data[$keyvalue][0])){
+                                    $data[$keyvalue][0] = $iddata[$j];
+                                    $data[$keyvalue][0]['PARENT_VALUE_KEY'] = $keyvalue;
+                                } else {
+                                    $count = count($data[$keyvalue]);
+                                    $data[$keyvalue][$count] = $iddata[$j];
+                                    $data[$keyvalue][$count]['PARENT_VALUE_KEY'] = $keyvalue;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                return $data;
+
+            } else {
+
+                return true;
+
+            }
+
+        } else {
+
+            return false;
+
+        }
 
     }
-    
-	
-	/**
-	 *	¥¯¥¨¥ê¤ÎÁ÷¿®¡ÊÁ°²ó¤Î£Ä£Â£Ë£Å£Ù¤Ç³ÊÇ¼¤·¤¿£Ë£Å£Ù¤ò·ÑÂ³¤·¤¿·ë²Ì¤ÎÇÛÎó¤òÊÖ¤¹¡Ë
-	 *	@param		$sql		SQLÊ¸
-	 *	@param		$freqkey	³ÊÇ¼Ê¬»¶£Ë£Å£Ù¡Ê¤³¤³¤Î¾ì¹ç¤Ï£Ç£Å£Ô£Ë£Å£Ù¤ËÂÐ±þ¤¹¤ë¥«¥é¥àÌ¾¡Ë
-	 *	@param		$getkey		¼èÆÀÍ×ÁÇ£Ë£Å£Ù
-	 *	@param		$res		Á°²ó¤Î¿Æ¤Î·ë²Ì
-	 *	@return		$data		Á°²ó¤Î£Ä£Â£Ë£Å£Ù¤Ç³ÊÇ¼¤·¤¿·ë²Ì¤ÎÇÛÎó ¼ºÇÔ¡§false
-	 */
-    function getFetchNoKeyAssoc($sql, $freqkey, $getkey, $res, $dbname){
-		//echo $dbname."-getFetchNoKeyAssoc-\n";
-		
-		$res_array = array();
-		$this->error_flag = false;
-		$getres = array();
-		
-		if(!MDB2::isError($this->db[$dbname])){
-			
-			for($i = 0; $i < $sql['cnt']; $i++){
-				if($sql['cnt'] == 1){
+
+
+    /**
+     *	ã‚¯ã‚¨ãƒªé€ä¿¡(ï¼¤ï¼¢ã®ï¼«ï¼¥ï¼¹ã‚’é€£æƒ³é…åˆ—ã«ã—ãŸé…åˆ—ã‚’è¿”ã™)
+     *	@param		$sql		SQLæ–‡
+     *	@param		$key		æ ¼ç´åˆ†æ•£KEY
+     *	@return		é€šå¸¸ï¼šã‚«ãƒ©ãƒ ã‚’é€£æƒ³é…åˆ—ã«ã—ãŸçµæžœ ã‚¨ãƒ©ãƒ¼ï¼šfalse
+     */
+    function getFetchKeyAssoc($sql, $key, $dbname){
+        //echo $dbname."-getFetchKeyAssoc-\n";
+
+        $res_array = array();
+        $this->error_flag = false;
+        $res = array();
+
+        if(!empty($this->db[$dbname])){
+
+            for($i = 0; $i < $sql['cnt']; $i++){
+                if($sql['cnt'] == 1){
                     $query = $sql['sql']['last'];
-				} else if($i != ($sql['cnt'] - 1)){
+                } else if($i != ($sql['cnt'] - 1)){
                     $query = $sql['sql']['reg'];
-				} else if($i == ($sql['cnt'] - 1)){
-                    $query = $sql['sql']['last'];
-				}
-
-                if (empty($query)) {
-                    continue;
-                }
-
-                $stmt = $this->db[$dbname]->prepare($query);
-                $getres =& $stmt->execute($sql['data'][$i]);
-
-				if(MDB2::isError($getres)){
-					$this->error_flag = true;
-					if(!is_null($sql['data'][$i])){
-						fputs(STDERR,"DB QUERY ERROR :" . $getres->getMessage() . "\n");
-						return false;
-					}
-				}
-				
-				//DB¤Î·ë²Ì¤òFREQKEY¤òÏ¢ÁÛÇÛÎó¤Î£Ë£Å£Ù¤Ë¤·¤Æ³ÊÇ¼
-				if($this->error_flag == false){
-					while($row = $getres->fetchRow(MDB2_FETCHMODE_ASSOC)){
-						$keyword = "";
-						for($j = 0; $j < count($freqkey); $j++){
-							$keyword .= $row[$freqkey[$j]];
-							if($j != count($freqkey) - 1){
-								$keyword .= "~";
-							}
-						}
-						
-						if(!isset($res_array[$keyword][0])){
-							$res_array[$keyword][0] = $row;
-						}else{
-							$res_array[$keyword][count($res_array[$keyword])] = $row;
-						}
-					}
-				}
-			}
-			
-			
-			if(!empty($sql['sql']['reg'])){
-				$this->db[$dbname]->freePrepared($sql['sql']['reg']);
-			}
-			if(!empty($sql['sql']['last'])){
-				$this->db[$dbname]->freePrepared($sql['sql']['last']);
-			}
-			
-			if($this->error_flag == false){
-				
-				//GETKEY¤ÎÃÍ¤ò¥æ¥Ë¡¼¥¯¤Ë¤·¤Æ¼èÆÀ
-				foreach($res as $reskey => $resvalue){
-					
-					$uniquekey = array();
-					
-					for($i = 0; $i < count($resvalue); $i++){
-						$keyword = "";
-						
-						for($j = 0; $j < count($getkey); $j++){
-							$keyword .= $resvalue[$i][$getkey[$j]];
-							if($j != count($getkey) - 1){
-								$keyword .= "~";
-							}
-						}
-						
-						$uniquekey[$keyword] += 1;
-					}
-					foreach($uniquekey as $unique => $value){
-						
-						if(!isset($res_getkey_value[$reskey][0])){
-							$res_getkey_value[$reskey][0] = $unique;
-						}else{
-							$res_getkey_value[$reskey][count($res_getkey_value[$reskey])] = $unique;
-						}
-					}
-				}
-				//Á°²ó¤Î·ë²Ì¤Î£Ë£Å£Ù¤Èº£²ó¤Î·ë²Ì¤ÎÃÍ¤Î·ë¤ÓÉÕ¤±
-				
-				if(!is_array($res_getkey_value)){
-					$res_getkey_value = array();
-				}
-				
-				foreach($res_getkey_value as $keyvalue => $resvalue){
-					for($i = 0; $i < count($resvalue); $i++){
-						$iddata = $res_array[$resvalue[$i]];
-						if(!empty($iddata)){
-							for($j = 0; $j < count($iddata); $j++){
-								if(!isset($data[$keyvalue][0])){
-									$data[$keyvalue][0] = $iddata[$j];
-									$data[$keyvalue][0]['PARENT_VALUE_KEY'] = $keyvalue;
-								} else {
-									$count = count($data[$keyvalue]);
-									$data[$keyvalue][$count] = $iddata[$j];
-									$data[$keyvalue][$count]['PARENT_VALUE_KEY'] = $keyvalue;
-								}
-							}
-						}
-					}
-				}
-				
-				//$this->db[$dbname]->freeResult($getres);
-				//for($rescnt = 0; $rescnt < count($getres); $rescnt++){
-				//	$this->db[$dbname]->freeResult($getres[$rescnt]);
-				//}
-				
-				return $data;
-				
-			} else {
-				
-				return true;
-				
-			}
-			
-		} else {
-		
-			return false;
-		
-		}
-
-	}
-	
-	
-	/**
-	 *	¥¯¥¨¥êÁ÷¿®(£Ä£Â¤Î£Ë£Å£Ù¤òÏ¢ÁÛÇÛÎó¤Ë¤·¤¿ÇÛÎó¤òÊÖ¤¹)
-	 *	@param		$sql		SQLÊ¸
-	 *	@param		$key		³ÊÇ¼Ê¬»¶KEY
-	 *	@return		ÄÌ¾ï¡§¥«¥é¥à¤òÏ¢ÁÛÇÛÎó¤Ë¤·¤¿·ë²Ì ¥¨¥é¡¼¡§false
-	 */
-	function getFetchKeyAssoc($sql, $key, $dbname){
-		//echo $dbname."-getFetchKeyAssoc-\n";
-		
-		$res_array = array();
-		$this->error_flag = false;
-		$res = array();
-		
-		if(!MDB2::isError($this->db[$dbname])){
-			
-			for($i = 0; $i < $sql['cnt']; $i++){
-				if($sql['cnt'] == 1){
-                    $query = $sql['sql']['last'];
-				} else if($i != ($sql['cnt'] - 1)){
-                    $query = $sql['sql']['reg'];
-				} else if($i == ($sql['cnt'] - 1)){
+                } else if($i == ($sql['cnt'] - 1)){
                     $query = $sql['sql']['last'];
                 }
 
@@ -257,182 +206,172 @@ class DbConnection{
                     continue;
                 }
 
-                $stmt = $this->db[$dbname]->prepare($query);
-                $res =& $stmt->execute($sql['data'][$i]);
+                try {
+                    $stmt = $this->db[$dbname]->prepare($query);
+                    $stmt->execute($sql['data'][$i]);
+                } catch(PDOException $e) {
+                    $this->error_flag = true;
+                    if(!is_null($sql['data'][$i])){
+                        fputs(STDERR,"DB QUERY ERROR : " . $e->getMessage() . "\n");
+                        return false;
+                    }
+                }
 
-				if(MDB2::isError($res)){
-					$this->error_flag = true;
-					if(!is_null($sql['data'][$i])){
-						fputs(STDERR,"DB QUERY ERROR : " . $res->getMessage() . "\n");
-						return false;
-					}
-				}
-				
-				if($this->error_flag == false){
-					while($row = $res->fetchRow(MDB2_FETCHMODE_ASSOC)){
-						
-						$keyword = "";
-						
-						for($j = 0; $j < count($key); $j++){
-							$keyword .= $row[$key[$j]];
-							if($j != count($key) - 1){
-								$keyword .= "~";
-							}
-						}
-						if(!isset($res_array[$keyword][0])){
-							$res_array[$keyword][0] = $row;
-						}else{
-							$res_array[$keyword][count($res_array[$keyword])] = $row;
-						}
-					}
-				} else {
-					if(!empty($sql['sql']['reg'])){
-						$this->db[$dbname]->freePrepared($sql['sql']['reg']);
-					}
-					if(!empty($sql['sql']['last'])){
-						$this->db[$dbname]->freePrepared($sql['sql']['last']);
-					}
-					return true;
-				}
-			}
-			
-			if(!empty($sql['sql']['reg'])){
-				$this->db[$dbname]->freePrepared($sql['sql']['reg']);
-			}
-			if(!empty($sql['sql']['last'])){
-				$this->db[$dbname]->freePrepared($sql['sql']['last']);
-			}
-			return $res_array;
-			
-		} else {
-			return $res_array;
-		}
-	}
-	
-	/**
-	 *	SQL¤Î@KEY¤òÍ×ÁÇ¤ÈÆþ¤ìÂØ¤¨¤ë
-	 *	@param		$sql		SQLÊ¸
-	 *	@param		$key[$i]	Æþ¤ìÂØ¤¨¤ëÍ×ÁÇ
-	 *	@return		SQLÊ¸
-	 */
-	function keyPushSql($sql, $key){
-		
-		for($i = 0; $i < count($key); $i++){
-			
-			$sql = str_replace("@KEY" . $i, $key[$i], $sql);
-			
-		}
-		
-		return $sql;
-	}
-	
-	/**
-	 *	SQL¤Î@WHERE¤òÍ×ÁÇ¤òwhere¶ç¤ÎÆþ¤Ã¤¿ÇÛÎó¤È$key¤ÎÍ×ÁÇ¤ÇÊÑ´¹¤¹¤ë
-	 *	(½ÐÍè¾å¤¬¤Ã¤¿where¶ç¤òor¤Ç¤Ä¤Ê¤¤¤Ç¤¤¤­¤Ê¤¬¤éºî¤ë)
-	 *	@param		$sql			SQLÊ¸
-	 *	@param		$key[$i][$j]	Í×ÁÇ·²
-	 *	@param		$where[$i]		Where¶ç·²
-	 *	@return		SQLÊ¸
-	 */
-	function keyPushSqlOr($sql, $key, $where, $dbname){
-		
-		$where_sql = "";
-		$uniqe_check = array();
-		$data_set = array();
-		$wherein = '';
-		
-		if(!MDB2::isError($this->db[$dbname])){
-			
-			for($i = 0; $i < count($key); $i++){
-				
-				for($j = 0; $j < count($key[$i]); $j++){
-					
-					if(!empty($key[$i][$j])){
-						if(empty($uniqe_check[$where[$j]][$key[$i][$j]])){
-							//$where_array[] = str_replace("@KEY", '?', $where[$j]);
-							$where_array[] = '?';
-							$data_set[] = $key[$i][$j];
-							$uniqe_check[$where[$j]][$key[$i][$j]] = 1;
-						}
-						
-						$wherein = $where[$j];
-					}
-					
-				}
-			}
-			
-			$data_set_freq = array();
-			
-			if(!empty($where_array)){
-				
-				$where_num_freq = count($where) * FREQ_SQL_OR;
-				
-				$where_sql = array();
-				
-				for($freq = 0; $freq < count($where_array) / $where_num_freq; $freq++){
-					
-					$freq_cnt = 0;
-					
-					for($freq_s = $freq * $where_num_freq ; $freq_s < ($freq * $where_num_freq) + $where_num_freq; $freq_s++){
-						
-						if(!empty($where_array[$freq_s])){
-							$where_sql[$freq] .= $where_array[$freq_s];
-							$data_set_freq[$freq][$freq_cnt] = $data_set[$freq_s];
-							
-							$where_sql[$freq] .= ",";
-							
-							
-							if($freq_s == ((($freq * $where_num_freq) + $where_num_freq) - 1)){
-								$where_sql[$freq] = preg_replace("/,([\s]*)$/", '' , $where_sql[$freq]);
-							} else if((count($where_array) - 1) == $freq_s){
-								$where_sql[$freq] = preg_replace("/,([\s]*)$/", '' , $where_sql[$freq]);
-							}
-							
-						}
-						$freq_cnt++;
-					}
-					
-				}
-				
-			} else {
-				$sql = "";
-			}
-			
-			for($i = 0; $i < count($where_sql); $i++){
-				if(count($where_sql) == 1){
-					$where_sql[$i] = str_replace("@KEY", $where_sql[$i], $wherein);
-					$stmt['last'] = str_replace("@WHERE", $where_sql[$i] , $sql);
-				} else if(($i != count($where_sql) - 1) && empty($stmt['reg'])){
-					$where_sql[$i] = str_replace("@KEY", $where_sql[$i], $wherein);
-					$stmt['reg'] = str_replace("@WHERE", $where_sql[$i] , $sql);
-				} else if($i == count($where_sql) - 1){
-					$where_sql[$i] = str_replace("@KEY", $where_sql[$i], $wherein);
-					$stmt['last'] = str_replace("@WHERE", $where_sql[$i] , $sql);
-				}
-			}
-			
-			$sql_set['cnt'] = count($where_sql);
-			$sql_set['sql'] = $stmt;
-			$sql_set['data'] = $data_set_freq;
-			
-			return $sql_set;
-		} else {
-			return false;
-		}
-	}
-	
-	function disconnect(){
-		
-		foreach($this->db as $key => $value){
-			if(!PEAR::isError($this->db[$key])){
-				$this->db[$key]->disconnect();
-			}
-		}
-	}
-	
-	function getErrorFlag(){
-		return $this->connect_error;
-	}
+                if($this->error_flag == false){
+                    while($row = $stmt->fetch(PDO::FETCH_ASSOC)){
+
+                        $keyword = "";
+
+                        for($j = 0; $j < count($key); $j++){
+                            $keyword .= $row[$key[$j]];
+                            if($j != count($key) - 1){
+                                $keyword .= "~";
+                            }
+                        }
+                        if(!isset($res_array[$keyword][0])){
+                            $res_array[$keyword][0] = $row;
+                        }else{
+                            $res_array[$keyword][count($res_array[$keyword])] = $row;
+                        }
+                    }
+
+                } else {
+                    return true;
+                }
+            }
+
+            return $res_array;
+
+        } else {
+            return $res_array;
+        }
+
+    }
+
+    /**
+     *	SQLã®@KEYã‚’è¦ç´ ã¨å…¥ã‚Œæ›¿ãˆã‚‹
+     *	@param		$sql		SQLæ–‡
+     *	@param		$key[$i]	å…¥ã‚Œæ›¿ãˆã‚‹è¦ç´ 
+     *	@return		SQLæ–‡
+     */
+    function keyPushSql($sql, $key){
+
+        for($i = 0; $i < count($key); $i++){
+
+            $sql = str_replace("@KEY" . $i, $key[$i], $sql);
+
+        }
+
+        return $sql;
+    }
+
+    /**
+     *	SQLã®@WHEREã‚’è¦ç´ ã‚’whereå¥ã®å…¥ã£ãŸé…åˆ—ã¨$keyã®è¦ç´ ã§å¤‰æ›ã™ã‚‹
+     *	(å‡ºæ¥ä¸ŠãŒã£ãŸwhereå¥ã‚’orã§ã¤ãªã„ã§ã„ããªãŒã‚‰ä½œã‚‹)
+     *	@param		$sql			SQLæ–‡
+     *	@param		$key[$i][$j]	è¦ç´ ç¾¤
+     *	@param		$where[$i]		Whereå¥ç¾¤
+     *	@return		SQLæ–‡
+     */
+    function keyPushSqlOr($sql, $key, $where, $dbname){
+
+        $where_sql = "";
+        $uniqe_check = array();
+        $data_set = array();
+        $wherein = '';
+
+        if(!empty($this->db[$dbname])){
+
+            for($i = 0; $i < count($key); $i++){
+
+                for($j = 0; $j < count($key[$i]); $j++){
+
+                    if(!empty($key[$i][$j])){
+                        if(empty($uniqe_check[$where[$j]][$key[$i][$j]])){
+                            //$where_array[] = str_replace("@KEY", '?', $where[$j]);
+                            $where_array[] = '?';
+                            $data_set[] = $key[$i][$j];
+                            $uniqe_check[$where[$j]][$key[$i][$j]] = 1;
+                        }
+
+                        $wherein = $where[$j];
+                    }
+
+                }
+            }
+
+            $data_set_freq = array();
+
+            if(!empty($where_array)){
+
+                $where_num_freq = count($where) * FREQ_SQL_OR;
+
+                $where_sql = array();
+
+                for($freq = 0; $freq < count($where_array) / $where_num_freq; $freq++){
+
+                    $freq_cnt = 0;
+
+                    for($freq_s = $freq * $where_num_freq ; $freq_s < ($freq * $where_num_freq) + $where_num_freq; $freq_s++){
+
+                        if(!empty($where_array[$freq_s])){
+                            $where_sql[$freq] .= $where_array[$freq_s];
+                            $data_set_freq[$freq][$freq_cnt] = $data_set[$freq_s];
+
+                            $where_sql[$freq] .= ",";
+
+
+                            if($freq_s == ((($freq * $where_num_freq) + $where_num_freq) - 1)){
+                                $where_sql[$freq] = preg_replace("/,([\s]*)$/", '' , $where_sql[$freq]);
+                            } else if((count($where_array) - 1) == $freq_s){
+                                $where_sql[$freq] = preg_replace("/,([\s]*)$/", '' , $where_sql[$freq]);
+                            }
+
+                        }
+                        $freq_cnt++;
+                    }
+
+                }
+
+            } else {
+                $sql = "";
+            }
+
+            for($i = 0; $i < count($where_sql); $i++){
+                if(count($where_sql) == 1){
+                    $where_sql[$i] = str_replace("@KEY", $where_sql[$i], $wherein);
+                    $stmt['last'] = str_replace("@WHERE", $where_sql[$i] , $sql);
+                } else if(($i != count($where_sql) - 1) && empty($stmt['reg'])){
+                    $where_sql[$i] = str_replace("@KEY", $where_sql[$i], $wherein);
+                    $stmt['reg'] = str_replace("@WHERE", $where_sql[$i] , $sql);
+                } else if($i == count($where_sql) - 1){
+                    $where_sql[$i] = str_replace("@KEY", $where_sql[$i], $wherein);
+                    $stmt['last'] = str_replace("@WHERE", $where_sql[$i] , $sql);
+                }
+            }
+
+            $sql_set['cnt'] = count($where_sql);
+            $sql_set['sql'] = $stmt;
+            $sql_set['data'] = $data_set_freq;
+
+            return $sql_set;
+        } else {
+            return false;
+        }
+    }
+
+    function disconnect(){
+
+        foreach($this->db as $key => $value){
+            if(!empty($this->db[$key])){
+                $this->db[$key] = null;
+            }
+        }
+    }
+
+    function getErrorFlag(){
+        return $this->connect_error;
+    }
 
 }
 
