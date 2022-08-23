@@ -35,6 +35,7 @@ class DbConnection{
                     $value['DSN']['password'],
                     array(
                         PDO::MYSQL_ATTR_INIT_COMMAND => "SET NAMES utf8",
+                        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
                         PDO::ATTR_CASE => PDO::CASE_UPPER
                     )
                 );
@@ -84,7 +85,7 @@ class DbConnection{
                 } catch(PDOException $e) {
                     $this->error_flag = true;
                     if(!is_null($sql['data'][$i])){
-                        fputs(STDERR,"DB QUERY ERROR :" . $e->getMessage() . "\n");
+                        fputs(STDERR,"DB QUERY ERROR 1 :" . $e->getMessage() . "\n");
                         return false;
                     }
                 }
@@ -212,7 +213,7 @@ class DbConnection{
                 } catch(PDOException $e) {
                     $this->error_flag = true;
                     if(!is_null($sql['data'][$i])){
-                        fputs(STDERR,"DB QUERY ERROR : " . $e->getMessage() . "\n");
+                        fputs(STDERR,"DB QUERY ERROR 2 : " . $e->getMessage() . "\n");
                         return false;
                     }
                 }
