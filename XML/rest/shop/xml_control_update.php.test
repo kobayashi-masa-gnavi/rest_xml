@@ -100,7 +100,7 @@ if(!is_array($xml_control) && $cmlf == 0){
 			$row = $stmt->fetch(PDO::FETCH_ASSOC);
 			if($row['count'] > 0){
 			
-				$sql[$key] = "UPDATest-myrestdb001s0E xml_update_part_rest SET ";
+				$sql[$key] = "UPDATE xml_update_part_rest SET ";
 				foreach($value as $key_2 => $value_2){
 					if($value_2 == 1){
 						$sql[$key] .= $key_2 . " = '" . date("Y-m-d H:i:s") . "',";
