@@ -1,7 +1,7 @@
 <?php
 
 /**
- *	oræ–‡ ç´°åˆ†åŒ–æ•°
+ *	orÊ¸ ºÙÊ¬²½¿ô
  *
  */
 
@@ -9,16 +9,13 @@ define('FREQ_SQL_OR', 30);
 
 
 /**
- *	DBã‚¢ã‚¯ã‚»ã‚¹æ™‚ã®ãƒ¦ãƒ¼ã‚¶ãƒ¼è¨­å®š
+ *	DB¥¢¥¯¥»¥¹»þ¤Î¥æ¡¼¥¶¡¼ÀßÄê
  *
  */
-$dsn = array(
-    "phptype"  => "mysql",
-    "username" => "rest_search_rw",
-    "password" => "2uzeai8be",
-    "hostspec" => "***"
-);
-$DSN['RESTDB']['DSN'] = $dsn;
-$DSN['RESTDB']['exterr'] = 1;
+$DSN['ORACLE']['DSN'] = 'oci8://restaurant_batch:' . rawurlencode('M^TEPlb%') . '@batch';
+$DSN['ORACLE']['exterr'] = 1;
+
+$DSN['POSTGRE']['DSN'] = 'oci8://premium_batch:' . rawurlencode('A4CVTN-J') . '@batch';
+$DSN['POSTGRE']['exterr'] = 1;
 
 ?>
