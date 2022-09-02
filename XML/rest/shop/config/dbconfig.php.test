@@ -14,7 +14,7 @@ define('FREQ_SQL_OR', 30);
 $dsn = array(
     "phptype"  => "mysql",
     "username" => "rest_search_rw",
-    "password" => "2uzeai8be",
+    "password" => "x9eaubvb7",
     "hostspec" => "***"
 );
 $DSN['RESTDB']['DSN'] = $dsn;
