@@ -4,7 +4,7 @@ use DBI;
 
 my $RESTDB_RW_TEST = '***';
 my $PREMIUM_REAL = 'rdb';
-my $XML_CTRL_TEST = 'test-myrestdb001s01';
+my $XML_CTRL_TEST = 'test-db7';
 my $XML_CTRL = 'bdb02';
 my $REL_BUSINESS = 'fdb02a';
 
@@ -13,13 +13,13 @@ my %DB = (
       host => $RESTDB_RW_TEST,
       dbname => 'common',
       user => 'rest_search_rw',
-      passwd => '2uzeai8be',
+      passwd => 'x9eaubvb7',
       dbd => 'mysql',
   },
   xml_ctrl_test => {
       host => $XML_CTRL_TEST,
       dbname => 'xml_control',
-      user => 'rs', passwd => 'AGUayo1h',
+      user => 'rs', passwd => 'NE-7YUSY',
       dbd => 'mysql',
   },
   xml_ctrl => {
