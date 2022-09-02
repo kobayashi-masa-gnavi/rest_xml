@@ -2,19 +2,19 @@ package db;
 
 use DBI;
 
-my $ORACLE_TEST  = 'gnavi';
-my $ORACLE  = 'gnavidb.gnavi.co.jp';
+my $RESTDB_RW_TEST  = '***';
 my $PREMIUM_REAL = 'rdb';
 my $XML_CTRL_TEST = 'test-db7';
 my $XML_CTRL = 'bdb02';
 my $REL_BUSINESS = 'fdb02a';
 
 my %DB = (
-  ora => {
-      dbname => 'batch',
-      user => 'restaurant_batch',
-      passwd => 'M^TEPlb%',
-      dbd => 'Oracle',
+  restdb => {
+      host => $RESTDB_RW_TEST,
+      dbname => 'common',
+      user => 'rest_search_rw',
+      passwd => '2uzeai8be',
+      dbd => 'mysql',
   },
   xml_ctrl_test => {
       host => $XML_CTRL_TEST,
@@ -42,26 +42,19 @@ sub open {
     my $passwd = $DB{$id}->{passwd} ? $DB{$id}->{passwd} : '';
     my $dbh = "";
     
-    if($dbd ne 'Oracle'){
-	    $dbh = DBI->connect("dbi:$dbd:dbname=$dbname;host=$host;port=$port",
-				   $user, $passwd);
-	}else{
-		$dbh = DBI->connect("dbi:Oracle:$DB{$id}->{dbname}","$user","$passwd");
-	}
+   $dbh = DBI->connect("dbi:$dbd:dbname=$dbname;host=$host;port=$port", $user, $passwd);
+
     if ($dbd eq 'Pg') {
-		# エラーは即死。AutoCommitを操作しつつevalを使うべし。
-		$dbh->{RaiseError} = 1;
-		$dbh->{PrintError} = 0;
-#		$dbh->{pg_enable_utf8} = 1;
+        # エラーは即死。AutoCommitを操作しつつevalを使うべし。
+        $dbh->{RaiseError} = 1;
+        $dbh->{PrintError} = 0;
+#		    $dbh->{pg_enable_utf8} = 1;
     } elsif ($dbd eq 'mysql') {
-    	if($dbh){
-			$dbh->{RaiseError} = 1;
-			$dbh->{PrintError} = 0;
-			$dbh->do("set names utf8");
-		}
-    } elsif ($dbh eq 'Oracle') {
-    	$dbh->{RaiseError} = 1;
-		$dbh->{PrintError} = 0;
+        if($dbh){
+          $dbh->{RaiseError} = 1;
+          $dbh->{PrintError} = 0;
+          $dbh->do("set names utf8");
+		    }
     }
     $dbh;
 }
