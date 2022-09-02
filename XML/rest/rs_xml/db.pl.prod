@@ -45,16 +45,16 @@ sub open {
    $dbh = DBI->connect("dbi:$dbd:dbname=$dbname;host=$host;port=$port", $user, $passwd);
 
     if ($dbd eq 'Pg') {
-        # エラーは即死。AutoCommitを操作しつつevalを使うべし。
-        $dbh->{RaiseError} = 1;
-        $dbh->{PrintError} = 0;
-#		    $dbh->{pg_enable_utf8} = 1;
+		# エラーは即死。AutoCommitを操作しつつevalを使うべし。
+		$dbh->{RaiseError} = 1;
+		$dbh->{PrintError} = 0;
+#		$dbh->{pg_enable_utf8} = 1;
     } elsif ($dbd eq 'mysql') {
-        if($dbh){
-          $dbh->{RaiseError} = 1;
-          $dbh->{PrintError} = 0;
-          $dbh->do("set names utf8");
-		    }
+    	if($dbh){
+			$dbh->{RaiseError} = 1;
+			$dbh->{PrintError} = 0;
+			$dbh->do("set names utf8");
+		}
     }
     $dbh;
 }
