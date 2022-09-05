@@ -3,6 +3,7 @@ package db;
 use DBI;
 
 my $RESTDB_RW_TEST  = '***';
+my $RESTDB_RW = '***';
 my $PREMIUM_REAL = 'rdb';
 my $XML_CTRL_TEST = 'test-db7';
 my $XML_CTRL = 'bdb02';
@@ -10,7 +11,7 @@ my $REL_BUSINESS = 'fdb02a';
 
 my %DB = (
   restdb => {
-      host => $RESTDB_RW_TEST,
+      host => $RESTDB_RW,
       dbname => 'common',
       user => 'rest_search_rw',
       passwd => '2uzeai8be',
