@@ -17,7 +17,7 @@ set_include_path(XML_PHP_BASE_DIR . '/database');
 require_once( XML_PHP_BASE_DIR . "/config/constconfig.php");
 $cmlf = 0;
 
-//ˆø”“™‚ğæ“¾‚µ$xml_control‚É“ü‚ê‚é
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½æ“¾ï¿½ï¿½$xml_controlï¿½É“ï¿½ï¿½ï¿½ï¿½
 if(empty($xml_control)){
 	while(($line = fgets(STDIN))){
 		
@@ -26,7 +26,7 @@ if(empty($xml_control)){
 			
 			$request = explode(',', $line);
 			
-			//20070221C³“_
+			//20070221ï¿½Cï¿½ï¿½ï¿½_
 			if($request[1] == '0' && $request[2] == '0' && $request[3] == '0' && $request[4] == '0' && $request[5] == '0' && $request[6] == '0' && $request[7] == '0' && $request[8] == 0 && $request[9] == 0 && $request[10] == 0 && $request[11] == 0 && $request[12] == 0 && $request[13] == 0){
 				
 				echo "commit:" . $request[0] . "\n";
@@ -52,9 +52,9 @@ if(empty($xml_control)){
 	}
 }
 
-//‚c‚aƒRƒlƒNƒVƒ‡ƒ“‚ğŒq‚°‚é
+//ï¿½cï¿½aï¿½Rï¿½lï¿½Nï¿½Vï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½qï¿½ï¿½ï¿½ï¿½
 $params = array(
-    'dsn'     => 'mysql:host=host=test-db7;dbname=xml_control',
+    'dsn'     => 'mysql:host=test-db7;dbname=xml_control',
     'user'    => 'rs',
     'password'=> 'NE-7YUSY',
     'options' => array(),
@@ -79,15 +79,11 @@ unset($sql_search);
 $commit_date = "";
 
 if(!is_array($xml_control) && $cmlf == 0){
-    // TODO ƒfƒoƒbƒOƒRƒƒ“ƒg‚Ìíœ
-    fputs(STDERR, "cmlf = " . $cmlf . "\n");
-    fputs(STDERR, "xml_control = " . $xml_control . "\n");
-    fputs(STDERR, "count(xml_control) = " . count($xml_control) . "\n");
 	//nothing
 	fputs(STDERR,"NO SYSTEM ARGC VALUE\n");
 } else {
 
-//$xml_control‚Ì’†g‚ğg—p‚µA‚f”Ô‚¸‚Â‚r‚p‚k‚ğì¬‚µ‚Ä‚¢‚­
+//$xml_controlï¿½Ì’ï¿½ï¿½gï¿½ï¿½ï¿½gï¿½pï¿½ï¿½ï¿½Aï¿½fï¿½Ô‚ï¿½ï¿½Â‚rï¿½pï¿½kï¿½ï¿½ï¿½ì¬ï¿½ï¿½ï¿½Ä‚ï¿½ï¿½ï¿½
 	if(!empty($xml_control)){
 		foreach($xml_control as $key => $value){
 			
@@ -161,7 +157,7 @@ if(!is_array($xml_control) && $cmlf == 0){
 
 
 
-//‚r‚p‚k•¶‚ğquery‚Åg—p‚µƒGƒ‰[ˆ—‚ğŠš‚Ü‚·
+//ï¿½rï¿½pï¿½kï¿½ï¿½ï¿½ï¿½queryï¿½Ågï¿½pï¿½ï¿½ï¿½Gï¿½ï¿½ï¿½[ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ü‚ï¿½
 	if(!empty($sql)){
 		foreach($sql as $key => $value){
 			
@@ -180,7 +176,7 @@ if(!is_array($xml_control) && $cmlf == 0){
 
 			
 			if($err){
-				//ƒGƒ‰[ˆ—
+				//ï¿½Gï¿½ï¿½ï¿½[ï¿½ï¿½ï¿½ï¿½
 				$db->rollBack();
 				fputs(STDERR,"XML_CONTROL COMMIT ERROR ID : " . $key . "\n");
 				//echo "Error    !! ID : " . $key . "\n";
@@ -202,7 +198,7 @@ if(!is_array($xml_control) && $cmlf == 0){
 				    $db->rollBack();
 					
 				} else {
-					//ƒRƒ~ƒbƒg
+					//ï¿½Rï¿½~ï¿½bï¿½g
 					$db->commit();
 					$commit_date .= "commit:" . $key . "\n";
 					
