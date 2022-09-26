@@ -16,4 +16,6 @@ SELECT
  JOIN common.aggregation a ON s.WID = a.WID
  LEFT JOIN common.word p ON a.AID = p.WID
  WHERE (@WHERE) and (SUBSTR(a.AID,  1,  5) = 'RSKWD') and (s.STATE = 'A') and ((s.WID LIKE 'CTG%' AND s.PRIORITY IN ('1','2')) OR (s.WID LIKE 'EDB%' AND s.PRIORITY IN ('1','2','3')) OR (s.WID NOT LIKE 'CTG%' AND s.WID NOT LIKE 'EDB%' ))
- ORDER BY s.PRIORITY
+ORDER BY 
+PRIORITY IS NULL,
+PRIORITY
