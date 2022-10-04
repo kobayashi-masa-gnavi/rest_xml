@@ -89,7 +89,7 @@ sub getTime{
 	my $buf_date = "";
 
 	# 前回更新時間を取得(夜間の基幹から書き込むタイミングで変化検出できない可能性があるので2分マイナス。)
-	my $st = $con->prepare("select to_char(updatedate,'yyyy-mm-dd hh24:mi:ss') from common.word where wid = 'SYS007'");
+	my $st = $con->prepare("select date_format(updatedate,'%Y-%m-%d %T') from common.word where wid = 'SYS007'");
 	if ($st->execute) {
 		if (my ($m) = $st->fetchrow_array) {
 			$date1 = $m if $m;
@@ -153,8 +153,8 @@ sub checkShop{
 		from 
 			restaurant.shop
 		where 
-			updatedate > to_date(?,'yyyy-mm-dd hh24:mi:ss')
-			and updatedate <= to_date(?,'yyyy-mm-dd hh24:mi:ss')
+			updatedate > date_format(?,'%Y-%m-%d %T')
+			and updatedate <= date_format(?,'%Y-%m-%d %T')
 		});
 		
 	$st->bind_param(1, $date1);
@@ -204,8 +204,8 @@ sub checkShop_tmp{
 		from 
 			restaurant.shop_tmp 
 		where 
-			updatedate > to_date(?,'yyyy-mm-dd hh24:mi:ss')
-			and updatedate <= to_date(?,'yyyy-mm-dd hh24:mi:ss')
+			updatedate > date_format(?,'%Y-%m-%d %T')
+			and updatedate <= date_format(?,'%Y-%m-%d %T')
 		});
 		
 	$st->bind_param(1, $date1);

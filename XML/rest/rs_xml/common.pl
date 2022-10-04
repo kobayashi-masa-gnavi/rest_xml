@@ -12,25 +12,33 @@ sub getNonMemberList{
     my $returnVal;
 
     my $sql = "
-           /* エントリー掲出中 */
+          /* エントリー掲出中 */
            SELECT
              DISTINCT ID AS SID
            FROM
              RESTAURANT.SHOP
-           INTERSECT
-             SELECT SID FROM COMMON.SHOP_WORD WHERE WID ='CLT006' AND STATE = 'A'
-           INTERSECT
-             SELECT SID FROM COMMON.SHOP_WORD WHERE WID ='PRO00101' AND STATE = 'A'
-           MINUS
-             SELECT SID FROM COMMON.SHOP_WORD WHERE WID ='PRO00201' AND STATE = 'A'
-           MINUS
+           WHERE EXISTS (
+            SELECT SID FROM COMMON.SHOP_WORD WHERE WID ='CLT006' AND STATE = 'A'
+           )
+           AND EXISTS (
+            SELECT SID FROM COMMON.SHOP_WORD WHERE WID ='PRO00101' AND STATE = 'A'
+           )
+           AND NOT EXISTS(
+            SELECT SID FROM COMMON.SHOP_WORD WHERE WID ='PRO00201' AND STATE = 'A'
+           )
+           AND NOT EXISTS(
              SELECT SID FROM COMMON.SHOP_WORD WHERE WID ='CLT00501' AND STATE = 'A'
-           MINUS
-             SELECT SID FROM COMMON.SHOP_WORD WHERE WID ='CLT00701' AND STATE = 'A'
-           MINUS
+           )
+           AND NOT EXISTS(
+             SELECT SID FROM COMMON.SHOP_WORD WHERE WID ='CLT00701' AND 
+             STATE = 'A'
+           )
+           AND NOT EXISTS(
              SELECT SID FROM COMMON.SHOP_WORD WHERE WID ='CLT01901' AND STATE = 'A'
-           MINUS
+           )
+           AND NOT EXISTS(
              SELECT SID FROM COMMON.SHOP_WORD WHERE WID ='CLT011' AND STATE = 'A'
+           )
            /* エントリー非掲出、加盟店非掲出の店舗はGBASEよりエントリーかを判定 */
            UNION
              SELECT
@@ -44,49 +52,64 @@ sub getNonMemberList{
                           ID
                          FROM
                           RESTAURANT.SHOP
-                         MINUS
+                         WHERE NOT EXISTS
                          /* エントリー掲出中 */
                          (
                                  SELECT
                                    DISTINCT ID AS SID
                                  FROM
                                    RESTAURANT.SHOP
-                                 INTERSECT
+                                 WHERE EXISTS (
                                    SELECT SID FROM COMMON.SHOP_WORD WHERE WID ='CLT006' AND STATE = 'A'
-                                 INTERSECT
+                                 )
+                                 AND EXISTS (
                                    SELECT SID FROM COMMON.SHOP_WORD WHERE WID ='PRO00101' AND STATE = 'A'
-                                 MINUS
+                                 )
+                                 AND NOT EXISTS(
                                    SELECT SID FROM COMMON.SHOP_WORD WHERE WID ='PRO00201' AND STATE = 'A'
-                                 MINUS
+                                 )
+                                 AND NOT EXISTS(
                                    SELECT SID FROM COMMON.SHOP_WORD WHERE WID ='CLT00501' AND STATE = 'A'
-                                 MINUS
+                                 )
+                                 AND NOT EXISTS(
                                    SELECT SID FROM COMMON.SHOP_WORD WHERE WID ='CLT00701' AND STATE = 'A'
-                                 MINUS
+                                 )
+                                AND NOT EXISTS(
                                    SELECT SID FROM COMMON.SHOP_WORD WHERE WID ='CLT01901' AND STATE = 'A'
-                                 MINUS
+                                 )
+                                 AND NOT EXISTS(
                                    SELECT SID FROM COMMON.SHOP_WORD WHERE WID ='CLT011' AND STATE = 'A'
+                                 )
                          )
-                         MINUS
+                         AND NOT EXISTS(
                          /* 加盟店掲出中 */
                          (
                                  SELECT
                                    DISTINCT ID AS SID
                                  FROM
                                    RESTAURANT.SHOP
-                                 INTERSECT
+                                 WHERE EXISTS (
                                    SELECT SID FROM COMMON.SHOP_WORD WHERE WID ='CLT006' AND STATE = 'A'
-                                 INTERSECT
+                                 )
+                                 AND EXISTS (
                                    SELECT SID FROM COMMON.SHOP_WORD WHERE WID ='PRO00102' AND STATE = 'A'
-                                 MINUS
+                                 )
+                                 AND NOT EXISTS(
                                    SELECT SID FROM COMMON.SHOP_WORD WHERE WID ='PRO00202' AND STATE = 'A'
-                                 MINUS
+                                 )
+                                 AND NOT EXISTS(
                                    SELECT SID FROM COMMON.SHOP_WORD WHERE WID ='CLT005' AND STATE = 'A'
-                                 MINUS
+                                 )
+                                 AND NOT EXISTS(
                                    SELECT SID FROM COMMON.SHOP_WORD WHERE WID ='CLT007' AND STATE = 'A'
-                                 MINUS
+                                 )
+                                 AND NOT EXISTS(
                                    SELECT SID FROM COMMON.SHOP_WORD WHERE WID ='CLT019' AND STATE = 'A'
-                                 MINUS
+                                 )
+                                 AND NOT EXISTS(
                                    SELECT SID FROM COMMON.SHOP_WORD WHERE WID ='CLT011' AND STATE = 'A'
+                                 )
+                         )
                          )
                          )
                ";
