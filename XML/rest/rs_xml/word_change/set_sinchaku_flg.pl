@@ -177,7 +177,7 @@ sub getLastDate{
 	$st = $con->prepare(qq{
 		
 		select 
-			str_to_date(updatedate,'%Y-%m-%d %T') as updatedate 
+			date_format(updatedate,'%Y-%m-%d %T') as updatedate 
 		from 
 			common.word 
 		where 

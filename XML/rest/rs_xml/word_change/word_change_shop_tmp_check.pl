@@ -89,7 +89,7 @@ sub getTime{
 	my $buf_date = "";
 
 	# 前回更新時間を取得(夜間の基幹から書き込むタイミングで変化検出できない可能性があるので2分マイナス。)
-	my $st = $con->prepare("select str_to_date(updatedate,'%Y-%m-%d %T') from common.word where wid = 'SYS007'");
+	my $st = $con->prepare("select date_format(updatedate,'%Y-%m-%d %T') from common.word where wid = 'SYS007'");
 	if ($st->execute) {
 		if (my ($m) = $st->fetchrow_array) {
 			$date1 = $m if $m;
