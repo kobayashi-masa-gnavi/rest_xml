@@ -26,7 +26,7 @@ require '/home/www/batch/bin/XML/rest/rs_xml/db.pl';
 # 0 以外が代入されると出力をバッファリングしなくなります。
 $| = 1;
 
-my $PNAME = "word_change_shop_tmp_morning";
+my $PNAME = "word_change_shop_tmp_early_morning";
 
 
 #######################
