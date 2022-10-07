@@ -687,7 +687,7 @@ sub updateWord{
 		eval {
 		
 			#updateなのでコメントアウト中(SYS004とかでこのプログラム用の前回更新日時を設定する必要あり)
-			my $st = $con->prepare(qq{update common.word set updatedate = date_format(?,'%Y-%m-%d %T') where wid = 'SYS017'});
+			my $st = $con->prepare(qq{update common.word set updatedate = str_to_date(?,'%Y-%m-%d %T') where wid = 'SYS017'});
 			#shop_wordの更新時間をupdateするSQLに変更する
 			$st->bind_param(1, $date2);
 			$st->execute;
