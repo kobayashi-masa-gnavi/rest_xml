@@ -153,8 +153,8 @@ sub checkShop{
 		from 
 			restaurant.shop
 		where 
-			updatedate > date_format(?,'%Y-%m-%d %T')
-			and updatedate <= date_format(?,'%Y-%m-%d %T')
+			updatedate > str_to_date(?,'%Y-%m-%d %T')
+			and updatedate <= str_to_date(?,'%Y-%m-%d %T')
 		});
 		
 	$st->bind_param(1, $date1);
@@ -204,8 +204,8 @@ sub checkShop_tmp{
 		from 
 			restaurant.shop_tmp 
 		where 
-			updatedate > date_format(?,'%Y-%m-%d %T')
-			and updatedate <= date_format(?,'%Y-%m-%d %T')
+			updatedate > str_to_date(?,'%Y-%m-%d %T')
+			and updatedate <= str_to_date(?,'%Y-%m-%d %T')
 		});
 		
 	$st->bind_param(1, $date1);

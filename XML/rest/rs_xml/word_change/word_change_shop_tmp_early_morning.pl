@@ -26,7 +26,7 @@ require '/home/www/batch/bin/XML/rest/rs_xml/db.pl';
 # 0 以外が代入されると出力をバッファリングしなくなります。
 $| = 1;
 
-my $PNAME = "word_change_shop_tmp_morning";
+my $PNAME = "word_change_shop_tmp_early_morning";
 
 
 #######################
@@ -126,8 +126,8 @@ sub checkShop_tmp{
 		from 
 			restaurant.shop_tmp
 		where 
-			updatedate >= date_format(?,'%Y-%m-%d %T')
-			and updatedate <= date_format(?,'%Y-%m-%d %T')
+			updatedate >= str_to_date(?,'%Y-%m-%d %T')
+			and updatedate <= str_to_date(?,'%Y-%m-%d %T')
 		});
 		
 	$st->bind_param(1, $date1);
