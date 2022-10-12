@@ -200,7 +200,7 @@ sub checkShopWord{
 						where
 							wid = 'CLT017'
 							)
-			and updatedate >= date_format(?, '%Y-%m-%d %T')
+			and updatedate >= str_to_date(?, '%Y-%m-%d %T')
 
 
 		});
@@ -275,7 +275,7 @@ sub checkShop{
 							wid = 'CLT006'
 							and state = 'A'
 							)
-			and updatedate >= date_format(?, '%Y-%m-%d %T')
+			and updatedate >= str_to_date(?, '%Y-%m-%d %T')
 
 		});
 		
@@ -341,7 +341,7 @@ sub checkShopInfo{
 							wid = 'CLT006'
 							and state = 'A'
 							)
-			and updatedate >= date_format(?, '%Y-%m-%d %T')
+			and updatedate >= str_to_date(?, '%Y-%m-%d %T')
 
 		});
 
@@ -397,11 +397,11 @@ sub checkCoupon{
 					from
 						restaurant.shop
 					where
-						(couponstart > date_format(?, '%Y-%m-%d %T')
-						and couponstart <= date_format(?, '%Y-%m-%d %T'))
+						(couponstart > str_to_date(?, '%Y-%m-%d %T')
+						and couponstart <= str_to_date(?, '%Y-%m-%d %T'))
 						or
-						(couponend > date_format(?, '%Y-%m-%d %T')
-						and couponend <= date_format(?, '%Y-%m-%d %T'))
+						(couponend > str_to_date(?, '%Y-%m-%d %T')
+						and couponend <= str_to_date(?, '%Y-%m-%d %T'))
 
 
 					});
@@ -468,9 +468,9 @@ sub checkMode{
 					from 
 						restaurant.shop_info
 					where
-						createdate > date_format(?, '%Y-%m-%d %T')
-						and createdate <= date_format(?, '%Y-%m-%d %T'))
-			and (deletedate > date_format(?, '%Y-%m-%d %T')
+						createdate > str_to_date(?, '%Y-%m-%d %T')
+						and createdate <= str_to_date(?, '%Y-%m-%d %T'))
+			and (deletedate > str_to_date(?, '%Y-%m-%d %T')
 				or deletedate is null)
 			
 	});
@@ -596,7 +596,7 @@ sub updateWord{
 		eval {
 		
 			#updateなのでコメントアウト中(SYS004とかでこのプログラム用の前回更新日時を設定する必要あり)
-			my $st = $con->prepare(qq{update common.word set updatedate = date_format(?,'%Y-%m-%d %T') where wid = 'SYS008'});
+			my $st = $con->prepare(qq{update common.word set updatedate = str_to_date(?,'%Y-%m-%d %T') where wid = 'SYS008'});
 			#shop_wordの更新時間をupdateするSQLに変更する
 			$st->bind_param(1, $date2);
 			$st->execute;
@@ -670,9 +670,9 @@ sub getXMLUpdateTarget{
 			restaurant.pr_banner
 		where
 			(pr_type = 0 or pr_type = 1)
-			and  (( start_date > date_format(?, '%Y-%m-%d %T') and start_date <= date_format(?, '%Y-%m-%d %T') )
-			or  ( end_date > date_format(?, '%Y-%m-%d %T') and end_date <= date_format(?, '%Y-%m-%d %T') )
-			or  ( updatedate >= date_format(?, '%Y-%m-%d %T') ))
+			and  (( start_date > str_to_date(?, '%Y-%m-%d %T') and start_date <= str_to_date(?, '%Y-%m-%d %T') )
+			or  ( end_date > str_to_date(?, '%Y-%m-%d %T') and end_date <= str_to_date(?, '%Y-%m-%d %T') )
+			or  ( updatedate >= str_to_date(?, '%Y-%m-%d %T') ))
 	});
 
 	# 前回更新日時							someya

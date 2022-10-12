@@ -86,7 +86,7 @@ sub getWordDate{
 		
 		select 
 			sid, 
-			to_char(updatedate,'yyyy-mm-dd hh24:mi:ss') as updatedate 
+			date_format(updatedate,'%Y-%m-%d %T') as updatedate 
 		from 
 			common.shop_word 
 		where 
@@ -177,7 +177,7 @@ sub getLastDate{
 	$st = $con->prepare(qq{
 		
 		select 
-			to_char(updatedate,'yyyy-mm-dd hh24:mi:ss') as updatedate 
+			date_format(updatedate,'%Y-%m-%d %T') as updatedate 
 		from 
 			common.word 
 		where 
@@ -215,7 +215,7 @@ sub setLastDate{
 		update 
 			common.word 
 		set 
-			updatedate = to_date(?,'yy-mm-dd hh24:mi:ss')
+			updatedate = str_to_date(?,'%Y-%m-%d %T')
 		where 
 			wid = 'SYS020' 
 	});
