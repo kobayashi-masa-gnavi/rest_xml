@@ -215,7 +215,7 @@ sub setLastDate{
 		update 
 			common.word 
 		set 
-			updatedate = to_date(?,'yy-mm-dd hh24:mi:ss')
+			updatedate = str_to_date(?,'yy-mm-dd hh24:mi:ss')
 		where 
 			wid = 'SYS020' 
 	});
