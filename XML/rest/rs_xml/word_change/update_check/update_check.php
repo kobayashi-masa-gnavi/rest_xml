@@ -66,7 +66,7 @@ if (MDB2::isError($db)) {
     exit;
 }
 $db->setOption('portability', MDB2_PORTABILITY_ALL ^ MDB2_PORTABILITY_FIX_CASE);
-$db->query("set names utf-8");
+$db->query("set names utf8");
 
 
 //現在時刻
