@@ -4,16 +4,6 @@ PATH=/usr/local/bin:/bin:/usr/bin
 LANG=ja_JP.UTF-8
 
 export PATH LANG
-export ORACLE_BASE=/usr/local/oracle/
-export ORACLE_HOME=/usr/local/oracle/
-export NLS_LANG=Japanese_Japan.UTF8
-export ORACLE_SID=t_batch
-
-#export PATH LANG
-#export ORACLE_BASE=/usr/local/oracle/instantclient10_1
-#export ORACLE_HOME=/usr/local/oracle/instantclient10_1
-#export NLS_LANG=Japanese_Japan.UTF8
-#export ORACLE_SID=GNAVIDB.GNAVI.CO.JP
 
 host=`/bin/hostname`
 pname=update_check.sh

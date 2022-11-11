@@ -55,38 +55,38 @@ sub main{
 
 	print STDERR "$PNAME: start\n";
 	
-	my $ora = db::open('ora');
+	my $restdb = db::open('restdb');
 	
-	my $date = &getTime($ora);
+	my $date = &getTime($restdb);
 
 	my %shop = ();
 	my %shopOrder = ();
 	my %shopResult = ();
 	my $n = 0;
 	# 各テーブルのデータ変更をチェック
-	%shop = &checkShopWord($ora, $date);
-	%shop = &checkShop($ora, $date, %shop);
-	%shop = &checkShopInfo($ora, $date, %shop);
-	#%shop = &checkCoupon($ora, $date, %shop); #旧クーポン検出廃止 20150616
-	%shop = &checkMode($ora, $date, %shop);
+	%shop = &checkShopWord($restdb, $date);
+	%shop = &checkShop($restdb, $date, %shop);
+	%shop = &checkShopInfo($restdb, $date, %shop);
+	#%shop = &checkCoupon($restdb, $date, %shop); #旧クーポン検出廃止 20150616
+	%shop = &checkMode($restdb, $date, %shop);
 
 #-----upperprの処理を追加<始>------
 
-	%shop = &getXMLUpdateTarget($ora, $date, %shop);
+	%shop = &getXMLUpdateTarget($restdb, $date, %shop);
 
 #	&outputTarget(%shop);
 
 #------upperprの処理を追加<終>-----
 
 
-	$n = &outputWord($ora, $date, %shop);
+	$n = &outputWord($restdb, $date, %shop);
 	
 	# 更新時間の更新
-	&updateWord($ora, $date, $n);
+	&updateWord($restdb, $date, $n);
 	
 
 #	$premium_real->disconnect;						someya
-	$ora->disconnect;
+	$restdb->disconnect;
 	print STDERR "$PNAME: end (total $n shops)\n";
 
 }
@@ -113,10 +113,9 @@ sub getTime{
 	my $buf_date = "";
 
 	# 前回更新時間を取得(夜間の基幹から書き込むタイミングで変化検出できない可能性があるので2分マイナス。)
-	my $st = $con->prepare("select to_char(updatedate - 1/1440,'yyyy-mm-dd hh24:mi:ss') from common.word where wid = 'SYS008'");
+	my $st = $con->prepare("select date_format(updatedate - 1/1440,'%Y-%m-%d %T') from common.word where wid = 'SYS008'");
 	if ($st->execute) {
 		if (my ($m) = $st->fetchrow_array) {
-			# ORACLEのtimestamp型をyyyy-mm-dd hh24:mi:ssに整形
 			$date1 = $m if $m;
 			
 		}
@@ -189,21 +188,21 @@ sub checkShopWord{
 
 	# DBが前回更新日以降に更新されたもの
 	my $st = $con->prepare(qq{
-		select 
-			sid 
-		from 
-			common.shop_word 
-		where 
-			sid in (select 
-							sid 
-						from 
-							common.shop_word 
-						where 
+		select
+			sid
+		from
+			common.shop_word
+		where
+			sid in (select
+							sid
+						from
+							common.shop_word
+						where
 							wid = 'CLT017'
 							)
-			and updatedate >= to_date(?,'yyyy-mm-dd hh24:mi:ss')
-			
-		
+			and updatedate >= str_to_date(?, '%Y-%m-%d %T')
+
+
 		});
 	
 	$st->bind_param(1, $date1);
@@ -233,8 +232,8 @@ sub checkShopWord{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.common.shop_word ($n shops)\n";
-	
+	print STDERR "$PNAME: restdb.common.shop_word ($n shops)\n";
+
 	return %shop;
 }
 
@@ -276,8 +275,8 @@ sub checkShop{
 							wid = 'CLT006'
 							and state = 'A'
 							)
-			and updatedate >= to_date(?,'yyyy-mm-dd hh24:mi:ss')
-			
+			and updatedate >= str_to_date(?, '%Y-%m-%d %T')
+
 		});
 		
 	$st->bind_param(1, $date1);
@@ -298,8 +297,8 @@ sub checkShop{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.shop ($n shops)\n";
-	
+	print STDERR "$PNAME: restdb.restaurant.shop ($n shops)\n";
+
 	return %shop;
 }
 
@@ -342,8 +341,8 @@ sub checkShopInfo{
 							wid = 'CLT006'
 							and state = 'A'
 							)
-			and updatedate >= to_date(?,'yyyy-mm-dd hh24:mi:ss')
-			
+			and updatedate >= str_to_date(?, '%Y-%m-%d %T')
+
 		});
 
 	$st->bind_param(1, $date1);
@@ -364,8 +363,8 @@ sub checkShopInfo{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.shop_info ($n shops)\n";
-	
+	print STDERR "$PNAME: restdb.restaurant.shop_info ($n shops)\n";
+
 	return %shop;
 }
 
@@ -393,18 +392,18 @@ sub checkCoupon{
 	my $date2 = $date->{date2};
 	
 	my $st = $con->prepare(qq{
-					select 
-						id 
-					from 
-						restaurant.shop 
-					where 
-						(couponstart > to_date(?,'yyyy-mm-dd hh24:mi:ss')
-						and couponstart <= to_date(?,'yyyy-mm-dd hh24:mi:ss'))
+					select
+						id
+					from
+						restaurant.shop
+					where
+						(couponstart > str_to_date(?, '%Y-%m-%d %T')
+						and couponstart <= str_to_date(?, '%Y-%m-%d %T'))
 						or
-						(couponend > to_date(?,'yyyy-mm-dd hh24:mi:ss')
-						and couponend <= to_date(?,'yyyy-mm-dd hh24:mi:ss'))
-						
-						
+						(couponend > str_to_date(?, '%Y-%m-%d %T')
+						and couponend <= str_to_date(?, '%Y-%m-%d %T'))
+
+
 					});
 
 
@@ -426,8 +425,8 @@ sub checkCoupon{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.shop coupon ($n shops)\n";
-	
+	print STDERR "$PNAME: restdb.restaurant.shop coupon ($n shops)\n";
+
 	return %shop;
 }
 
@@ -469,9 +468,9 @@ sub checkMode{
 					from 
 						restaurant.shop_info
 					where
-						createdate > to_date(?,'yyyy-mm-dd hh24:mi:ss')
-						and createdate <= to_date(?,'yyyy-mm-dd hh24:mi:ss'))
-			and (deletedate > to_date(?,'yyyy-mm-dd hh24:mi:ss')
+						createdate > str_to_date(?, '%Y-%m-%d %T')
+						and createdate <= str_to_date(?, '%Y-%m-%d %T'))
+			and (deletedate > str_to_date(?, '%Y-%m-%d %T')
 				or deletedate is null)
 			
 	});
@@ -597,7 +596,7 @@ sub updateWord{
 		eval {
 		
 			#updateなのでコメントアウト中(SYS004とかでこのプログラム用の前回更新日時を設定する必要あり)
-			my $st = $con->prepare(qq{update common.word set updatedate = to_date(?,'yy-mm-dd hh24:mi:ss') where wid = 'SYS008'});
+			my $st = $con->prepare(qq{update common.word set updatedate = str_to_date(?,'%Y-%m-%d %T') where wid = 'SYS008'});
 			#shop_wordの更新時間をupdateするSQLに変更する
 			$st->bind_param(1, $date2);
 			$st->execute;
@@ -670,10 +669,10 @@ sub getXMLUpdateTarget{
 		from
 			restaurant.pr_banner
 		where
-			(pr_type = 0 or pr_type = 1) 
-			and  (( start_date > to_date(?,'yyyy-mm-dd hh24:mi:ss') and start_date <= to_date(?,'yyyy-mm-dd hh24:mi:ss') ) 
-			or  ( end_date > to_date(?,'yyyy-mm-dd hh24:mi:ss') and end_date <= to_date(?,'yyyy-mm-dd hh24:mi:ss') ) 
-			or  ( updatedate >= to_date(?,'yyyy-mm-dd hh24:mi:ss') ))
+			(pr_type = 0 or pr_type = 1)
+			and  (( start_date > str_to_date(?, '%Y-%m-%d %T') and start_date <= str_to_date(?, '%Y-%m-%d %T') )
+			or  ( end_date > str_to_date(?, '%Y-%m-%d %T') and end_date <= str_to_date(?, '%Y-%m-%d %T') )
+			or  ( updatedate >= str_to_date(?, '%Y-%m-%d %T') ))
 	});
 
 	# 前回更新日時							someya
@@ -723,8 +722,8 @@ sub getXMLUpdateTarget{
 		from
 			restaurant.pr_banner
 		where
-			start_date <= SYSDATE
-			and end_date >= SYSDATE
+			start_date <= NOW()
+			and end_date >= NOW()
 			and (#PR_TYPE)
         ";
 
@@ -811,7 +810,7 @@ sub getXMLUpdateTarget{
 					$st = $con->prepare(qq{
 						insert into common.shop_word
 						 (SID, WID, START_DATE, END_DATE, PRIORITY, STATE, REGISTDATE, UPDATEDATE, REGIST_USER, UPDATE_USER, NOTE)
-						values(?, ?, ?, ?, NULL, 'A', SYSDATE, SYSDATE, 'upperpr_change', 'upperpr_change', 'upperpr_change')
+						values(?, ?, ?, ?, NULL, 'A', NOW(), NOW(), 'upperpr_change', 'upperpr_change', 'upperpr_change')
 					});
 					$st->bind_param(1, $sid);
 					$st->bind_param(2, $wid);
@@ -830,7 +829,7 @@ sub getXMLUpdateTarget{
 				eval {
 					$st = $con->prepare(qq{
 						update common.shop_word
-						set STATE = 'X', UPDATEDATE = SYSDATE, UPDATE_USER = 'upperpr_change'
+						set STATE = 'X', UPDATEDATE = NOW(), UPDATE_USER = 'upperpr_change'
 						where SID = ?
 						and WID = ?
 					});
@@ -848,7 +847,7 @@ sub getXMLUpdateTarget{
 				eval {
 					$st = $con->prepare(qq{
 						update common.shop_word
-						set START_DATE = ?, END_DATE = ?, STATE = 'A', UPDATEDATE = SYSDATE, UPDATE_USER = 'upperpr_change'
+						set START_DATE = ?, END_DATE = ?, STATE = 'A', UPDATEDATE = NOW(), UPDATE_USER = 'upperpr_change'
 						where SID = ?
 						and WID = ?
 					});

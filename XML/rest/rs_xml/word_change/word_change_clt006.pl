@@ -57,7 +57,7 @@ sub main{
 	
 	print STDERR "$PNAME: start\n";
 	
-	my $ora = db::open('ora');
+	my $restdb = db::open('restdb');
 
 	my $date = &getTime();
 
@@ -65,11 +65,11 @@ sub main{
 	my $n = 0;
 
 	# 各テーブルのデータ変更をチェック
-	%shop = &checkShop_word($ora, $date, %shop);
+	%shop = &checkShop_word($restdb, $date, %shop);
 
-	$n = &outputWord($ora, $date, %shop);
+	$n = &outputWord($restdb, $date, %shop);
 	
-	$ora->disconnect;
+	$restdb->disconnect;
 	print STDERR "$PNAME: end (total $n shops)\n";
 
 }
@@ -136,8 +136,8 @@ sub checkShop_word{
 			common.shop_word
 		where 
 			wid = 'CLT006'
-			and updatedate >= to_date(?,'yyyy-mm-dd hh24:mi:ss')
-			and updatedate <= to_date(?,'yyyy-mm-dd hh24:mi:ss')
+			and updatedate >= str_to_date(?, '%Y-%m-%d %T')
+			and updatedate <= str_to_date(?, '%Y-%m-%d %T')
 		});
 		
 	$st->bind_param(1, $date1);
@@ -155,7 +155,7 @@ sub checkShop_word{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.common.shop_word ($n shops)\n";
+	print STDERR "$PNAME: restdb.common.shop_word ($n shops)\n";
 	
 	return %shop;
 }

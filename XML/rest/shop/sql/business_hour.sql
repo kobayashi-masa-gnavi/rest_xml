@@ -12,8 +12,8 @@ SELECT
  BH_DRINK_LO,
  BH_NOTE,
  DELETE_FLG,
- to_char(REGISTDATE,'yyyy-mm-dd hh24:mi:ss') as REGISTDATE,
- to_char(UPDATEDATE,'yyyy-mm-dd hh24:mi:ss') as UPDATEDATE,
+ DATE_FORMAT(REGISTDATE,'%Y-%m-%d %T') as REGISTDATE,
+ DATE_FORMAT(UPDATEDATE,'%Y-%m-%d %T') as UPDATEDATE,
  REGIST_USER,
  UPDATE_USER
  FROM restaurant.shop_business_hour

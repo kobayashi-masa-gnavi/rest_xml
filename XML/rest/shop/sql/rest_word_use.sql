@@ -13,4 +13,6 @@ SELECT
  s.NOTE as NOTE
  FROM common.shop_word s, common.word w
  WHERE (s.WID = w.WID) and (@WHERE) and NOT ((SUBSTR(s.WID,  1,  3) = 'CTG' or SUBSTR(s.WID,  1,  3) = 'LCT') and s.PRIORITY > 2)
- ORDER BY s.PRIORITY
+ORDER BY 
+PRIORITY IS NULL,
+PRIORITY

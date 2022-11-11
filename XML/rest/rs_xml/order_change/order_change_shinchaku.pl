@@ -21,17 +21,17 @@ sub main{
 
 	print STDERR "$PNAME: start\n";
 	
-	my $ora = db::open('ora');
+	my $restdb = db::open('restdb');
 	
 	my $n = 0;
 
-	#$d = &getRunDate($ora)
+	#$d = &getRunDate($restdb)
 
-	my %shops = &getTargetShop($ora);
+	my %shops = &getTargetShop($restdb);
 
-	$n = &outputData($ora, %shops);
+	$n = &outputData($restdb, %shops);
 
-	$ora->disconnect;
+	$restdb->disconnect;
 	print STDERR "$PNAME: end (total $n)\n";
 
 }
@@ -52,25 +52,25 @@ sub getTargetShop{
 	$st = $con->prepare(qq{
 		
 		select 
-			sw.sid, 
-			sl.new_mark_limit 
-		from 
-			common.shop_word sw,
-			(select
-				id,
-				new_mark_limit
-			from 
-				restaurant.shop
-			where 
-				new_mark_limit >= sysdate + 21 and 
-				new_mark_limit <= sysdate + 365
-			) sl
-
-		where 
-			wid = ? 
-			and state = 'A' 
-			and updatedate < SYSDATE 
-			and sw.sid = sl.id(+)
+                        sw.sid, 
+                        sl.new_mark_limit 
+                from 
+                        common.shop_word sw
+                left join(
+                		select
+                                id,
+                                new_mark_limit
+                        from 
+                                restaurant.shop
+                        where 
+                                 new_mark_limit >= (now() + interval 21 day) and
+                                new_mark_limit <= (now() + interval 365 day)
+                        ) as sl
+                on sw.sid = sl.id
+                where 
+                        wid = ?
+                        and state = 'A' 
+                        and updatedate < NOW()
 		
 	});
 	$st->bind_param(1,$svfcp);

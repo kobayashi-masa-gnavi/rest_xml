@@ -3,10 +3,6 @@
 PATH=/usr/local/bin:/bin:/usr/bin
 LANG=ja_JP.UTF-8
 export PATH LANG
-export ORACLE_BASE=/usr/local/oracle/
-export ORACLE_HOME=/usr/local/oracle/
-export NLS_LANG=Japanese_Japan.UTF8
-export ORACLE_SID=batch
 
 host=`hostname`
 pname=cron_word_change_clt006.sh

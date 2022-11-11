@@ -85,8 +85,6 @@ ex_rest_tbl のユニークＩＤ,    <unified_id>,,,unified_id,,&ID,unified_id,rest,ex
 系列店リンクテキスト,        <ext_site_linktext>,,,ext_site_linktext,,&TEXT,ext_site_linktext,ext_sites,,,,,,,,,,
 ,,,,,,,&TEXT,ext_site_linktext,,,LINKTEXT,●,,,,,,
 ブランドアドミン,    <related_contents>,,,related_contents,,,related_contents,rest,,,,●,,,,,,
-モールＩＤ,        <mall_id>,,,mall_id,,,mall_id,related_contents,,,,,,,,,,MALL_ID
-モール名,        <mall_name>,,,mall_name,,,mall_name,related_contents,,,,,,,,,,MALL_NAME
 備考,    <note>,,,note,,&NOTE,note,rest,,,,,,,,,,
 ,,,,,,,&NOTE,note,,,NOTE,●,,,,,,E_S
 <店舗連絡情報ノード開始タグ>,    <contacts>,,,contacts,,,contacts,rest,,,,●,,,,,,

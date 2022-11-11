@@ -55,9 +55,9 @@ sub main{
 	my %shop = ();
 	my $n = 0;
 
-	my $ora = db::open('ora');
+	my $restdb = db::open('restdb');
 	# SVF001,SVF002を落とす対象を取得
-	%svf_shop = &shop_SVF_target($ora);
+	%svf_shop = &shop_SVF_target($restdb);
 	
 	# SVF001,SVF002を落とす対象を出力
 	$n = &output_SVF_target(%svf_shop);
@@ -66,27 +66,27 @@ sub main{
 	$n = 0;
 	
 	# 有効な店舗を取得
-	%shop = &selectActiveShop($ora);
+	%shop = &selectActiveShop($restdb);
 	
 	# シャッフルオーダーを設定
 	%shop = &setShuffleOrder(%shop);
 
 	# 新規順序作成部
-	%shop = &selectShinki($ora,%shop);
+	%shop = &selectShinki($restdb,%shop);
 
 	# 新規オーダーを設定
 	%shop = &setShinkiOrder(%shop);
 
 	# 会員毎にオーダーシャッフルする場合に使う
 	if($CAT_ORDER_RNK eq 1){
-		%shop = &createRandomNumCat($ora,%shop);
+		%shop = &createRandomNumCat($restdb,%shop);
 	}
 
 	
 	# シャッフル＆新規オーダー出力
 	$n = &output(%shop);
 
-	$ora->disconnect;
+	$restdb->disconnect;
 	print STDERR "$PNAME: end (total $n shops)\n";
 
 }
@@ -116,8 +116,8 @@ sub shop_SVF_target{
 		from 
 		    restaurant.shop
 		where
-		    new_mark_limit < sysdate
-		    and new_mark_limit > sysdate -2
+		    new_mark_limit < NOW()
+		    and new_mark_limit > (NOW() - INTERVAL 2 DAY)
 		});
 	
 
@@ -185,12 +185,12 @@ sub selectActiveShop{
 
 	# 現在有効な店舗を取得
 	my $st = $con->prepare(qq{
-		select 
-			distinct sid 
-		from 
-			common.shop_word 
-		where 
-			regexp_like(sid,'^[2a-z][0-9a-z]{6}')
+		select
+			distinct sid
+		from
+			common.shop_word
+		where
+			sid REGEXP '^[2a-z][0-9a-z]{6}'
 			and ((wid = 'CLT007' and state <> 'A') or (wid != 'CLT007'))
 		});
 	
@@ -286,12 +286,12 @@ sub selectShinki{
 	my $st = $con->prepare(qq{
 		select
 			id,
-			to_char(new_mark_limit,'yyyy-mm-dd hh24:mi:ss') as start_date
+			DATE_FORMAT(new_mark_limit,'%Y-%m-%d %T') as start_date
 		from
 			restaurant.shop
-		where 
-			new_mark_limit >= sysdate + 21
-			and new_mark_limit <= sysdate + 365
+		where
+			new_mark_limit >= (NOW() + INTERVAL 21 DAY)
+			and new_mark_limit <= (NOW() + INTERVAL 365 DAY)
 		});
 	
 	if ($st->execute) {
@@ -309,8 +309,8 @@ sub selectShinki{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.shop_word Shinki($n shops)\n";
-	
+	print STDERR "$PNAME: restdb.shop_word Shinki($n shops)\n";
+
 	return %shop;
 
 
@@ -464,15 +464,4 @@ sub datetime {
 	my ($t) = @_;
 	my ($s, $mi, $h, $d, $m, $y) = (localtime($t))[0,1,2,3,4,5];
 	sprintf("%04d-%02d-%02d %02d:%02d:%02d", $y + 1900, $m + 1, $d, $h, $mi, $s);
-}
-
-
-# ORACLEのtimestamp型の先頭に20をつけ、.で区切りyyyy-mm-dd hh24:mi:ssの文字列を返す
-sub split_timestamp{
-
-	my($t) = @_;
-	$t = '20' . $t;
-	my $split_time = (split(/\./,$t))[0];
-	return $split_time;
-
 }

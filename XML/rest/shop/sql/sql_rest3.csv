@@ -1,3 +1,3 @@
-�z��,SQL�t�@�C����,�i�[���UKEY(�p���̏ꍇ�A�擾�j�d�x�̑Ή��J�����j,�擾�v�fKEY,�e�z��,WHERE��,�i�[���U�j�d�x�̌p��,�f�[�^�}�[�W,�R�l�N�V����
-        ensen_word,word.sql,WID,PARAM1,root,WID IN (@KEY),,,ORACLE
-            ensen_word_name,word_names.sql,WID,PID,ensen_word,WID IN (@KEY),,,ORACLE
+配列名,SQLファイル名,格納分散KEY(継続の場合、取得ＫＥＹの対応カラム）,取得要素KEY,親配列名,WHERE句,格納分散ＫＥＹの継続,データマージ,コネクション
+        ensen_word,word.sql,WID,PARAM1,root,WID IN (@KEY),,,RESTDB
+            ensen_word_name,word_names.sql,WID,PID,ensen_word,WID IN (@KEY),,,RESTDB

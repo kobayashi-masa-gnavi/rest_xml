@@ -48,9 +48,9 @@ sub main{
 
 	print STDERR "$PNAME: start\n";
 	
-	my $ora = db::open('ora');
+	my $restdb = db::open('restdb');
 	
-	my $date = &getTime($ora);
+	my $date = &getTime($restdb);
 
 	my %shop = ();
 	#my %shopOrder = ();
@@ -58,49 +58,48 @@ sub main{
 	my $n = 0;
 	
 	# 各テーブルのデータ変更をチェック
-	%shop = &checkShopWord($ora, $date);
-	%shop = &checkShop($ora, $date, %shop);
-	%shop = &checkShopInfo($ora, $date, %shop);
-	#%shop = &checkMenu($ora, $date, %shop);
-	%shop = &checkMenuBase($ora, $date, %shop);
-	%shop = &checkMenuDetail($ora, $date, %shop);
-	#%shop = &checkMenuTab($ora, $date, %shop);
-	%shop = &checkMenuTabBase($ora, $date, %shop);
-	#%shop = &checkLunchTop($ora, $date, %shop);
-	#%shop = &checkLunchKeyword($ora, $date, %shop);
-	#%shop = &checkLunchMenu($ora, $date, %shop);
-	#%shop = &checkLunchSearch($ora, $date, %shop);
-	#%shop = &checkLunchSpecial($ora, $date, %shop);
-	#%shop = &checkLunchCoupon($ora, $date, %shop);
-	#%shop = &checkLunchShopinside($ora, $date, %shop);
-	#%shop = &checkLunchCategory($ora, $date, %shop);
-	#%shop = &checkLunchMenuTax($ora, $date, %shop);
-	%shop = &checkCustom($ora, $date, %shop);
-	%shop = &checkPremiumFlg($ora, $date, %shop);
-	%shop = &checkPremiumShop($ora, $date, %shop);
-	#%shop = &checkCoupon($ora, $date, %shop); #旧クーポン検出廃止 20150616
-	%shop = &checkRestrictShop($ora, $date, %shop);
-	%shop = &checkSeries($ora, $date, %shop);
-	%shop = &checkExRestTbl($ora, $date, %shop);
-	%shop = &checkMallInfo($ora, $date, %shop);
-	%shop = &checkPrBanner($ora, $date, %shop);
-	%shop = &checkExPromotionWord($ora, $date, %shop);
-	%shop = &checkTel($ora, $date, %shop);
-	%shop = &checkCouponSecret($ora, $date, %shop);
-	%shop = &checkCouponTbl($ora, $date, %shop);
-	%shop = &checkSecretaryFlg($ora, $date, %shop);
-	%shop = &checkSecretaryShop($ora, $date, %shop);
-	%shop = &checkGiftcard($ora, $date, %shop);
-	#%shop = &checkShopStyleGenre($ora, $date, %shop);
-	%shop = &checkShopDishGenre($ora, $date, %shop);
-	%shop = &checkShopParking($ora, $date, %shop);
-	%shop = &checkShopBusinessHour($ora, $date, %shop);
-	#%shop = &checkShopLatestNews($ora, $date, %shop);
-	%shop = &checkShopRegularClosed($ora, $date, %shop);
-	%shop = &checkShopIrregularClosed($ora, $date, %shop);
-	%shop = &checkShopExceptionBusinessHour($ora, $date, %shop);
+	%shop = &checkShopWord($restdb, $date);
+	%shop = &checkShop($restdb, $date, %shop);
+	%shop = &checkShopInfo($restdb, $date, %shop);
+	#%shop = &checkMenu($restdb, $date, %shop);
+	%shop = &checkMenuBase($restdb, $date, %shop);
+	%shop = &checkMenuDetail($restdb, $date, %shop);
+	#%shop = &checkMenuTab($restdb, $date, %shop);
+	%shop = &checkMenuTabBase($restdb, $date, %shop);
+	#%shop = &checkLunchTop($restdb, $date, %shop);
+	#%shop = &checkLunchKeyword($restdb, $date, %shop);
+	#%shop = &checkLunchMenu($restdb, $date, %shop);
+	#%shop = &checkLunchSearch($restdb, $date, %shop);
+	#%shop = &checkLunchSpecial($restdb, $date, %shop);
+	#%shop = &checkLunchCoupon($restdb, $date, %shop);
+	#%shop = &checkLunchShopinside($restdb, $date, %shop);
+	#%shop = &checkLunchCategory($restdb, $date, %shop);
+	#%shop = &checkLunchMenuTax($restdb, $date, %shop);
+	%shop = &checkCustom($restdb, $date, %shop);
+	%shop = &checkPremiumFlg($restdb, $date, %shop);
+	%shop = &checkPremiumShop($restdb, $date, %shop);
+	#%shop = &checkCoupon($restdb, $date, %shop); #旧クーポン検出廃止 20150616
+	%shop = &checkRestrictShop($restdb, $date, %shop);
+	%shop = &checkSeries($restdb, $date, %shop);
+	%shop = &checkExRestTbl($restdb, $date, %shop);
+	%shop = &checkPrBanner($restdb, $date, %shop);
+	%shop = &checkExPromotionWord($restdb, $date, %shop);
+	%shop = &checkTel($restdb, $date, %shop);
+	%shop = &checkCouponSecret($restdb, $date, %shop);
+	%shop = &checkCouponTbl($restdb, $date, %shop);
+	%shop = &checkSecretaryFlg($restdb, $date, %shop);
+	%shop = &checkSecretaryShop($restdb, $date, %shop);
+	%shop = &checkGiftcard($restdb, $date, %shop);
+	#%shop = &checkShopStyleGenre($restdb, $date, %shop);
+	%shop = &checkShopDishGenre($restdb, $date, %shop);
+	%shop = &checkShopParking($restdb, $date, %shop);
+	%shop = &checkShopBusinessHour($restdb, $date, %shop);
+	#%shop = &checkShopLatestNews($restdb, $date, %shop);
+	%shop = &checkShopRegularClosed($restdb, $date, %shop);
+	%shop = &checkShopIrregularClosed($restdb, $date, %shop);
+	%shop = &checkShopExceptionBusinessHour($restdb, $date, %shop);
 
-	%shop = &checkMode($ora, $date, %shop);
+	%shop = &checkMode($restdb, $date, %shop);
 
 	if(hostname() eq 'test-ora2.gnavi.co.jp'){
 		
@@ -108,17 +107,17 @@ sub main{
 		
 		if($numshop > 2000){
 			$n = 1;
-			&updateWord($ora, $date, $n);
+			&updateWord($restdb, $date, $n);
 			exit();
 		}
 	}
 	
-	$n = &outputWord($ora, $date, %shop);
+	$n = &outputWord($restdb, $date, %shop);
 	
 	# 更新時間の更新
-	&updateWord($ora, $date, $n);
+	&updateWord($restdb, $date, $n);
 	
-	$ora->disconnect;
+	$restdb->disconnect;
 	print STDERR "$PNAME: end (total $n shops)\n";
 
 }
@@ -145,10 +144,9 @@ sub getTime{
 	my $buf_date = "";
 
 	# 前回更新時間を取得(夜間の基幹から書き込むタイミングで変化検出できない可能性があるので2分マイナス。)
-	my $st = $con->prepare("select to_char(updatedate - 1/1440,'yyyy-mm-dd hh24:mi:ss') from common.word where wid = 'SYS004'");
+	my $st = $con->prepare("select date_format(updatedate - 1/1440,'%Y-%m-%d %T') from common.word where wid = 'SYS004'");
 	if ($st->execute) {
 		if (my ($m) = $st->fetchrow_array) {
-			# ORACLEのtimestamp型をyyyy-mm-dd hh24:mi:ssに整形
 			$date1 = $m if $m;
 			
 		}
@@ -215,7 +213,7 @@ sub checkShopWord{
 						where 
 							wid = 'CLT017' 
 							)
-			and updatedate >= to_date(?,'yyyy-mm-dd hh24:mi:ss')
+			and updatedate >= str_to_date(?,'%Y-%m-%d %T')
 			and (wid = 'PVSTA048' or wid not like 'PVSTA%')
 		
 		});
@@ -234,8 +232,8 @@ sub checkShopWord{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.common.shop_word ($n shops)\n";
-	
+	print STDERR "$PNAME: restdb.common.shop_word ($n shops)\n";
+
 	return %shop;
 }
 
@@ -279,7 +277,7 @@ sub checkShop{
 							wid = 'CLT006'
 							and state = 'A'
 							)
-			and updatedate >= to_date(?,'yyyy-mm-dd hh24:mi:ss')
+			and updatedate >= str_to_date(?,'%Y-%m-%d %T')
 			
 		});
 		
@@ -297,8 +295,8 @@ sub checkShop{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.shop ($n shops)\n";
-	
+	print STDERR "$PNAME: restdb.restaurant.shop ($n shops)\n";
+
 	return %shop;
 }
 
@@ -342,7 +340,7 @@ sub checkShopInfo{
 							wid = 'CLT006'
 							and state = 'A'
 							)
-			and updatedate >= to_date(?,'yyyy-mm-dd hh24:mi:ss')
+			and updatedate >= str_to_date(?,'%Y-%m-%d %T')
 			
 		});
 
@@ -360,8 +358,8 @@ sub checkShopInfo{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.shop_info ($n shops)\n";
-	
+	print STDERR "$PNAME: restdb.restaurant.shop_info ($n shops)\n";
+
 	return %shop;
 }
 
@@ -387,7 +385,7 @@ sub checkMenu{
 	# メソッドに必要な時間を取り出す
 	my $date1 = $date->{date1};
 	
-	my $st = $con->prepare("select distinct id from restaurant.menu where updatedate >= to_date(?,'yyyy-mm-dd hh24:mi:ss')");
+	my $st = $con->prepare("select distinct id from restaurant.menu where updatedate >= str_to_date(?,'%Y-%m-%d %T')");
 	
 	$st->bind_param(1, $date1);
 	
@@ -403,8 +401,8 @@ sub checkMenu{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.menu ($n shops)\n";
-	
+	print STDERR "$PNAME: restdb.restaurant.menu ($n shops)\n";
+
 	return %shop;
 }
 
@@ -429,7 +427,7 @@ sub checkMenuTab{
 	# メソッドに必要な時間を取り出す
 	my $date1 = $date->{date1};
 	
-	my $st = $con->prepare("select distinct id from restaurant.menutab where menutab_show = 1 and menutab_updatetime >= to_date(?,'yyyy-mm-dd hh24:mi:ss')");
+	my $st = $con->prepare("select distinct id from restaurant.menutab where menutab_show = 1 and menutab_updatetime >= str_to_date(?,'%Y-%m-%d %T')");
 	
 	$st->bind_param(1, $date1);
 	
@@ -445,8 +443,8 @@ sub checkMenuTab{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.menutab ($n shops)\n";
-	
+	print STDERR "$PNAME: restdb.restaurant.menutab ($n shops)\n";
+
 	return %shop;
 }
 
@@ -471,7 +469,7 @@ sub checkMenuBase{
 	# メソッドに必要な時間を取り出す
 	my $date1 = $date->{date1};
 	
-	my $st = $con->prepare("select distinct shop_id from restaurant.menu_base_info where up_datetime >= to_date(?,'yyyy-mm-dd hh24:mi:ss')");
+	my $st = $con->prepare("select distinct shop_id from restaurant.menu_base_info where up_datetime >= str_to_date(?,'%Y-%m-%d %T')");
 	
 	$st->bind_param(1, $date1);
 	
@@ -487,8 +485,8 @@ sub checkMenuBase{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.menu_base_info ($n shops)\n";
-	
+	print STDERR "$PNAME: restdb.restaurant.menu_base_info ($n shops)\n";
+
 	return %shop;
 }
 
@@ -512,7 +510,7 @@ sub checkMenuDetail{
 	# メソッドに必要な時間を取り出す
 	my $date1 = $date->{date1};
 	
-	my $st = $con->prepare("select distinct shop_id from restaurant.menu_detail_info where up_datetime >= to_date(?,'yyyy-mm-dd hh24:mi:ss')");
+	my $st = $con->prepare("select distinct shop_id from restaurant.menu_detail_info where up_datetime >= str_to_date(?,'%Y-%m-%d %T')");
 	
 	$st->bind_param(1, $date1);
 	
@@ -528,8 +526,8 @@ sub checkMenuDetail{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.menu_detail_info ($n shops)\n";
-	
+	print STDERR "$PNAME: restdb.restaurant.menu_detail_info ($n shops)\n";
+
 	return %shop;
 }
 
@@ -553,7 +551,7 @@ sub checkMenuTabBase{
 	# メソッドに必要な時間を取り出す
 	my $date1 = $date->{date1};
 	
-	my $st = $con->prepare("select distinct shop_id from restaurant.menutab_base_info where up_datetime >= to_date(?,'yyyy-mm-dd hh24:mi:ss')");
+	my $st = $con->prepare("select distinct shop_id from restaurant.menutab_base_info where up_datetime >= str_to_date(?,'%Y-%m-%d %T')");
 	
 	$st->bind_param(1, $date1);
 	
@@ -569,8 +567,8 @@ sub checkMenuTabBase{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.menutab_base_info ($n shops)\n";
-	
+	print STDERR "$PNAME: restdb.restaurant.menutab_base_info ($n shops)\n";
+
 	return %shop;
 }
 
@@ -595,7 +593,7 @@ sub checkLunchTop{
 	# メソッドに必要な時間を取り出す
 	my $date1 = $date->{date1};
 	
-	my $st = $con->prepare("select id from restaurant.lunch_top where updatedate >= to_date(?,'yyyy-mm-dd hh24:mi:ss')");
+	my $st = $con->prepare("select id from restaurant.lunch_top where updatedate >= str_to_date(?,'%Y-%m-%d %T')");
 	
 	$st->bind_param(1, $date1);
 	
@@ -611,8 +609,8 @@ sub checkLunchTop{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.lunch_top ($n shops)\n";
-	
+	print STDERR "$PNAME: restdb.restaurant.lunch_top ($n shops)\n";
+
 	return %shop;
 }
 
@@ -636,7 +634,7 @@ sub checkLunchKeyword{
 	# メソッドに必要な時間を取り出す
 	my $date1 = $date->{date1};
 	
-	my $st = $con->prepare("select id from restaurant.lunch_keyword where updatedate >= to_date(?,'yyyy-mm-dd hh24:mi:ss')");
+	my $st = $con->prepare("select id from restaurant.lunch_keyword where updatedate >= str_to_date(?,'%Y-%m-%d %T')");
 	
 	$st->bind_param(1, $date1);
 	
@@ -652,8 +650,8 @@ sub checkLunchKeyword{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.lunch_keyword ($n shops)\n";
-	
+	print STDERR "$PNAME: restdb.restaurant.lunch_keyword ($n shops)\n";
+
 	return %shop;
 }
 
@@ -678,7 +676,7 @@ sub checkLunchMenu{
 	# メソッドに必要な時間を取り出す
 	my $date1 = $date->{date1};
 	
-	my $st = $con->prepare("select id from restaurant.lunch_menu where updatedate >= to_date(?,'yyyy-mm-dd hh24:mi:ss')");
+	my $st = $con->prepare("select id from restaurant.lunch_menu where updatedate >= str_to_date(?,'%Y-%m-%d %T')");
 	
 	$st->bind_param(1, $date1);
 	
@@ -694,8 +692,8 @@ sub checkLunchMenu{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.lunch_menu ($n shops)\n";
-	
+	print STDERR "$PNAME: restdb.restaurant.lunch_menu ($n shops)\n";
+
 	return %shop;
 }
 
@@ -721,7 +719,7 @@ sub checkLunchSearch{
 	# メソッドに必要な時間を取り出す
 	my $date1 = $date->{date1};
 	
-	my $st = $con->prepare("select id from restaurant.lunch_search where updatedate >= to_date(?,'yyyy-mm-dd hh24:mi:ss')");
+	my $st = $con->prepare("select id from restaurant.lunch_search where updatedate >= str_to_date(?,'%Y-%m-%d %T')");
 	
 	$st->bind_param(1, $date1);
 	
@@ -737,8 +735,8 @@ sub checkLunchSearch{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.lunch_search ($n shops)\n";
-	
+	print STDERR "$PNAME: restdb.restaurant.lunch_search ($n shops)\n";
+
 	return %shop;
 }
 
@@ -763,7 +761,7 @@ sub checkLunchSpecial{
 	# メソッドに必要な時間を取り出す
 	my $date1 = $date->{date1};
 	
-	my $st = $con->prepare("select id from restaurant.lunch_special where updatedate >= to_date(?,'yyyy-mm-dd hh24:mi:ss')");
+	my $st = $con->prepare("select id from restaurant.lunch_special where updatedate >= str_to_date(?,'%Y-%m-%d %T')");
 	
 	$st->bind_param(1, $date1);
 	
@@ -779,8 +777,8 @@ sub checkLunchSpecial{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.lunch_special ($n shops)\n";
-	
+	print STDERR "$PNAME: restdb.restaurant.lunch_special ($n shops)\n";
+
 	return %shop;
 }
 
@@ -805,7 +803,7 @@ sub checkLunchCoupon{
 	# メソッドに必要な時間を取り出す
 	my $date1 = $date->{date1};
 	
-	my $st = $con->prepare("select id from restaurant.lunch_coupon where updatedate >= to_date(?,'yyyy-mm-dd hh24:mi:ss')");
+	my $st = $con->prepare("select id from restaurant.lunch_coupon where updatedate >= str_to_date(?,'%Y-%m-%d %T')");
 	
 	$st->bind_param(1, $date1);
 	
@@ -821,8 +819,8 @@ sub checkLunchCoupon{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.lunch_coupon ($n shops)\n";
-	
+	print STDERR "$PNAME: restdb.restaurant.lunch_coupon ($n shops)\n";
+
 	return %shop;
 }
 
@@ -847,7 +845,7 @@ sub checkLunchShopinside{
 	# メソッドに必要な時間を取り出す
 	my $date1 = $date->{date1};
 	
-	my $st = $con->prepare("select id from restaurant.lunch_shopinside where updatedate >= to_date(?,'yyyy-mm-dd hh24:mi:ss')");
+	my $st = $con->prepare("select id from restaurant.lunch_shopinside where updatedate >= str_to_date(?,'%Y-%m-%d %T')");
 	
 	$st->bind_param(1, $date1);
 	
@@ -863,8 +861,8 @@ sub checkLunchShopinside{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.lunch_shopinside ($n shops)\n";
-	
+	print STDERR "$PNAME: restdb.restaurant.lunch_shopinside ($n shops)\n";
+
 	return %shop;
 }
 
@@ -889,7 +887,7 @@ sub checkLunchCategory{
 	# メソッドに必要な時間を取り出す
 	my $date1 = $date->{date1};
 	
-	my $st = $con->prepare("select id from restaurant.lunch_category where updatedate >= to_date(?,'yyyy-mm-dd hh24:mi:ss')");
+	my $st = $con->prepare("select id from restaurant.lunch_category where updatedate >= str_to_date(?,'%Y-%m-%d %T')");
 	
 	$st->bind_param(1, $date1);
 	
@@ -905,8 +903,8 @@ sub checkLunchCategory{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.lunch_category ($n shops)\n";
-	
+	print STDERR "$PNAME: restdb.restaurant.lunch_category ($n shops)\n";
+
 	return %shop;
 }
 
@@ -930,7 +928,7 @@ sub checkLunchMenuTax{
 	# メソッドに必要な時間を取り出す
 	my $date1 = $date->{date1};
 	
-	my $st = $con->prepare("select id from restaurant.lunch_menutax where updatedate >= to_date(?,'yyyy-mm-dd hh24:mi:ss')");
+	my $st = $con->prepare("select id from restaurant.lunch_menutax where updatedate >= str_to_date(?,'%Y-%m-%d %T')");
 	
 	$st->bind_param(1, $date1);
 	
@@ -946,8 +944,8 @@ sub checkLunchMenuTax{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.lunch_menutax ($n shops)\n";
-	
+	print STDERR "$PNAME: restdb.restaurant.lunch_menutax ($n shops)\n";
+
 	return %shop;
 }
 
@@ -983,7 +981,7 @@ sub checkCustom{
 				common.shop_word
 			where 
 				wid in ('CLT001','SVF066')
-				and updatedate >= to_date(?,'yyyy-mm-dd hh24:mi:ss')
+				and updatedate >= str_to_date(?,'%Y-%m-%d %T')
 				
 				});
 	
@@ -1033,7 +1031,7 @@ sub checkPremiumFlg{
 				common.shop_word
 			where 
 				wid in ('SVF131','SVF13101','SVF172','SVF17201')
-				and updatedate >= to_date(?,'yyyy-mm-dd hh24:mi:ss')
+				and updatedate >= str_to_date(?,'%Y-%m-%d %T')
 			});
 				
 	$st->bind_param(1, $date1);
@@ -1083,7 +1081,7 @@ sub checkSecretaryFlg{
 				common.shop_word
 			where 
 				wid in ('SVF036','SVF03603')
-				and updatedate >= to_date(?,'yyyy-mm-dd hh24:mi:ss')
+				and updatedate >= str_to_date(?,'%Y-%m-%d %T')
 			});
 				
 	$st->bind_param(1, $date1);
@@ -1131,7 +1129,7 @@ sub checkPremiumShop{
 				restaurant.shop_tmp
 			where 
 				id in (select sid from common.shop_word where (wid = 'SVF131' or wid = 'SVF172') and state = 'A')
-				and updatedate >= to_date(?,'yyyy-mm-dd hh24:mi:ss')
+				and updatedate >= str_to_date(?,'%Y-%m-%d %T')
 			
 			});
 				
@@ -1184,7 +1182,7 @@ sub checkSecretaryShop{
 				restaurant.shop_tmp
 			where 
 				id in (select sid from common.shop_word where wid = 'SVF036' and state = 'A')
-				and updatedate >= to_date(?,'yyyy-mm-dd hh24:mi:ss')
+				and updatedate >= str_to_date(?,'%Y-%m-%d %T')
 			
 			});
 				
@@ -1239,11 +1237,11 @@ sub checkCoupon{
 					from 
 						restaurant.shop 
 					where 
-						(couponstart > to_date(?,'yyyy-mm-dd hh24:mi:ss')
-						and couponstart <= to_date(?,'yyyy-mm-dd hh24:mi:ss'))
+						(couponstart > str_to_date(?,'%Y-%m-%d %T')
+						and couponstart <= str_to_date(?,'%Y-%m-%d %T'))
 						or
-						(couponend > to_date(?,'yyyy-mm-dd hh24:mi:ss')
-						and couponend <= to_date(?,'yyyy-mm-dd hh24:mi:ss'))
+						(couponend > str_to_date(?,'%Y-%m-%d %T')
+						and couponend <= str_to_date(?,'%Y-%m-%d %T'))
 						and
 						not exists(select distinct sid from common.shop_word where sid = id and wid = 'CLT007' and state = 'A')
 						
@@ -1266,8 +1264,8 @@ sub checkCoupon{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.shop coupon ($n shops)\n";
-	
+	print STDERR "$PNAME: restdb.restaurant.shop coupon ($n shops)\n";
+
 	return %shop;
 }
 
@@ -1298,7 +1296,7 @@ sub checkRestrictShop{
 			from 
 				restaurant.restrict_shop
 			where 
-				updatedate >= to_date(?,'yyyy-mm-dd hh24:mi:ss')
+				updatedate >= str_to_date(?,'%Y-%m-%d %T')
 			});
 				
 	$st->bind_param(1, $date1);
@@ -1312,8 +1310,8 @@ sub checkRestrictShop{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle:restaurant.restrict_shop ($n shops)\n";
-	
+	print STDERR "$PNAME: restdb:restaurant.restrict_shop ($n shops)\n";
+
 	return %shop;
 	
 }
@@ -1348,8 +1346,8 @@ sub checkSeries{
 		from 
 			restaurant.series 
 		where 
-			update_date > to_date(?,'yyyy-mm-dd hh24:mi:ss') and 
-			update_date <= to_date(?,'yyyy-mm-dd hh24:mi:ss')
+			update_date > str_to_date(?,'%Y-%m-%d %T') and 
+			update_date <= str_to_date(?,'%Y-%m-%d %T')
 			
 		});
 		
@@ -1368,8 +1366,8 @@ sub checkSeries{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.series ($n shops)\n";
-	
+	print STDERR "$PNAME: restdb.restaurant.series ($n shops)\n";
+
 	return %shop;
 }
 
@@ -1403,8 +1401,8 @@ sub checkExRestTbl{
 		from 
 			gbase.ex_rest_tbl 
 		where 
-			ex_rest_change_date > to_date(?,'yyyy-mm-dd hh24:mi:ss') and 
-			ex_rest_change_date <= to_date(?,'yyyy-mm-dd hh24:mi:ss') and 
+			ex_rest_change_date > str_to_date(?,'%Y-%m-%d %T') and 
+			ex_rest_change_date <= str_to_date(?,'%Y-%m-%d %T') and 
 			custcd is not null
 		});
 		
@@ -1423,80 +1421,10 @@ sub checkExRestTbl{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.ExRestTbl ($n shops)\n";
-	
+	print STDERR "$PNAME: restdb.restaurant.ExRestTbl ($n shops)\n";
+
 	return %shop;
 }
-
-
-#--------------------------------
-#
-# METHOD_NAME : checkMallInfo
-#
-# PARAM1: DB接続
-# PARAM2: 日付情報ハッシュ
-# PARAM3: ショップ情報ハッシュ
-# RETURN: 更新対象のIDを保存したハッシュ
-# 機能	: restaurant.mall_infoから
-#		  更新対象のお店IDの取得
-#
-#--------------------------------
-sub checkMallInfo{
-
-
-	my ($con,$date,%shop) = @_;
-	my $n = 0;
-	
-	
-	# メソッドに必要な時間を取り出す
-	my $date1 = $date->{date1};
-	my $date2 = $date->{date2};
-	
-	# shopテーブルの更新が前回更新日以降かつ
-	my $st = $con->prepare(qq{
-		SELECT 
-		 distinct MR.SID as sid
-		FROM 
-		 MALLADMIN.MALL_INFO MF,
-		 MALLADMIN.RESTAURANT MR,
-		 MALLADMIN.MALL MM
-		WHERE 
-		 MF.MALL_ID = MR.MALL_ID AND
-		 MR.MALL_ID = MM.MALL_ID AND
-		 (MF.OPEN_DATE > to_date(?,'yyyy-mm-dd hh24:mi:ss') and
-		 MF.OPEN_DATE <= to_date(?,'yyyy-mm-dd hh24:mi:ss')) or
-		 (MF.UPDATE_DATE > to_date(?,'yyyy-mm-dd hh24:mi:ss') and
-		 MF.UPDATE_DATE <= to_date(?,'yyyy-mm-dd hh24:mi:ss')) or
-		 (MM.UPDATE_DATE > to_date(?,'yyyy-mm-dd hh24:mi:ss') and
-		 MM.UPDATE_DATE <= to_date(?,'yyyy-mm-dd hh24:mi:ss')) and
-		 MR.SID IS NOT NULL 
-		
-		});
-		
-	$st->bind_param(1, $date1);
-	$st->bind_param(2, $date2);
-	$st->bind_param(3, $date1);
-	$st->bind_param(4, $date2);
-	$st->bind_param(5, $date1);
-	$st->bind_param(6, $date2);
-	
-	if ($st->execute) {
-		while (my ($sid) = $st->fetchrow_array) {
-			if($sid){
-				$shop{$sid}->{shop} = 1;
-				$n++;
-			}
-			############ debug ###############
-			#print STDERR "shop.sid : $sid \n";
-			##################################
-		}
-		$st->finish;
-	}
-	print STDERR "$PNAME: oracle.restaurant.MallInfo ($n shops)\n";
-	
-	return %shop;
-}
-
 
 #--------------------------------
 #
@@ -1529,9 +1457,9 @@ sub checkPrBanner{
 			restaurant.pr_banner
 		where
 			(pr_type = 0 or pr_type = 1) 
-			and  (( start_date > to_date(?,'yyyy-mm-dd hh24:mi:ss') and start_date <= to_date(?,'yyyy-mm-dd hh24:mi:ss') ) 
-			or  ( end_date > to_date(?,'yyyy-mm-dd hh24:mi:ss') and end_date <= to_date(?,'yyyy-mm-dd hh24:mi:ss') ) 
-			or  ( updatedate >= to_date(?,'yyyy-mm-dd hh24:mi:ss') ))
+			and  (( start_date > str_to_date(?,'%Y-%m-%d %T') and start_date <= str_to_date(?,'%Y-%m-%d %T') ) 
+			or  ( end_date > str_to_date(?,'%Y-%m-%d %T') and end_date <= str_to_date(?,'%Y-%m-%d %T') ) 
+			or  ( updatedate >= str_to_date(?,'%Y-%m-%d %T') ))
 	});
 		
 	$st->bind_param(1, $date1);
@@ -1552,8 +1480,8 @@ sub checkPrBanner{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.PrBanner ($n shops)\n";
-	
+	print STDERR "$PNAME: restdb.restaurant.PrBanner ($n shops)\n";
+
 	return %shop;
 }
 
@@ -1594,8 +1522,8 @@ sub checkExPromotionWord{
 			a.delflg = '0' and
 			a.outer_del_flg = '0' and
 			a.close_flg = '0' and
-			b.update_date > to_date(?,'yyyy-mm-dd hh24:mi:ss') and
-			b.update_date <= to_date(?,'yyyy-mm-dd hh24:mi:ss') and
+			b.update_date > str_to_date(?,'%Y-%m-%d %T') and
+			b.update_date <= str_to_date(?,'%Y-%m-%d %T') and
 			b.custcd is not null
 	});
 		
@@ -1611,8 +1539,8 @@ sub checkExPromotionWord{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.gbase.ex_promotion_word ($n shops)\n";
-	
+	print STDERR "$PNAME: restdb.gbase.ex_promotion_word ($n shops)\n";
+
 	return %shop;
 }
 
@@ -1642,7 +1570,7 @@ sub checkTel{
 		FROM
 			RESTAURANT.TEL
 		WHERE
-			UPDATEDATE >= TO_DATE(?,'yyyy-mm-dd hh24:mi:ss')"
+			UPDATEDATE >= str_to_date(?,'%Y-%m-%d %T')"
 		);
 	
 	$st->bind_param(1, $date1);
@@ -1655,8 +1583,8 @@ sub checkTel{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.tel ($n shops)\n";
-	
+	print STDERR "$PNAME: restdb.restaurant.tel ($n shops)\n";
+
 	return %shop;
 }
 
@@ -1686,7 +1614,7 @@ sub checkCouponSecret{
 		FROM
 			RESTAURANT.COUPON_SECRET
 		WHERE
-			UPDATE_DATE >= TO_DATE(?,'yyyy-mm-dd hh24:mi:ss')
+			UPDATE_DATE >= str_to_date(?,'%Y-%m-%d %T')
 		");
 	
 	$st->bind_param(1, $date1);
@@ -1699,8 +1627,8 @@ sub checkCouponSecret{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.coupon_secret ($n shops)\n";
-	
+	print STDERR "$PNAME: restdb.restaurant.coupon_secret ($n shops)\n";
+
 	return %shop;
 }
 
@@ -1731,7 +1659,7 @@ sub checkCouponTbl{
 		FROM
 			RESTAURANT.COUPON
 		WHERE
-			UP_DATETIME >= TO_DATE(?,'yyyy-mm-dd hh24:mi:ss')
+			UP_DATETIME >= str_to_date(?,'%Y-%m-%d %T')
 		");
 	
 	$st->bind_param(1, $date1);
@@ -1744,8 +1672,8 @@ sub checkCouponTbl{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.coupon ($n shops)\n";
-	
+	print STDERR "$PNAME: restdb.restaurant.coupon ($n shops)\n";
+
 	return %shop;
 }
 
@@ -1776,8 +1704,8 @@ sub checkGiftcard{
 		FROM
 			restaurant.giftcard
 		WHERE
-			update_date >= to_date(?,'yy-mm-dd hh24:mi:ss') and
-			update_date <= to_date(?,'yy-mm-dd hh24:mi:ss') 
+			update_date >= str_to_date(?,'%y-%m-%d %T') and
+			update_date <= str_to_date(?,'%y-%m-%d %T')
 		");
 	
 	$st->bind_param(1, $date1);
@@ -1791,8 +1719,8 @@ sub checkGiftcard{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.giftcard ($n shops)\n";
-	
+	print STDERR "$PNAME: restdb.restaurant.giftcard ($n shops)\n";
+
 	return %shop;
 }
 
@@ -1833,9 +1761,9 @@ sub checkMode{
 					from 
 						restaurant.shop_info
 					where
-						createdate > to_date(?,'yyyy-mm-dd hh24:mi:ss')
-						and createdate <= to_date(?,'yyyy-mm-dd hh24:mi:ss'))
-			and (deletedate > to_date(?,'yyyy-mm-dd hh24:mi:ss')
+						createdate > str_to_date(?,'%Y-%m-%d %T')
+						and createdate <= str_to_date(?,'%Y-%m-%d %T'))
+			and (deletedate > str_to_date(?,'%Y-%m-%d %T')
 				or deletedate is null)
 			
 	});
@@ -1884,7 +1812,7 @@ sub checkShopStyleGenre{
 			from 
 				common.shop_style_genre
 			where 
-				updatedate >= to_date(?,'yyyy-mm-dd hh24:mi:ss')
+				updatedate >= str_to_date(?,'%Y-%m-%d %T')
 			});
 				
 	$st->bind_param(1, $date1);
@@ -1898,8 +1826,8 @@ sub checkShopStyleGenre{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle:common.shop_style_genre ($n shops)\n";
-	
+	print STDERR "$PNAME: restdb:common.shop_style_genre ($n shops)\n";
+
 	return %shop;
 	
 }
@@ -1930,7 +1858,7 @@ sub checkShopDishGenre{
 			from 
 				restaurant.shop_dish_genre
 			where 
-				up_datetime >= to_date(?,'yyyy-mm-dd hh24:mi:ss')
+				up_datetime >= str_to_date(?,'%Y-%m-%d %T')
 			});
 				
 	$st->bind_param(1, $date1);
@@ -1944,8 +1872,8 @@ sub checkShopDishGenre{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle:restaurant.shop_dish_genre ($n shops)\n";
-	
+	print STDERR "$PNAME: restdb:restaurant.shop_dish_genre ($n shops)\n";
+
 	return %shop;
 	
 }
@@ -1976,7 +1904,7 @@ sub checkShopParking{
 			from 
 				restaurant.shop_parking
 			where 
-				up_datetime >= to_date(?,'yyyy-mm-dd hh24:mi:ss')
+				up_datetime >= str_to_date(?,'%Y-%m-%d %T')
 			});
 				
 	$st->bind_param(1, $date1);
@@ -1990,8 +1918,8 @@ sub checkShopParking{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle:restaurant.shop_parking ($n shops)\n";
-	
+	print STDERR "$PNAME: restdb:restaurant.shop_parking ($n shops)\n";
+
 	return %shop;
 	
 }
@@ -2022,7 +1950,7 @@ sub checkShopBusinessHour{
 			from 
 				restaurant.shop_business_hour
 			where 
-				UPDATEDATE >= to_date(?,'yyyy-mm-dd hh24:mi:ss')
+				UPDATEDATE >= str_to_date(?,'%Y-%m-%d %T')
 			});
 				
 	$st->bind_param(1, $date1);
@@ -2036,8 +1964,8 @@ sub checkShopBusinessHour{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle:restaurant.shop_business_hour ($n shops)\n";
-	
+	print STDERR "$PNAME: restdb:restaurant.shop_business_hour ($n shops)\n";
+
 	return %shop;
 	
 }
@@ -2068,7 +1996,7 @@ sub checkShopLatestNews{
 			from 
 				restaurant.shop_latest_news
 			where 
-				up_datetime >= to_date(?,'yyyy-mm-dd hh24:mi:ss')
+				up_datetime >= str_to_date(?,'%Y-%m-%d %T')
 			});
 				
 	$st->bind_param(1, $date1);
@@ -2082,8 +2010,8 @@ sub checkShopLatestNews{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle:restaurant.shop_latest_news ($n shops)\n";
-	
+	print STDERR "$PNAME: restdb:restaurant.shop_latest_news ($n shops)\n";
+
 	return %shop;
 	
 }
@@ -2114,7 +2042,7 @@ sub checkShopRegularClosed{
 			from 
 				restaurant.shop_regular_closed
 			where 
-				up_datetime >= to_date(?,'yyyy-mm-dd hh24:mi:ss')
+				up_datetime >= str_to_date(?,'%Y-%m-%d %T')
 			});
 				
 	$st->bind_param(1, $date1);
@@ -2128,8 +2056,8 @@ sub checkShopRegularClosed{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle:restaurant.shop_regular_closed ($n shops)\n";
-	
+	print STDERR "$PNAME: restdb:restaurant.shop_regular_closed ($n shops)\n";
+
 	return %shop;
 	
 }
@@ -2160,7 +2088,7 @@ sub checkShopIrregularClosed{
 			from 
 				restaurant.shop_irregular_closed
 			where 
-				up_datetime >= to_date(?,'yyyy-mm-dd hh24:mi:ss')
+				up_datetime >= str_to_date(?,'%Y-%m-%d %T')
 			});
 				
 	$st->bind_param(1, $date1);
@@ -2174,8 +2102,8 @@ sub checkShopIrregularClosed{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle:restaurant.shop_irregular_closed ($n shops)\n";
-	
+	print STDERR "$PNAME: restdb:restaurant.shop_irregular_closed ($n shops)\n";
+
 	return %shop;
 	
 }
@@ -2206,7 +2134,7 @@ sub checkShopExceptionBusinessHour{
 			from 
 				restaurant.shop_exception_business_hour
 			where 
-				up_datetime >= to_date(?,'yyyy-mm-dd hh24:mi:ss')
+				up_datetime >= str_to_date(?,'%Y-%m-%d %T')
 			});
 				
 	$st->bind_param(1, $date1);
@@ -2220,8 +2148,8 @@ sub checkShopExceptionBusinessHour{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle:restaurant.shop_exception_business_hour ($n shops)\n";
-	
+	print STDERR "$PNAME: restdb:restaurant.shop_exception_business_hour ($n shops)\n";
+
 	return %shop;
 	
 }
@@ -2353,7 +2281,7 @@ sub updateWord{
 		eval {
 		
 			#updateなのでコメントアウト中(SYS004とかでこのプログラム用の前回更新日時を設定する必要あり)
-			my $st = $con->prepare(qq{update common.word set updatedate = to_date(?,'yy-mm-dd hh24:mi:ss') where wid = 'SYS004'});
+			my $st = $con->prepare(qq{update common.word set updatedate = str_to_date(?,'%Y-%m-%d %T') where wid = 'SYS004'});
 			#shop_wordの更新時間をupdateするSQLに変更する
 			$st->bind_param(1, $date2);
 			$st->execute;

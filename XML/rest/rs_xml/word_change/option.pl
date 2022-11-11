@@ -50,28 +50,28 @@ sub main{
 
 	print STDERR "$PNAME: start\n";
 	
-	my $ora = db::open('ora');
+	my $restdb = db::open('restdb');
 	
 	my %shop = ();
 	my $n = 0;
 	
 	%shop = &getParam();
 	# 各テーブルのデータ変更をチェック
-	%shop = &createShinkiNum($ora, %shop);
+	%shop = &createShinkiNum($restdb, %shop);
 	# 新着値の生成(新着システムリリースまで)
-	%shop = &createShinchakuNum($ora, %shop);
-	%shop = &createMemberNum($ora, %shop);
+	%shop = &createShinchakuNum($restdb, %shop);
+	%shop = &createMemberNum($restdb, %shop);
 
 	# 会員毎にオーダーシャッフルする場合に使う
 	if($CAT_ORDER_RNK eq 1){
-		%shop = &createRandomNumCat($ora,%shop);
+		%shop = &createRandomNumCat($restdb,%shop);
 	}
 	%shop = &createRandomNum(%shop);
 
 
-	$n = &outputWord($ora, %shop);
+	$n = &outputWord($restdb, %shop);
 	
-	$ora->disconnect;
+	$restdb->disconnect;
 	print STDERR "$PNAME: end (total $n shops)\n";
 
 }
@@ -138,13 +138,13 @@ sub createShinkiNum{
 	# shopのnew_mark_limitがshop_wordのCLT006.start_dateの役目になっている
 	my $st = $con->prepare(qq{
 		select 
-			to_char(new_mark_limit,'yyyy-mm-dd hh24:mi:ss') as new_mark_limit
+			date_format(new_mark_limit,'%Y-%m-%d %T') as new_mark_limit
 		from 
 			restaurant.shop
 		where 
 			id = ?
-			and new_mark_limit >= sysdate + 21
-			and new_mark_limit <= sysdate + 365
+			and new_mark_limit >= (now() + interval 21 day)
+			and new_mark_limit <= (now() + interval 365 day)
 		});
 	
 	

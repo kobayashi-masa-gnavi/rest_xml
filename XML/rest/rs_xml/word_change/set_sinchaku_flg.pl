@@ -21,21 +21,21 @@ sub main{
 
 	print STDERR "$PNAME: start\n";
 	
-	my $ora = db::open('ora');
+	my $restdb = db::open('restdb');
 	
 	my $n = 0;
 
 	my $date = datetime(time());
 
-	my $d = &getLastDate($ora);
+	my $d = &getLastDate($restdb);
 
-	resetWord($ora);
-	my %words = &getWordDate($ora,$d);
-	$n = &setWordDate($ora,%words);
+	resetWord($restdb);
+	my %words = &getWordDate($restdb,$d);
+	$n = &setWordDate($restdb,%words);
 
-	setLastDate($ora,$date);
+	setLastDate($restdb,$date);
 
-	$ora->disconnect;
+	$restdb->disconnect;
 	print STDERR "$PNAME: end (total $n)\n";
 
 }
@@ -86,7 +86,7 @@ sub getWordDate{
 		
 		select 
 			sid, 
-			to_char(updatedate,'yyyy-mm-dd hh24:mi:ss') as updatedate 
+			date_format(updatedate,'%Y-%m-%d %T') as updatedate 
 		from 
 			common.shop_word 
 		where 
@@ -177,7 +177,7 @@ sub getLastDate{
 	$st = $con->prepare(qq{
 		
 		select 
-			to_char(updatedate,'yyyy-mm-dd hh24:mi:ss') as updatedate 
+			date_format(updatedate,'%Y-%m-%d %T') as updatedate 
 		from 
 			common.word 
 		where 
@@ -215,7 +215,7 @@ sub setLastDate{
 		update 
 			common.word 
 		set 
-			updatedate = to_date(?,'yy-mm-dd hh24:mi:ss')
+			updatedate = str_to_date(?,'%Y-%m-%d %T')
 		where 
 			wid = 'SYS020' 
 	});

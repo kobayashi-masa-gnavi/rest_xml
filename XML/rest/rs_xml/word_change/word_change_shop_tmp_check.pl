@@ -48,21 +48,21 @@ sub main{
 
 	print STDERR "$PNAME: start\n";
 
-	my $ora = db::open('ora');
+	my $restdb = db::open('restdb');
 	
-	my $date = &getTime($ora);
+	my $date = &getTime($restdb);
 
 	my %shop = ();
 	my $n = 0;
 	
 	# 各テーブルのデータ変更をチェック
-	&checkShop($ora, $date, %shop);
-	&checkShop_tmp($ora, $date, %shop);
+	&checkShop($restdb, $date, %shop);
+	&checkShop_tmp($restdb, $date, %shop);
 
 	# 更新時間の更新
-	&updateWord($ora, $date);
+	&updateWord($restdb, $date);
 
-	$ora->disconnect;
+	$restdb->disconnect;
 	print STDERR "$PNAME: end\n";
 
 }
@@ -89,10 +89,9 @@ sub getTime{
 	my $buf_date = "";
 
 	# 前回更新時間を取得(夜間の基幹から書き込むタイミングで変化検出できない可能性があるので2分マイナス。)
-	my $st = $con->prepare("select to_char(updatedate,'yyyy-mm-dd hh24:mi:ss') from common.word where wid = 'SYS007'");
+	my $st = $con->prepare("select date_format(updatedate,'%Y-%m-%d %T') from common.word where wid = 'SYS007'");
 	if ($st->execute) {
 		if (my ($m) = $st->fetchrow_array) {
-			# ORACLEのtimestamp型をyyyy-mm-dd hh24:mi:ssに整形
 			$date1 = $m if $m;
 			
 		}
@@ -154,8 +153,8 @@ sub checkShop{
 		from 
 			restaurant.shop
 		where 
-			updatedate > to_date(?,'yyyy-mm-dd hh24:mi:ss')
-			and updatedate <= to_date(?,'yyyy-mm-dd hh24:mi:ss')
+			updatedate > str_to_date(?,'%Y-%m-%d %T')
+			and updatedate <= str_to_date(?,'%Y-%m-%d %T')
 		});
 		
 	$st->bind_param(1, $date1);
@@ -169,8 +168,8 @@ sub checkShop{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.shop ($n shops)\n";
-	
+	print STDERR "$PNAME: restdb.restaurant.shop ($n shops)\n";
+
 	return $n;
 }
 
@@ -205,8 +204,8 @@ sub checkShop_tmp{
 		from 
 			restaurant.shop_tmp 
 		where 
-			updatedate > to_date(?,'yyyy-mm-dd hh24:mi:ss')
-			and updatedate <= to_date(?,'yyyy-mm-dd hh24:mi:ss')
+			updatedate > str_to_date(?,'%Y-%m-%d %T')
+			and updatedate <= str_to_date(?,'%Y-%m-%d %T')
 		});
 		
 	$st->bind_param(1, $date1);
@@ -220,8 +219,8 @@ sub checkShop_tmp{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.shop_tmp ($n shops)\n";
-	
+	print STDERR "$PNAME: restdb.restaurant.shop_tmp ($n shops)\n";
+
 	return $n;
 }
 
@@ -249,7 +248,7 @@ sub updateWord{
 	eval {
 	
 		#updateなのでコメントアウト中(SYS004とかでこのプログラム用の前回更新日時を設定する必要あり)
-		my $st = $con->prepare(qq{update common.word set updatedate = to_date(?,'yy-mm-dd hh24:mi:ss') where wid = 'SYS007'});
+		my $st = $con->prepare(qq{update common.word set updatedate = str_to_date(?,'%Y-%m-%d %T') where wid = 'SYS007'});
 		#shop_wordの更新時間をupdateするSQLに変更する
 		$st->bind_param(1, $date2);
 		$st->execute;
