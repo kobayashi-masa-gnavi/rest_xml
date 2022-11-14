@@ -15,14 +15,14 @@ SELECT
  COUPON_CAUTION9,
  COUPON_CAUTION10,
  COUPON_IMG,
- to_char(START_DATE,'yyyy-mm-dd') as START_DATE,
- to_char(END_DATE,'yyyy-mm-dd') as END_DATE,
+ DATE_FORMAT(START_DATE,'%Y-%m-%d') as START_DATE,
+ DATE_FORMAT(END_DATE,'%Y-%m-%d') as END_DATE,
  DISPLAY_DATE_F,
  AUTORELOAD_F,
  ACTIVE_F,
- to_char(LAST_UPDATE_DATE,'yyyy-mm-dd hh24:mi:ss') as LAST_UPDATE_DATE,
- to_char(REGIST_DATE,'yyyy-mm-dd hh24:mi:ss') as REGIST_DATE,
- to_char(UPDATE_DATE,'yyyy-mm-dd hh24:mi:ss') as UPDATE_DATE
+ DATE_FORMAT(LAST_UPDATE_DATE,'%Y-%m-%d %T') as LAST_UPDATE_DATE,
+ DATE_FORMAT(REGIST_DATE,'%Y-%m-%d %T') as REGIST_DATE,
+ DATE_FORMAT(UPDATE_DATE,'%Y-%m-%d %T') as UPDATE_DATE
  FROM restaurant.coupon_secret
  WHERE (@WHERE)
  ORDER BY COUPON_ORDER

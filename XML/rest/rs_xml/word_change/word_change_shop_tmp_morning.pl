@@ -48,7 +48,7 @@ sub main{
 
 	print STDERR "$PNAME: start\n";
 	
-	my $ora = db::open('ora');
+	my $restdb = db::open('restdb');
 	
 	my $date = &getTime();
 
@@ -56,11 +56,11 @@ sub main{
 	my $n = 0;
 	
 	# 各テーブルのデータ変更をチェック
-	%shop = &checkShop_tmp($ora, $date, %shop);
+	%shop = &checkShop_tmp($restdb, $date, %shop);
 
-	$n = &outputWord($ora, $date, %shop);
+	$n = &outputWord($restdb, $date, %shop);
 	
-	$ora->disconnect;
+	$restdb->disconnect;
 	print STDERR "$PNAME: end (total $n shops)\n";
 
 }
@@ -126,8 +126,8 @@ sub checkShop_tmp{
 		from 
 			restaurant.shop_tmp
 		where 
-			updatedate >= to_date(?,'yyyy-mm-dd hh24:mi:ss')
-			and updatedate <= to_date(?,'yyyy-mm-dd hh24:mi:ss')
+			updatedate >= str_to_date(?,'%Y-%m-%d %T')
+			and updatedate <= str_to_date(?,'%Y-%m-%d %T')
 		});
 		
 	$st->bind_param(1, $date1);
@@ -145,8 +145,8 @@ sub checkShop_tmp{
 		}
 		$st->finish;
 	}
-	print STDERR "$PNAME: oracle.restaurant.shop_tmp ($n shops)\n";
-	
+	print STDERR "$PNAME: restdb.restaurant.shop_tmp ($n shops)\n";
+
 	return %shop;
 }
 

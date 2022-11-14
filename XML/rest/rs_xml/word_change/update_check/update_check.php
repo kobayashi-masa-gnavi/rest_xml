@@ -60,13 +60,13 @@ include_once("MDB2.php");
 
 
 //DB接続
-$db = MDB2::connect($DSN['ORACLE']['DSN']);
+$db = MDB2::connect($DSN['RESTDB']['DSN']);
 if (MDB2::isError($db)) {
     fputs(STDERR, $db->getMessage());
     exit;
 }
 $db->setOption('portability', MDB2_PORTABILITY_ALL ^ MDB2_PORTABILITY_FIX_CASE);
-$db->query("set names utf-8");
+$db->query("set names utf8");
 
 
 //現在時刻
@@ -229,7 +229,7 @@ function getbatchLastTime($db){
     $sql = "
         SELECT
           WID,
-          TO_CHAR(UPDATEDATE, 'YYYY-MM-DD HH24:MI:SS') AS UPDATEDATE
+          DATE_FORMAT(UPDATEDATE, '%Y-%m-%d %T') AS UPDATEDATE
         FROM
           COMMON.WORD
         WHERE
@@ -283,7 +283,7 @@ function getChangeShopWord($db, $between1, $between2){
         SELECT
           SID,
           WID,
-          TO_CHAR(UPDATEDATE, 'YYYY-MM-DD HH24:MI:SS') AS UPDATEDATE
+          DATE_FORMAT(UPDATEDATE, '%Y-%m-%d %T') AS UPDATEDATE
         FROM
           COMMON.SHOP_WORD
         WHERE

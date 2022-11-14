@@ -1,4 +1,4 @@
-�z��,SQL�t�@�C����,�i�[���UKEY(�p���̏ꍇ�A�擾�j�d�x�̑Ή��J�����j,�擾�v�fKEY,�e�z��,WHERE��,�i�[���U�j�d�x�̌p��,�f�[�^�}�[�W,�R�l�N�V����
-pr_banner_0,pr_banner_0.sql,ID,root,root,ID IN (@KEY),,,ORACLE
-pr_banner_1,pr_banner_1.sql,ID,root,root,ID IN (@KEY),,,ORACLE
-shop_word,shop_word.sql,SID,root,root,SID IN (@KEY),,,ORACLE
+配列名,SQLファイル名,格納分散KEY(継続の場合、取得ＫＥＹの対応カラム）,取得要素KEY,親配列名,WHERE句,格納分散ＫＥＹの継続,データマージ,コネクション
+pr_banner_0,pr_banner_0.sql,ID,root,root,ID IN (@KEY),,,RESTDB
+pr_banner_1,pr_banner_1.sql,ID,root,root,ID IN (@KEY),,,RESTDB
+shop_word,shop_word.sql,SID,root,root,SID IN (@KEY),,,RESTDB

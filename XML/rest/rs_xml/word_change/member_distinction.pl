@@ -52,31 +52,31 @@ sub main{
 	print STDERR "$PNAME: start\n";
 	
 	# DB接続
-	my $ora = db::open('ora');
+	my $restdb = db::open('restdb');
 	
-	my $date = &getTime($ora);
+	my $date = &getTime($restdb);
 	
 	# 標準出力から渡された値を受け取る
 	my %shop = &getData();
 	
 	# 正会員とかを抽出し、それぞれに掲出順序を振る
-	%shop = &setOrder($ora, %shop);
+	%shop = &setOrder($restdb, %shop);
 	
 	# 更新対象店舗に条件次第で新着のオーダーを振る処理
-	%shop = &checkShinchaku($ora, $date, %shop);
+	%shop = &checkShinchaku($restdb, $date, %shop);
 
 	# 会員毎にオーダーシャッフルする場合に使う
 	if($CAT_ORDER_RNK eq 1){
-		%shop = &createRandomNumCat($ora,%shop);
+		%shop = &createRandomNumCat($restdb,%shop);
 	}
 	# 標準出力
 	my $n = &outputWord(%shop);
 	
 	# 更新時間の更新
-	&updateWord($ora, $date, $n);
+	&updateWord($restdb, $date, $n);
 	
 	# DB切断
-	$ora->disconnect;
+	$restdb->disconnect;
 	
 	print STDERR "$PNAME: end (total $n shops)\n";
 
@@ -104,10 +104,9 @@ sub getTime{
 	my $buf_date = "";
 
 	# 前回更新時間を取得(夜間の基幹から書き込むタイミングで変化検出できない可能性があるので2分マイナス。)
-	my $st = $con->prepare("select to_char(updatedate - 1/1440,'yyyy-mm-dd hh24:mi:ss') from common.word where wid = 'SYS017'");
+	my $st = $con->prepare("select date_format(updatedate - 1/1440, '%Y-%m-%d %T') from common.word where wid = 'SYS017'");
 	if ($st->execute) {
 		if (my ($m) = $st->fetchrow_array) {
-			# ORACLEのtimestamp型をyyyy-mm-dd hh24:mi:ssに整形
 			$date1 = $m if $m;
 			
 		}
@@ -385,8 +384,8 @@ sub setOrder{
 #						wid in ('SVF13101','SVF036','SVF03603')
 #						and state = 'A'
 #					)
-#			and deletedate > sysdate -1 
-#			and deletedate < sysdate
+#			and deletedate > (now() - interval 1 day)
+#			and deletedate < now()
 #	});
 #	
 #	if ($st->execute) {
@@ -443,11 +442,11 @@ sub checkShinchaku{
 			select
 			    s.id as id,
 			    sl.new_mark_limit as new_mark_limit,
-			    nvl(w.state, 'X') as state,
-			    nvl(wt.state, 'X') as new_flag
+			    ifnull(w.state, 'X') as state,
+			    ifnull(wt.state, 'X') as new_flag
 			   from
-			    restaurant.shop s,
-			    (select 
+			    restaurant.shop s
+			    left join (select 
 			        sid, 
 			        state, 
 			        updatedate 
@@ -456,8 +455,9 @@ sub checkShinchaku{
 			       where state = 'A' and 
 			       sid = ? and 
 			       wid = 'SVF154'
-			    ) w,
-			    (select 
+			    ) w
+			    on s.id = w.sid
+			    left join (select 
 			        sid,
 			        state
 			       from
@@ -466,22 +466,21 @@ sub checkShinchaku{
 			        sid = ? and 
 			        wid = 'SVF154' and 
 			        state = 'A' 
-			    ) wt,
-			    (select
+			    ) wt
+			    on s.id = wt.sid
+			    left join (select
 			        id,
 			        new_mark_limit
 			       from 
 			        restaurant.shop
 			       where 
 			        id = ? and
-			        new_mark_limit >= sysdate + 21 and 
-			        new_mark_limit <= sysdate + 365
+			        new_mark_limit >= (now() + interval 21 day) and
+			        new_mark_limit <= (now() + interval 365 day)
 			    ) sl
-			   where
-			    s.id = ? and 
-			    s.id = w.sid(+) and 
-			    s.id = wt.sid(+) and
-			    s.id = sl.id(+)
+                on s.id = sl.id
+                where
+			    s.id = ?
 			
 		});
 		
@@ -688,7 +687,7 @@ sub updateWord{
 		eval {
 		
 			#updateなのでコメントアウト中(SYS004とかでこのプログラム用の前回更新日時を設定する必要あり)
-			my $st = $con->prepare(qq{update common.word set updatedate = to_date(?,'yy-mm-dd hh24:mi:ss') where wid = 'SYS017'});
+			my $st = $con->prepare(qq{update common.word set updatedate = str_to_date(?,'%Y-%m-%d %T') where wid = 'SYS017'});
 			#shop_wordの更新時間をupdateするSQLに変更する
 			$st->bind_param(1, $date2);
 			$st->execute;
