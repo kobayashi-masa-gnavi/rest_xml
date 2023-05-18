@@ -15,20 +15,25 @@ PERL=/usr/bin/perl
 CURRENT_DIR=/home/www/batch/bin/XML/rest/shop
 LOCK=$log/$pname.lock
 
+source '../../log/logger.sh'
+
 (
 if [ -e $LOCK ] ; then
     echo "already running"
+    createLog warning "already running"
 else
     /bin/touch $LOCK
 
     if [ -e $LOCK ] ; then
         echo "-------- (`/bin/date "+%Y-%m-%d %H:%M"`)"
         echo 'running'
+        createLog info 'running'
         cd /home/www/batch/bin/XML/rest/rs_xml/word_change/update_check
         idlist=`$PHP -q ./update_check.php`
         #echo -en "${idlist}" > $log/idlist.test
         if [ -z "${idlist}" ] ; then
             echo "no target id.";
+            createLog info "no target id."
         else
             echo "${idlist}" | ../member_distinction.pl | /usr/bin/split -l 500 - $log/$pname.tmp.
             CNT=1
@@ -64,6 +69,7 @@ else
         fi
         /bin/rm $LOCK
         echo "end (`/bin/date "+%Y-%m-%d %H:%M"`)"
+        createLog info "end"
     fi
 fi
 ) 2>&1 |
