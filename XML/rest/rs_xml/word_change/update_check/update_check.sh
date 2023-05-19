@@ -15,7 +15,7 @@ PERL=/usr/bin/perl
 CURRENT_DIR=/home/www/batch/bin/XML/rest/shop
 LOCK=$log/$pname.lock
 
-source '../../log/logger.sh'
+source '/home/www/batch/bin/XML/rest/rs_xml/log/logger.sh'
 
 (
 if [ -e $LOCK ] ; then
