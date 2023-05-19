@@ -50,15 +50,21 @@ define("MAIL_TO","plan1-pfdev-search@gnavi.co.jp,develop-search@gnavi.co.jp");
 // メールタイトル
 define("MAIL_TITLE","XML再生成更新チェックバッチ 実行結果");
 
+// kibana用servece_detail
+define("PNAME","update_check.sh");
+
 //PEARDB用イングルードパス
 ini_set('include_path', "/home/www/batch/bin/XML/rest/shop/PEAR/:" . ini_get('include_path')); 
 
 // DB接続情報を読み込む
 require_once('/home/www/batch/bin/XML/rest/shop/config/dbconfig.php');
 
+require_once('/home/www/batch/bin/XML/rest/rs_xml/log/Logger.php');
+
 include_once("MDB2.php");
 
 
+$logger = new Logger(PNAME);
 //DB接続
 $db = MDB2::connect($DSN['RESTDB']['DSN']);
 if (MDB2::isError($db)) {
@@ -82,15 +88,19 @@ if( is_null($lastTime) ){
 //$lastTime= date('Y-m-d H:i:s', strtotime("-24 hours"));
 
 printLog("前回時刻：$lastTime \n");
+$logger->info("前回時刻：$lastTime");
 printLog("現在時刻：$nowTime \n");
 printLog("指定時刻：$specifiedTime \n");
+$logger->info("指定時刻：$specifiedTime \n");
 
 
 //shop_wordが変更された店舗を抽出
 $changeShops = getChangeShopWord($db, $lastTime, $specifiedTime);
+$logger->info("抽出店舗数:" . count($changeShops));
 
 //実行中のidlist.\d\d\d を読み込む
 $idlist = getIdList();
+$logger->info("idlist.XXX 店舗数:" . count($idlist));
 
 if(count($changeShops)){
     printLog("rest チェック中\n");
