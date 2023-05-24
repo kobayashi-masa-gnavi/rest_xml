@@ -130,7 +130,7 @@ try{
                 }
             }
         }
-
+        
         if(count($updateTarget)){
             //標準出力で次のバッチに店舗番号を渡す
             foreach($updateTarget as $key=>$val){
@@ -148,7 +148,7 @@ try{
 
             if(count($updateTarget)){
                 //更新対象店舗をメールで通知
-                sendMail(MAIL_TO,MAIL_TITLE,ENV,$updateTarget);
+                sendMail(MAIL_TO,MAIL_TITLE,$updateTarget,ENV);
             }
 
         }
