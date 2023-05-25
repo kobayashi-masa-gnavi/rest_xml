@@ -263,7 +263,7 @@ function getbatchLastTime($db){
     printLog(__FUNCTION__ . " 前回バッチ実行時刻の取得:" . WORD_LASTUPDATE . "\n");
 
     $sql = "
-        SELECT
+        SELECT 
           WID,
           DATE_FORMAT(UPDATEDATE, '%Y-%m-%d %T') AS UPDATEDATE
         FROM
@@ -274,7 +274,7 @@ function getbatchLastTime($db){
     $res = $db -> query($sql);
     if (MDB2::isError($res)) {
         printLog(__FUNCTION__ . " SQLエラー:" . $res->getMessage() . "\n");
-        exit;
+        throw new Exception(" SQLエラー:" . $res->getMessage());
     }
     $row =& $res -> fetchRow(MDB2_FETCHMODE_ASSOC);
 
@@ -290,7 +290,7 @@ function updateBatchLastTime($db,$updateDate){
     printLog(__FUNCTION__ . " 前回バッチ実行時刻の更新:" . WORD_LASTUPDATE . " ($updateDate) \n");
 
     $sql = "
-        UPDATE
+        UPDATE 
           COMMON.WORD
         SET
           UPDATEDATE = '$updateDate'
@@ -301,7 +301,7 @@ function updateBatchLastTime($db,$updateDate){
     $res = $db -> query($sql);
     if (MDB2::isError($res)) {
         printLog(__FUNCTION__ . " SQLエラー:" . $res->getMessage() . "\n");
-        exit;
+        throw new Exception(" SQLエラー:" . $res->getMessage());
     }
     
 }
@@ -316,7 +316,7 @@ function getChangeShopWord($db, $between1, $between2){
 
     $returnVal = array();
     $sql = "
-        SELECT
+        SELECT 
           SID,
           WID,
           DATE_FORMAT(UPDATEDATE, '%Y-%m-%d %T') AS UPDATEDATE
@@ -329,7 +329,7 @@ function getChangeShopWord($db, $between1, $between2){
     $res = $db -> query($sql);
     if (MDB2::isError($res)) {
         printLog(__FUNCTION__ . " SQLエラー:" . $res->getMessage() . "\n");
-        exit;
+        throw new Exception(" SQLエラー:" . $res->getMessage());
     }
     while($row =& $res -> fetchRow(MDB2_FETCHMODE_ASSOC)){
         if(preg_match(SHOP_ID_REGEXP,$row['SID'])){
