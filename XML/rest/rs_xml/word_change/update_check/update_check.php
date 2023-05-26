@@ -148,7 +148,7 @@ try{
 
             if(count($updateTarget)){
                 //更新対象店舗をメールで通知
-                sendMail(MAIL_TO,MAIL_TITLE,$updateTarget,ENV);
+                sendMail(MAIL_TO,MAIL_TITLE,$updateTarget,ENV,$logger);
             }
 
         }
@@ -167,7 +167,7 @@ try{
  * XML更新対象店舗をメールで通知する
  *
  */
-function sendMail($to,$subject,$updateTarget,$env,$headers=null)
+function sendMail($to,$subject,$updateTarget,$env,$logger,$headers=null)
 {
     $body  = "下記の店舗はSHOP_WORD更新後" . SPECIFIED_MINUTES . "分経過しましたが、XMLが生成されませんでした。\n\n";
     $body .= "[shop_word.sid][shop_word.wid][shop_word.updatedate][XML更新時刻]\n";
@@ -184,10 +184,13 @@ function sendMail($to,$subject,$updateTarget,$env,$headers=null)
 
     $subject = "【" . $env . "】" . $subject . "[" . php_uname('n') . "]";
     $subject = mb_encode_mimeheader( mb_convert_encoding($subject, "ISO-2022-JP") );
-    $body    = mb_convert_encoding($body, "ISO-2022-JP");
 
-    mail($to,$subject,$body,$headers);
     printLog($body);
+    $logger->info($body);
+
+    $body    = mb_convert_encoding($body, "ISO-2022-JP");
+    mail($to,$subject,$body,$headers);
+    
 
 }
 
