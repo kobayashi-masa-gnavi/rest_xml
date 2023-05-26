@@ -266,7 +266,7 @@ function getbatchLastTime($db){
     printLog(__FUNCTION__ . " 前回バッチ実行時刻の取得:" . WORD_LASTUPDATE . "\n");
 
     $sql = "
-        SELECT 
+        SELECT
           WID,
           DATE_FORMAT(UPDATEDATE, '%Y-%m-%d %T') AS UPDATEDATE
         FROM
@@ -293,7 +293,7 @@ function updateBatchLastTime($db,$updateDate){
     printLog(__FUNCTION__ . " 前回バッチ実行時刻の更新:" . WORD_LASTUPDATE . " ($updateDate) \n");
 
     $sql = "
-        UPDATE 
+        UPDATE
           COMMON.WORD
         SET
           UPDATEDATE = '$updateDate'
@@ -319,7 +319,7 @@ function getChangeShopWord($db, $between1, $between2){
 
     $returnVal = array();
     $sql = "
-        SELECT 
+        SELECT
           SID,
           WID,
           DATE_FORMAT(UPDATEDATE, '%Y-%m-%d %T') AS UPDATEDATE
