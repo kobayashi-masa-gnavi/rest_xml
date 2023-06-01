@@ -50,102 +50,124 @@ define("MAIL_TO","plan1-pfdev-search@gnavi.co.jp,develop-search@gnavi.co.jp");
 // メールタイトル
 define("MAIL_TITLE","XML再生成更新チェックバッチ 実行結果");
 
+// kibana用servece_detail
+define("PNAME","update_check.sh");
+
 //PEARDB用イングルードパス
 ini_set('include_path', "/home/www/batch/bin/XML/rest/shop/PEAR/:" . ini_get('include_path')); 
 
 // DB接続情報を読み込む
 require_once('/home/www/batch/bin/XML/rest/shop/config/dbconfig.php');
+// DB接続情報を利用して環境を判断する
+if($dsn["hostspec"] == "***"){
+    define("ENV","本番");
+}else{
+    define("ENV","テスト");
+}
+
+require_once('/home/www/batch/bin/XML/rest/rs_xml/log/Logger.php');
 
 include_once("MDB2.php");
 
 
-//DB接続
-$db = MDB2::connect($DSN['RESTDB']['DSN']);
-if (MDB2::isError($db)) {
-    fputs(STDERR, $db->getMessage());
-    exit;
-}
-$db->setOption('portability', MDB2_PORTABILITY_ALL ^ MDB2_PORTABILITY_FIX_CASE);
-$db->query("set names utf8");
+$logger = new Logger(PNAME);
 
-
-//現在時刻
-$nowTime = date('Y-m-d H:i:s');
-//抽出条件の時刻
-$specifiedTime = date('Y-m-d H:i:s', strtotime(sprintf("-%d minute",SPECIFIED_MINUTES)));
-//SYS021の時刻
-$lastTime = getbatchLastTime($db);
-if( is_null($lastTime) ){
-    printLog("前回バッチ実行時刻の取得エラー");
-    exit;
-}
-//$lastTime= date('Y-m-d H:i:s', strtotime("-24 hours"));
-
-printLog("前回時刻：$lastTime \n");
-printLog("現在時刻：$nowTime \n");
-printLog("指定時刻：$specifiedTime \n");
-
-
-//shop_wordが変更された店舗を抽出
-$changeShops = getChangeShopWord($db, $lastTime, $specifiedTime);
-
-//実行中のidlist.\d\d\d を読み込む
-$idlist = getIdList();
-
-if(count($changeShops)){
-    printLog("rest チェック中\n");
-    $updateTarget = array();
-    //店舗単位のループ
-    foreach($changeShops as $sid=>$shopWord){
-        //restの更新時刻
-        $xmlUpdateDate = getXmlUpdateDate($sid);
-        //取得できなければ次の店舗を処理
-        if(!$xmlUpdateDate){
-            continue;
-        }
-        //wid単位のループ
-        foreach($shopWord as $value){
-            //XML更新対象
-            if($value['UPDATEDATE'] > $xmlUpdateDate){
-                $value['XML_UPDATEDATE'] = $xmlUpdateDate;
-                $updateTarget[]=$value;
-            }
-        }
+try{
+    //DB接続
+    $db = MDB2::connect($DSN['RESTDB']['DSN']);
+    if (MDB2::isError($db)) {
+        fputs(STDERR, $db->getMessage());
+        throw new Exception($db->getMessage());
     }
+    $db->setOption('portability', MDB2_PORTABILITY_ALL ^ MDB2_PORTABILITY_FIX_CASE);
+    $db->query("set names utf8");
 
-    if(count($updateTarget)){
-        //標準出力で次のバッチに店舗番号を渡す
-        foreach($updateTarget as $key=>$val){
-            //出力はユニーク
-            if(!isset($tmp[$val['SID']])){
-                // idlist.XXX に当該店舗番号が含まれていないこと
-                if(!isset($idlist[$val['SID']])){
-                    print $val['SID'] . "," . XML_PARAM . "\n";
-                    $tmp[$val['SID']] = 1;
-                } else {
-                    unset($updateTarget[$key]);
+
+    //現在時刻
+    $nowTime = date('Y-m-d H:i:s');
+    //抽出条件の時刻
+    $specifiedTime = date('Y-m-d H:i:s', strtotime(sprintf("-%d minute",SPECIFIED_MINUTES)));
+    //SYS021の時刻
+    $lastTime = getbatchLastTime($db);
+    if( is_null($lastTime) ){
+        printLog("前回バッチ実行時刻の取得エラー");
+        exit;
+    }
+    //$lastTime= date('Y-m-d H:i:s', strtotime("-24 hours"));
+
+    printLog("前回時刻：$lastTime \n");
+    $logger->info("前回時刻：$lastTime");
+    printLog("現在時刻：$nowTime \n");
+    printLog("指定時刻：$specifiedTime \n");
+    $logger->info("指定時刻：$specifiedTime \n");
+
+
+    //shop_wordが変更された店舗を抽出
+    $changeShops = getChangeShopWord($db, $lastTime, $specifiedTime);
+    $logger->info("抽出店舗数:" . count($changeShops));
+
+    //実行中のidlist.\d\d\d を読み込む
+    $idlist = getIdList();
+    $logger->info("idlist.XXX 店舗数:" . count($idlist));
+
+    if(count($changeShops)){
+        printLog("rest チェック中\n");
+        $updateTarget = array();
+        //店舗単位のループ
+        foreach($changeShops as $sid=>$shopWord){
+            //restの更新時刻
+            $xmlUpdateDate = getXmlUpdateDate($sid);
+            //取得できなければ次の店舗を処理
+            if(!$xmlUpdateDate){
+                continue;
+            }
+            //wid単位のループ
+            foreach($shopWord as $value){
+                //XML更新対象
+                if($value['UPDATEDATE'] > $xmlUpdateDate){
+                    $value['XML_UPDATEDATE'] = $xmlUpdateDate;
+                    $updateTarget[]=$value;
                 }
             }
         }
-
+        
         if(count($updateTarget)){
-            //更新対象店舗をメールで通知
-            sendMail(MAIL_TO,MAIL_TITLE,$updateTarget);
+            //標準出力で次のバッチに店舗番号を渡す
+            foreach($updateTarget as $key=>$val){
+                //出力はユニーク
+                if(!isset($tmp[$val['SID']])){
+                    // idlist.XXX に当該店舗番号が含まれていないこと
+                    if(!isset($idlist[$val['SID']])){
+                        print $val['SID'] . "," . XML_PARAM . "\n";
+                        $tmp[$val['SID']] = 1;
+                    } else {
+                        unset($updateTarget[$key]);
+                    }
+                }
+            }
+
+            if(count($updateTarget)){
+                //更新対象店舗をメールで通知
+                sendMail(MAIL_TO,MAIL_TITLE,$updateTarget,ENV,$logger);
+            }
+
         }
-
     }
+
+
+    //前回バッチ実行時刻更新
+    updateBatchLastTime($db,$specifiedTime);
+} catch (Exception $e){
+    $logger->error($e->getMessage() . "\n" . $e->getTraceAsString());
+    sendErrorMail(MAIL_TO,ENV,PNAME);
 }
-
-
-//前回バッチ実行時刻更新
-updateBatchLastTime($db,$specifiedTime);
 
 
 /**
  * XML更新対象店舗をメールで通知する
  *
  */
-function sendMail($to,$subject,$updateTarget,$headers=null)
+function sendMail($to,$subject,$updateTarget,$env,$logger,$headers=null)
 {
     $body  = "下記の店舗はSHOP_WORD更新後" . SPECIFIED_MINUTES . "分経過しましたが、XMLが生成されませんでした。\n\n";
     $body .= "[shop_word.sid][shop_word.wid][shop_word.updatedate][XML更新時刻]\n";
@@ -160,12 +182,29 @@ function sendMail($to,$subject,$updateTarget,$headers=null)
     mb_language('ja');
     mb_internal_encoding("utf-8");
 
+    $subject = "【" . $env . "】" . $subject . "[" . php_uname('n') . "]";
     $subject = mb_encode_mimeheader( mb_convert_encoding($subject, "ISO-2022-JP") );
-    $body    = mb_convert_encoding($body, "ISO-2022-JP");
 
-    mail($to,$subject,$body,$headers);
     printLog($body);
+    $logger->info($body);
 
+    $body    = mb_convert_encoding($body, "ISO-2022-JP");
+    mail($to,$subject,$body,$headers);
+    
+
+}
+
+/**
+ * 異常をメールで通知する
+ *
+ */
+function sendErrorMail($to,$env,$pname,$headers=null){
+    $subject  = "【" . $env . "】[異常終了][加盟店XML生成バッチ：" . $pname . "][" . php_uname('n') . "]";
+    $subject  = mb_convert_encoding($subject,"ISO-2022-JP", "UTF-8");
+    $subject = '=?ISO-2022-JP?B?'.base64_encode($subject).'?=';
+    $body     = "表題のバッチ処理が異常終了しました。エラー内容を確認してください。";
+    $body     = mb_convert_encoding($body,"ISO-2022-JP", "UTF-8");
+    mail($to,$subject,$body,$headers);
 }
 
 
@@ -238,7 +277,7 @@ function getbatchLastTime($db){
     $res = $db -> query($sql);
     if (MDB2::isError($res)) {
         printLog(__FUNCTION__ . " SQLエラー:" . $res->getMessage() . "\n");
-        exit;
+        throw new Exception(" SQLエラー:" . $res->getMessage());
     }
     $row =& $res -> fetchRow(MDB2_FETCHMODE_ASSOC);
 
@@ -265,7 +304,7 @@ function updateBatchLastTime($db,$updateDate){
     $res = $db -> query($sql);
     if (MDB2::isError($res)) {
         printLog(__FUNCTION__ . " SQLエラー:" . $res->getMessage() . "\n");
-        exit;
+        throw new Exception(" SQLエラー:" . $res->getMessage());
     }
     
 }
@@ -293,7 +332,7 @@ function getChangeShopWord($db, $between1, $between2){
     $res = $db -> query($sql);
     if (MDB2::isError($res)) {
         printLog(__FUNCTION__ . " SQLエラー:" . $res->getMessage() . "\n");
-        exit;
+        throw new Exception(" SQLエラー:" . $res->getMessage());
     }
     while($row =& $res -> fetchRow(MDB2_FETCHMODE_ASSOC)){
         if(preg_match(SHOP_ID_REGEXP,$row['SID'])){
