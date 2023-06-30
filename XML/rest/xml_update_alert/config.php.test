@@ -24,7 +24,7 @@ define("MAIL_FROM", "gn@gnavi.co.jp");
 define("MAIL_TO", "develop-search@gnavi.co.jp");
 
 //件名：
-define("MAIL_TITLE", "【ALERT】XML Update （テスト環境）");
+define("MAIL_TITLE", "【テスト】[ALERT][加盟店XML生成バッチ:cron_word_change_xml_batch]" . "[" . php_uname('n') . "]");
 
 //内容：
 define("MAIL_BODY", "更新日時：%s %s　更新店舗数：%s\n");
