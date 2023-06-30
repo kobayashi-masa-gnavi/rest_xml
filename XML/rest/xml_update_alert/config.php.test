@@ -8,7 +8,7 @@ $shNames = array("1"=>"cron_word_change_xml_batch.sh",
                  "5"=>"test");
 
 //設定値以上の店舗数のとき検出する
-define("SHOP_NUM_THRESHOLD", 10000);
+define("SHOP_NUM_THRESHOLD", 1);
 
 //ログのディレクトリパス
 define("LOG_PATH", "/home/www/batch/log/XML/rest/xml_update_alert/");
