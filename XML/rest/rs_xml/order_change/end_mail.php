@@ -4,7 +4,12 @@ mb_language('ja');
 mb_internal_encoding("utf-8");
 
 define('MAIL_TO', 'develop-search@gnavi.co.jp');
-define('MAIL_SUBJECT', '【レストランXML】シャッフルバッチ終了');
+$hostname = php_uname ( 'n' );
+if (preg_match ( '/^test/', $hostname )){
+    define("MAIL_SUBJECT", "【テスト】[シャッフルバッチ終了][加盟店XML生成バッチ:cron_order_change_xml][" . $hostname . "]");
+} else {
+    define("MAIL_SUBJECT", "【本番】[シャッフルバッチ終了][加盟店XML生成バッチ:cron_order_change_xml][" . $hostname . "]");
+}
 
 $to = MAIL_TO;
 $subject = MAIL_SUBJECT;
