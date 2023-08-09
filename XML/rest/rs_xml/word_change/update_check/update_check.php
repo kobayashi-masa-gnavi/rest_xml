@@ -186,7 +186,8 @@ function sendMail($to,$subject,$updateTarget,$env,$logger,$headers=null)
     $subject = mb_encode_mimeheader( mb_convert_encoding($subject, "ISO-2022-JP") );
 
     printLog($body);
-    $logger->info($body);
+    $kibana_msg = "SHOP_WORD更新後" . SPECIFIED_MINUTES . "分経過しましたが、生成されなかったXMLが発生しました。詳細はメール「" .MAIL_TITLE. "」を参照ください。";
+    $logger->error($kibana_msg);
 
     $body    = mb_convert_encoding($body, "ISO-2022-JP");
     mail($to,$subject,$body,$headers);
