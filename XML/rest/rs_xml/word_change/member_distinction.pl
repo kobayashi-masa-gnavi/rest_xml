@@ -21,13 +21,17 @@ use Time::Local;
 
 require '/home/www/batch/bin/XML/rest/rs_xml/db.pl';
 #require '/home/crossnet08/cron_xml/db.pl';
+require '/home/www/batch/bin/XML/rest/rs_xml/log/logger.pl';
 
 # [入出力関連] 出力の自動フラッシュ
 # 0 以外が代入されると出力をバッファリングしなくなります。
 $| = 1;
 
 my $PNAME = "member_distinction";
+my $SHNAME = $ENV{'pname'};
 my $XML_DIR = '/home/www/XML/parts/rest/rest/';
+my $logger = logger->new($SHNAME);
+my $mailer = '/home/www/batch/bin/XML/rest/rs_xml/pl_mail.php';
 
 # 会員種別に応じたシャッフルを行う場合：1
 # 会員種別を考慮しないシャッフルを行う場合：1以外
@@ -49,37 +53,47 @@ exit();
 #--------------------------------
 sub main{
 
-	print STDERR "$PNAME: start\n";
-	
-	# DB接続
-	my $restdb = db::open('restdb');
-	
-	my $date = &getTime($restdb);
-	
-	# 標準出力から渡された値を受け取る
-	my %shop = &getData();
-	
-	# 正会員とかを抽出し、それぞれに掲出順序を振る
-	%shop = &setOrder($restdb, %shop);
-	
-	# 更新対象店舗に条件次第で新着のオーダーを振る処理
-	%shop = &checkShinchaku($restdb, $date, %shop);
+	eval{
+		print STDERR "$PNAME: start\n";
 
-	# 会員毎にオーダーシャッフルする場合に使う
-	if($CAT_ORDER_RNK eq 1){
-		%shop = &createRandomNumCat($restdb,%shop);
+		$logger->info("$PNAME: start\n");
+		
+		# DB接続
+		my $restdb = db::open('restdb');
+		
+		my $date = &getTime($restdb);
+		
+		# 標準出力から渡された値を受け取る
+		my %shop = &getData();
+		
+		# 正会員とかを抽出し、それぞれに掲出順序を振る
+		%shop = &setOrder($restdb, %shop);
+		
+		# 更新対象店舗に条件次第で新着のオーダーを振る処理
+		%shop = &checkShinchaku($restdb, $date, %shop);
+
+		# 会員毎にオーダーシャッフルする場合に使う
+		if($CAT_ORDER_RNK eq 1){
+			%shop = &createRandomNumCat($restdb,%shop);
+		}
+		# 標準出力
+		my $n = &outputWord(%shop);
+		
+		# 更新時間の更新
+		&updateWord($restdb, $date, $n);
+		
+		# DB切断
+		$restdb->disconnect;
+		
+		print STDERR "$PNAME: end (total $n shops)\n";
+		$logger->info("$PNAME: end (total $n shops)\n");
+	};	
+	if($@){
+		print STDERR "$@\n";
+		$logger->error("$@\n");
+		my $command = "php $mailer $SHNAME";
+		system($command);
 	}
-	# 標準出力
-	my $n = &outputWord(%shop);
-	
-	# 更新時間の更新
-	&updateWord($restdb, $date, $n);
-	
-	# DB切断
-	$restdb->disconnect;
-	
-	print STDERR "$PNAME: end (total $n shops)\n";
-
 }
 
 #--------------------------------
@@ -132,6 +146,8 @@ sub getTime{
 	
 	print STDERR "$PNAME: date1 $date1\n";
 	print STDERR "$PNAME: date2 $date2\n";
+	$logger->info("$PNAME: date1 $date1\n");
+	$logger->info("$PNAME: date2 $date2\n");
 
 	return $date;
 
@@ -180,6 +196,7 @@ sub getData{
 			}else{
 			
 				print STDERR "$PNAME: $id nothing to id\n";
+				$logger->info("$PNAME: $id nothing to id\n");
 				#exit(0);
 			
 			}
@@ -195,6 +212,7 @@ sub getData{
 		}else{
 		
 			print STDERR "$PNAME: $id nothing to id\n";
+			$logger->info("$PNAME: $id nothing to id\n");
 			#exit(0);
 		
 		}
@@ -202,6 +220,7 @@ sub getData{
 	}
 	
 	print STDERR "$PNAME: getData (total $n shops)\n";
+	$logger->info("$PNAME: getData (total $n shops)\n");
 
 	return %shop;
 
@@ -221,6 +240,7 @@ sub getData{
 sub setOrder{
 
 	print STDERR "$PNAME: setOrder START\n";
+	$logger->info("$PNAME: setOrder START\n");
 
 	my ($con,%shop) = @_;
 	
@@ -364,6 +384,7 @@ sub setOrder{
 	
 
 	print STDERR "$PNAME: CLT001 ($n shops)\n";
+	$logger->info("$PNAME: CLT001 ($n shops)\n");
 
 	$n = 0;
 	
@@ -400,6 +421,7 @@ sub setOrder{
 #	}
 	
 	print STDERR "$PNAME: delete shop ($n shops)\n";
+	$logger->info("$PNAME: delete shop ($n shops)\n");
 	
 	return %shop;
 }
@@ -420,6 +442,7 @@ sub setOrder{
 sub checkShinchaku{
 
 	print STDERR "$PNAME: checkShinchaku START\n";
+	$logger->info("$PNAME: checkShinchaku START\n");
 
 	my ($con,$date,%shop) = @_;
 	
@@ -537,6 +560,7 @@ sub checkShinchaku{
 	
 
 	print STDERR "$PNAME: Shinchaku ($n shops)\n";
+	$logger->info("$PNAME: Shinchaku ($n shops)\n");
 	
 	return %shop;
 }
@@ -555,6 +579,7 @@ sub checkShinchaku{
 sub createRandomNumCat{
 	
 	print STDERR "$PNAME: createRandomNumCat START\n";
+	$logger->info("$PNAME: createRandomNumCat START\n");
 	
 	my ($con,%shop) = @_;
 	my $st = '';
@@ -608,6 +633,7 @@ sub createRandomNumCat{
 	}
 	
 	print STDERR "$PNAME: createRandomNumCat ($n shops)\n";
+	$logger->info("$PNAME: createRandomNumCat ($n shops)\n");
 	
 	return %shop;
 }
@@ -628,6 +654,7 @@ sub createRandomNumCat{
 sub outputWord{
 
 	print STDERR "$PNAME: outputWord START\n";
+	$logger->info("$PNAME: outputWord START\n");
 
 	my (%shop) = @_;
 
@@ -657,6 +684,7 @@ sub outputWord{
 
 
 	print STDERR "$PNAME: outputWord ($n shops)\n";
+	$logger->info("$PNAME: outputWord ($n shops)\n");
 
 	return $n;
 
@@ -677,6 +705,7 @@ sub outputWord{
 sub updateWord{
 
 	print STDERR "$PNAME: updateWord START\n";
+	$logger->info("$PNAME: updateWord START\n");
 
 	my ($con,$date,$n) = @_;
 
@@ -696,10 +725,12 @@ sub updateWord{
 		# evalのエラーメッセージがあれば
 		if ($@) {
 			print STDERR "$PNAME: can't set updatedate = '$date2': $@\n";
+			$logger->error("$PNAME: can't set updatedate = '$date2': $@\n");
 		}
 	}
 
 	print STDERR "$PNAME: updateWord END\n";
+	$logger->info("$PNAME: updateWord END\n");
 
 	return $n;
 
