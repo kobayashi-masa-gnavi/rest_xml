@@ -86,8 +86,8 @@ try{
     
 }catch (PDOException $e) {
     fputs(STDERR,"DB CONNECTION ERROR : " . $e->getMessage() . "\n");
-	$logger->error($e->getMessage());
-	send_mail(MAIL_TO, MAIL_SUBJECT_DB_CONNECTION_FAILD . $pname . "][" .$hostname . "]", MAIL_BODY);
+    $logger->error($e->getMessage());
+    send_mail(MAIL_TO, MAIL_SUBJECT_DB_CONNECTION_FAILD . $pname . "][" .$hostname . "]", MAIL_BODY);
     throw new Exception('Connection failed : '.$e->getMessage());
 }
 
@@ -110,7 +110,7 @@ if(!is_array($xml_control) && $cmlf == 0){
             	$stmt->execute();
 				$row = $stmt->fetch(PDO::FETCH_ASSOC);
 			}catch (PDOException $e) {
-                fputs(STDERR,"DB QUERY ERROR(".__LINE__.") :" . $e->getMessage() . "\n");
+				fputs(STDERR,"DB QUERY ERROR(".__LINE__.") :" . $e->getMessage() . "\n");
 				$logger->error($e->getMessage());
 				send_mail(MAIL_TO, MAIL_SUBJECT_SQL_FAILD . $pname . "][" .$hostname . "]", MAIL_BODY);
 				throw new Exception($e->getMessage());
@@ -202,8 +202,8 @@ if(!is_array($xml_control) && $cmlf == 0){
             }catch (PDOException $e) {
                 $this -> error_flag = true;
                 fputs(STDERR,"DB QUERY ERROR(".__LINE__.") :" . $e->getMessage() . "\n");
-				$logger->error($e->getMessage());
-				send_mail(MAIL_TO, MAIL_SUBJECT_SQL_FAILD . $pname . "][" .$hostname . "]", MAIL_BODY . "\nXML_CONTROL COMMIT ERROR ID : " . $key);
+                $logger->error($e->getMessage());
+                send_mail(MAIL_TO, MAIL_SUBJECT_SQL_FAILD . $pname . "][" .$hostname . "]", MAIL_BODY . "\nXML_CONTROL COMMIT ERROR ID : " . $key);
                 $err = true;
             }
 
@@ -225,8 +225,8 @@ if(!is_array($xml_control) && $cmlf == 0){
                 }catch (PDOException $e) {
                     $err = true;
                     fputs(STDERR,"DB QUERY ERROR(".__LINE__.") :" . $e->getMessage() . "\n");
-					$logger->error($e->getMessage());
-					send_mail(MAIL_TO, MAIL_SUBJECT_SQL_FAILD . $pname . "][" .$hostname . "]", MAIL_BODY . "\nXML_CONTROL SEARCH COMMIT ERROR ID : " . $key);
+                    $logger->error($e->getMessage());
+                    send_mail(MAIL_TO, MAIL_SUBJECT_SQL_FAILD . $pname . "][" .$hostname . "]", MAIL_BODY . "\nXML_CONTROL SEARCH COMMIT ERROR ID : " . $key);
                 }
 				if($err){
 					
