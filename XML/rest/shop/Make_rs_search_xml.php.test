@@ -962,7 +962,7 @@ if(!empty($create)){
     //fputs(STDERR,"FREQ:".$freq."\n");
     }
 }
-fputs(STDERR,print_r($update));
+
 //更新
 if(!empty($update)){
     //SQL

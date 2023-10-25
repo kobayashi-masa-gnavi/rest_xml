@@ -55,8 +55,6 @@ sub main{
 
 	eval{
 		print STDERR "$PNAME: start\n";
-
-		$logger->info("$PNAME: start\n");
 		
 		# DB接続
 		my $restdb = db::open('restdb');
@@ -146,8 +144,6 @@ sub getTime{
 	
 	print STDERR "$PNAME: date1 $date1\n";
 	print STDERR "$PNAME: date2 $date2\n";
-	$logger->info("$PNAME: date1 $date1\n");
-	$logger->info("$PNAME: date2 $date2\n");
 
 	return $date;
 
@@ -196,7 +192,6 @@ sub getData{
 			}else{
 			
 				print STDERR "$PNAME: $id nothing to id\n";
-				$logger->info("$PNAME: $id nothing to id\n");
 				#exit(0);
 			
 			}
@@ -212,7 +207,6 @@ sub getData{
 		}else{
 		
 			print STDERR "$PNAME: $id nothing to id\n";
-			$logger->info("$PNAME: $id nothing to id\n");
 			#exit(0);
 		
 		}
@@ -220,7 +214,6 @@ sub getData{
 	}
 	
 	print STDERR "$PNAME: getData (total $n shops)\n";
-	$logger->info("$PNAME: getData (total $n shops)\n");
 
 	return %shop;
 
@@ -240,7 +233,6 @@ sub getData{
 sub setOrder{
 
 	print STDERR "$PNAME: setOrder START\n";
-	$logger->info("$PNAME: setOrder START\n");
 
 	my ($con,%shop) = @_;
 	
@@ -384,7 +376,6 @@ sub setOrder{
 	
 
 	print STDERR "$PNAME: CLT001 ($n shops)\n";
-	$logger->info("$PNAME: CLT001 ($n shops)\n");
 
 	$n = 0;
 	
@@ -421,7 +412,6 @@ sub setOrder{
 #	}
 	
 	print STDERR "$PNAME: delete shop ($n shops)\n";
-	$logger->info("$PNAME: delete shop ($n shops)\n");
 	
 	return %shop;
 }
@@ -442,7 +432,6 @@ sub setOrder{
 sub checkShinchaku{
 
 	print STDERR "$PNAME: checkShinchaku START\n";
-	$logger->info("$PNAME: checkShinchaku START\n");
 
 	my ($con,$date,%shop) = @_;
 	
@@ -560,7 +549,6 @@ sub checkShinchaku{
 	
 
 	print STDERR "$PNAME: Shinchaku ($n shops)\n";
-	$logger->info("$PNAME: Shinchaku ($n shops)\n");
 	
 	return %shop;
 }
@@ -579,7 +567,6 @@ sub checkShinchaku{
 sub createRandomNumCat{
 	
 	print STDERR "$PNAME: createRandomNumCat START\n";
-	$logger->info("$PNAME: createRandomNumCat START\n");
 	
 	my ($con,%shop) = @_;
 	my $st = '';
@@ -633,7 +620,6 @@ sub createRandomNumCat{
 	}
 	
 	print STDERR "$PNAME: createRandomNumCat ($n shops)\n";
-	$logger->info("$PNAME: createRandomNumCat ($n shops)\n");
 	
 	return %shop;
 }
@@ -654,7 +640,6 @@ sub createRandomNumCat{
 sub outputWord{
 
 	print STDERR "$PNAME: outputWord START\n";
-	$logger->info("$PNAME: outputWord START\n");
 
 	my (%shop) = @_;
 
@@ -684,7 +669,6 @@ sub outputWord{
 
 
 	print STDERR "$PNAME: outputWord ($n shops)\n";
-	$logger->info("$PNAME: outputWord ($n shops)\n");
 
 	return $n;
 
@@ -705,7 +689,6 @@ sub outputWord{
 sub updateWord{
 
 	print STDERR "$PNAME: updateWord START\n";
-	$logger->info("$PNAME: updateWord START\n");
 
 	my ($con,$date,$n) = @_;
 
@@ -730,7 +713,6 @@ sub updateWord{
 	}
 
 	print STDERR "$PNAME: updateWord END\n";
-	$logger->info("$PNAME: updateWord END\n");
 
 	return $n;
 

@@ -44,8 +44,6 @@ if(empty($xml_control)){
 			if($request[1] == '0' && $request[2] == '0' && $request[3] == '0' && $request[4] == '0' && $request[5] == '0' && $request[6] == '0' && $request[7] == '0' && $request[8] == 0 && $request[9] == 0 && $request[10] == 0 && $request[11] == 0 && $request[12] == 0 && $request[13] == 0){
 				
 				echo "commit:" . $request[0] . "\n";
-				$logger->info("commit:" . $request[0] . "\n");
-				$cmlf = 1;
 				
 			} else {
 				
@@ -98,7 +96,6 @@ $commit_date = "";
 if(!is_array($xml_control) && $cmlf == 0){
 	//nothing
 	fputs(STDERR,"NO SYSTEM ARGC VALUE\n");
-	$logger->info("NO SYSTEM ARGC VALUE\n");
 } else {
 
 //$xml_controlの中身を使用し、Ｇ番ずつＳＱＬを作成していく
@@ -244,7 +241,6 @@ if(!is_array($xml_control) && $cmlf == 0){
 		}
 	}
 	echo $commit_date;
-	$logger->info($commit_date);
 }
 
 
