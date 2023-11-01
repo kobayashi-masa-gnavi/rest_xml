@@ -499,7 +499,6 @@ sub checkMenuBase{
 		$st->finish;
 	}
 	print STDERR "$PNAME: restdb.restaurant.menu_base_info ($n shops)\n";
-	$logger->info("$PNAME: restdb.restaurant.menu_base_info ($n shops)\n");
 
 	return %shop;
 }
