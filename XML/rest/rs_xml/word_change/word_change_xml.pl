@@ -21,13 +21,16 @@ use Time::Local;
 use Sys::Hostname;
 
 require '/home/www/batch/bin/XML/rest/rs_xml/db.pl';
+require '/home/www/batch/bin/XML/rest/rs_xml/log/logger.pl';
 
 # [入出力関連] 出力の自動フラッシュ
 # 0 以外が代入されると出力をバッファリングしなくなります。
 $| = 1;
 
 my $PNAME = "word_change_xml";
-
+my $SHNAME = $ENV{'pname'};
+my $logger = logger->new($SHNAME);
+my $mailer = '/home/www/batch/bin/XML/rest/rs_xml/pl_mail.php';
 
 #######################
 &main();
@@ -46,79 +49,90 @@ exit();
 #--------------------------------
 sub main{
 
-	print STDERR "$PNAME: start\n";
-	
-	my $restdb = db::open('restdb');
-	
-	my $date = &getTime($restdb);
+	eval{
 
-	my %shop = ();
-	#my %shopOrder = ();
-	#my %shopResult = ();
-	my $n = 0;
-	
-	# 各テーブルのデータ変更をチェック
-	%shop = &checkShopWord($restdb, $date);
-	%shop = &checkShop($restdb, $date, %shop);
-	%shop = &checkShopInfo($restdb, $date, %shop);
-	#%shop = &checkMenu($restdb, $date, %shop);
-	%shop = &checkMenuBase($restdb, $date, %shop);
-	%shop = &checkMenuDetail($restdb, $date, %shop);
-	#%shop = &checkMenuTab($restdb, $date, %shop);
-	%shop = &checkMenuTabBase($restdb, $date, %shop);
-	#%shop = &checkLunchTop($restdb, $date, %shop);
-	#%shop = &checkLunchKeyword($restdb, $date, %shop);
-	#%shop = &checkLunchMenu($restdb, $date, %shop);
-	#%shop = &checkLunchSearch($restdb, $date, %shop);
-	#%shop = &checkLunchSpecial($restdb, $date, %shop);
-	#%shop = &checkLunchCoupon($restdb, $date, %shop);
-	#%shop = &checkLunchShopinside($restdb, $date, %shop);
-	#%shop = &checkLunchCategory($restdb, $date, %shop);
-	#%shop = &checkLunchMenuTax($restdb, $date, %shop);
-	%shop = &checkCustom($restdb, $date, %shop);
-	%shop = &checkPremiumFlg($restdb, $date, %shop);
-	%shop = &checkPremiumShop($restdb, $date, %shop);
-	#%shop = &checkCoupon($restdb, $date, %shop); #旧クーポン検出廃止 20150616
-	%shop = &checkRestrictShop($restdb, $date, %shop);
-	%shop = &checkSeries($restdb, $date, %shop);
-	%shop = &checkExRestTbl($restdb, $date, %shop);
-	%shop = &checkPrBanner($restdb, $date, %shop);
-	%shop = &checkExPromotionWord($restdb, $date, %shop);
-	%shop = &checkTel($restdb, $date, %shop);
-	%shop = &checkCouponSecret($restdb, $date, %shop);
-	%shop = &checkCouponTbl($restdb, $date, %shop);
-	%shop = &checkSecretaryFlg($restdb, $date, %shop);
-	%shop = &checkSecretaryShop($restdb, $date, %shop);
-	%shop = &checkGiftcard($restdb, $date, %shop);
-	#%shop = &checkShopStyleGenre($restdb, $date, %shop);
-	%shop = &checkShopDishGenre($restdb, $date, %shop);
-	%shop = &checkShopParking($restdb, $date, %shop);
-	%shop = &checkShopBusinessHour($restdb, $date, %shop);
-	#%shop = &checkShopLatestNews($restdb, $date, %shop);
-	%shop = &checkShopRegularClosed($restdb, $date, %shop);
-	%shop = &checkShopIrregularClosed($restdb, $date, %shop);
-	%shop = &checkShopExceptionBusinessHour($restdb, $date, %shop);
-
-	%shop = &checkMode($restdb, $date, %shop);
-
-	if(hostname() eq 'test-ora2.gnavi.co.jp'){
+		print STDERR "$PNAME: start\n";
 		
-		my $numshop = keys %shop;
+		my $restdb = db::open('restdb');
 		
-		if($numshop > 2000){
-			$n = 1;
-			&updateWord($restdb, $date, $n);
-			exit();
+		my $date = &getTime($restdb);
+
+		my %shop = ();
+		#my %shopOrder = ();
+		#my %shopResult = ();
+		my $n = 0;
+		
+		# 各テーブルのデータ変更をチェック
+		%shop = &checkShopWord($restdb, $date);
+		%shop = &checkShop($restdb, $date, %shop);
+		%shop = &checkShopInfo($restdb, $date, %shop);
+		#%shop = &checkMenu($restdb, $date, %shop);
+		%shop = &checkMenuBase($restdb, $date, %shop);
+		%shop = &checkMenuDetail($restdb, $date, %shop);
+		#%shop = &checkMenuTab($restdb, $date, %shop);
+		%shop = &checkMenuTabBase($restdb, $date, %shop);
+		#%shop = &checkLunchTop($restdb, $date, %shop);
+		#%shop = &checkLunchKeyword($restdb, $date, %shop);
+		#%shop = &checkLunchMenu($restdb, $date, %shop);
+		#%shop = &checkLunchSearch($restdb, $date, %shop);
+		#%shop = &checkLunchSpecial($restdb, $date, %shop);
+		#%shop = &checkLunchCoupon($restdb, $date, %shop);
+		#%shop = &checkLunchShopinside($restdb, $date, %shop);
+		#%shop = &checkLunchCategory($restdb, $date, %shop);
+		#%shop = &checkLunchMenuTax($restdb, $date, %shop);
+		%shop = &checkCustom($restdb, $date, %shop);
+		%shop = &checkPremiumFlg($restdb, $date, %shop);
+		%shop = &checkPremiumShop($restdb, $date, %shop);
+		#%shop = &checkCoupon($restdb, $date, %shop); #旧クーポン検出廃止 20150616
+		%shop = &checkRestrictShop($restdb, $date, %shop);
+		%shop = &checkSeries($restdb, $date, %shop);
+		%shop = &checkExRestTbl($restdb, $date, %shop);
+		%shop = &checkPrBanner($restdb, $date, %shop);
+		%shop = &checkExPromotionWord($restdb, $date, %shop);
+		%shop = &checkTel($restdb, $date, %shop);
+		%shop = &checkCouponSecret($restdb, $date, %shop);
+		%shop = &checkCouponTbl($restdb, $date, %shop);
+		%shop = &checkSecretaryFlg($restdb, $date, %shop);
+		%shop = &checkSecretaryShop($restdb, $date, %shop);
+		%shop = &checkGiftcard($restdb, $date, %shop);
+		#%shop = &checkShopStyleGenre($restdb, $date, %shop);
+		%shop = &checkShopDishGenre($restdb, $date, %shop);
+		%shop = &checkShopParking($restdb, $date, %shop);
+		%shop = &checkShopBusinessHour($restdb, $date, %shop);
+		#%shop = &checkShopLatestNews($restdb, $date, %shop);
+		%shop = &checkShopRegularClosed($restdb, $date, %shop);
+		%shop = &checkShopIrregularClosed($restdb, $date, %shop);
+		%shop = &checkShopExceptionBusinessHour($restdb, $date, %shop);
+
+		%shop = &checkMode($restdb, $date, %shop);
+
+		
+		if(hostname() eq 'test-ora2.gnavi.co.jp'){
+			
+			my $numshop = keys %shop;
+			
+			if($numshop > 2000){
+				$n = 1;
+				&updateWord($restdb, $date, $n);
+				exit();
+			}
 		}
+		
+		$n = &outputWord($restdb, $date, %shop);
+		
+		# 更新時間の更新
+		&updateWord($restdb, $date, $n);
+		
+		$restdb->disconnect;
+		print STDERR "$PNAME: end (total $n shops)\n";
+		$logger->info("$PNAME: end (total $n shops)\n");
+	};
+	if($@){
+		print STDERR "$@\n";
+		$logger->error("$@\n");
+		my $command = "php $mailer $SHNAME";
+		system($command);
 	}
-	
-	$n = &outputWord($restdb, $date, %shop);
-	
-	# 更新時間の更新
-	&updateWord($restdb, $date, $n);
-	
-	$restdb->disconnect;
-	print STDERR "$PNAME: end (total $n shops)\n";
 
 }
 
@@ -172,7 +186,6 @@ sub getTime{
 	
 	print STDERR "$PNAME: date1 $date1\n";
 	print STDERR "$PNAME: date2 $date2\n";
-
 	return $date;
 
 }
@@ -2290,6 +2303,7 @@ sub updateWord{
 		# evalのエラーメッセージがあれば
 		if ($@) {
 			print STDERR "$PNAME: can't set updatedate = '$date2': $@\n";
+			$logger->error("$PNAME: can't set updatedate = '$date2': $@\n");
 		}
 	}
 
