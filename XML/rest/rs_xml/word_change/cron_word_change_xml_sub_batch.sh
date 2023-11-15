@@ -72,7 +72,6 @@ fi
 while read MSG;
     do
         echo `/bin/date "+%Y-%m-%d %H:%M:%S "`"$host $MSG" >> $log/$pname.`/bin/date "+%Y%m%d"`
-		createLog info `/bin/date "+%Y-%m-%d %H:%M:%S "`"$host $MSG"
     done
 
 if [ -f $old_log ]; then
