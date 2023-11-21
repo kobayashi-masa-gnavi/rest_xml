@@ -4,7 +4,7 @@ PATH=/usr/local/bin:/bin:/usr/bin
 LANG=ja_JP.UTF-8
 pname=cron_word_change_xml_sub_batch.sh
 
-export PATH LANG
+export PATH LANG pname
 
 host=`/bin/hostname`
 log=/home/www/batch/log/XML/rest/rs_xml/word_change
