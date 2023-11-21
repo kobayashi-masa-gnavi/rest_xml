@@ -21,7 +21,7 @@ source '/home/www/batch/bin/XML/rest/rs_xml/log/logger.sh'
 (
 if [ -e $LOCK ] ; then
     echo 'already running'
-	createLog warning 'already running'
+    createLog warning 'already running'
 else
 
     /bin/touch $LOCK
@@ -38,7 +38,7 @@ else
     	if [ -f ${ARRAY[0]} ] ; then
     		echo "-------- (`/bin/date "+%Y-%m-%d %H:%M"`)"
     		echo 'running'
-			createLog info 'running'
+    		createLog info 'running'
     		i=0
     		while (($i < $count))
         		do
@@ -62,7 +62,7 @@ else
         		done
                 
     		echo "end (`/bin/date "+%Y-%m-%d %H:%M"`)"
-			createLog info "end (`/bin/date "+%Y-%m-%d %H:%M"`)"
+    		createLog info "end (`/bin/date "+%Y-%m-%d %H:%M"`)"
     	fi
         
     	/bin/rm $LOCK
