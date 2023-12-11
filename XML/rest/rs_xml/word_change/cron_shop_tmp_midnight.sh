@@ -2,16 +2,18 @@
 
 PATH=/usr/local/bin:/bin:/usr/bin
 LANG=ja_JP.UTF-8
-export PATH LANG
+pname=cron_shop_tmp_midnight.sh
+export PATH LANG pname
 
 
 host=`hostname`
-pname=cron_shop_tmp_midnight.sh
 
 log=/home/www/batch/log/XML/rest/rs_xml/word_change
 #log=/home/crossnet08/cron_xml/word_change
 
 old_log=$log/$pname.`date --date '7 days ago' "+%Y%m%d"`
+
+source '/home/www/batch/bin/XML/rest/rs_xml/log/logger.sh'
 
 cd /home/www/batch/bin/XML/rest/rs_xml/word_change
 #cd /home/crossnet08/cron_xml/word_change
@@ -19,13 +21,16 @@ cd /home/www/batch/bin/XML/rest/rs_xml/word_change
 start=`date "+%Y-%m-%d %H:%M"`
 (
     echo "-------- (`date "+%Y-%m-%d %H:%M"`)"
+    createLog info "running"
     if ln -s $pname $log/$pname.lock; then
 	   perl ./word_change_shop_tmp_midnight.pl | perl ./option.pl | php /home/www/batch/bin/XML/rest/shop/Make_rs_search_xml.php | php /home/www/batch/bin/XML/rest/shop/xml_control_update.php
 	rm -f $log/$pname.lock
     else
 	echo 'already running'
+	echo createLog warning 'already running'
     fi
     echo "end (`date "+%Y-%m-%d %H:%M"`)"
+    createLog info "end (`date "+%Y-%m-%d %H:%M"`)"
 ) 2>&1 |
 while read msg;
 do
