@@ -75,6 +75,7 @@ sub main{
 		
 		$restdb->disconnect;
 		print STDERR "$PNAME: end (total $n shops)\n";
+		$logger->info("$PNAME: end (total $n shops)\n");
 	};
 	if($@){
 		print STDERR "$@\n";
