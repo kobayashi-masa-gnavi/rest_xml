@@ -24,7 +24,7 @@ start=`date "+%Y-%m-%d %H:%M"`
 	rm -f $log/$pname.lock
     else
 	echo 'already running'
-	echo createLog warning 'already running'
+	createLog warning 'already running'
     fi
     echo "end (`date "+%Y-%m-%d %H:%M"`)"
     createLog info "end (`date "+%Y-%m-%d %H:%M"`)"
