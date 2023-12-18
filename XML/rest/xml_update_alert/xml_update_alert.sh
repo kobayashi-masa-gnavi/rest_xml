@@ -15,14 +15,21 @@ DATAFILES=(cron_word_change_xml_batch.sh.txt cron_shop_tmp_midnight.sh.txt cron_
 WORK_DIR=/home/www/batch/bin/XML/rest/xml_update_alert/
 PHP=/usr/local/bin/php
 
+pname=xml_update_alert.sh
+export pname
+host=`hostname`
+source '/home/www/batch/bin/XML/rest/rs_xml/log/logger.sh'
+
 if [ $# -ne 1 ]; then
   echo "usage: $0 strings" 1>&2
+  createLog warning "usage: $0 strings"
   exit 1
 fi
 
 numeric_check=`echo $1 | grep '[^1-4]'`
 if [ "$numeric_check" != "" ] ;then
   echo "Invalid argument" 1>&2
+  createLog warning "Invalid argument"
   exit 1
 fi
 
@@ -31,6 +38,7 @@ target=`expr $1 - 1`
 target_php=$1 
 
 echo 'start' $target_php '(' $target ')'
+createLog info 'start' $target_php '(' $target ')'
 
 cd ${LOG_DIR}
 
@@ -47,6 +55,7 @@ if [ -f ${FILES[$target]} ]; then
 fi
 
 echo 'end'
+createLog info 'end'
 
 cd ${WORK_DIR}
 ${PHP} xmlbat_check.php $target_php
