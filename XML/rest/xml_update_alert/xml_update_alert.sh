@@ -9,7 +9,7 @@ LOG_EARLY_MORNING=cron_shop_tmp_early_morning.sh.`date '+%Y%m%d'`
 LOG_MORNING=cron_shop_tmp_morning.sh.`date '+%Y%m%d'`
 
 FILES=($LOG_WORD_CHANGE $LOG_MIDNIGHT $LOG_EARLY_MORNING $LOG_MORNING)
-MESSAGES=('word_change_xml: end' 'word_change_shop_tmp_midnight: end' 'word_change_shop_tmp_morning: end' 'word_change_shop_tmp_morning: end')
+MESSAGES=('word_change_xml: end' 'word_change_shop_tmp_midnight: end' 'word_change_shop_tmp_early_morning: end' 'word_change_shop_tmp_morning: end')
 DATAFILES=(cron_word_change_xml_batch.sh.txt cron_shop_tmp_midnight.sh.txt cron_shop_tmp_early_morning.sh.txt cron_shop_tmp_morning.sh.txt)
 
 WORK_DIR=/home/www/batch/bin/XML/rest/xml_update_alert/
