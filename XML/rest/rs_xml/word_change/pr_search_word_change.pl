@@ -57,7 +57,7 @@ exit();
 #--------------------------------
 sub main{
 
-	eavl{
+	eval{
 		print STDERR "$PNAME: start\n";
 	
 		my $restdb = db::open('restdb');
