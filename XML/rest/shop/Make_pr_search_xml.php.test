@@ -540,7 +540,7 @@ function make_file($fname, $parts_data, $ftype, $ctype){
 }
 
 function unknown_error($errno, $errmsg, $file, $line, $context){
-	$pname = "undefined";
+    $pname = "undefined";
     if(getenv("pname")){
         $pname = getenv("pname");
     }
