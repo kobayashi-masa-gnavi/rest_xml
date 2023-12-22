@@ -73,6 +73,7 @@ if(!empty($argv[1])){
 			//店舗IDの体系変更 20071126
 			//fputs(STDERR,"ARG FORMAT ERROR. FORMAT IS [a-z0-9][0-9]{6},(A|B|AB). LINE : " . $line . "\n");
 			fputs(STDERR,"ARG FORMAT ERROR. FORMAT IS [a-z0-9]{4}[0-9]{3},(A|B|AB). LINE : " . $line . "\n");
+			$logger->warning("ARG FORMAT ERROR. FORMAT IS [a-z0-9]{4}[0-9]{3},(A|B|AB). LINE : " . $line);
 					
 		}
 	}
@@ -100,6 +101,7 @@ if(!empty($argv[1])){
 			//店舗IDの体系変更 20071126
 			//fputs(STDERR,"ARG FORMAT ERROR. FORMAT IS [a-z0-9][0-9]{6},(A|B|AB). LINE : " . $line . "\n");
 			fputs(STDERR,"ARG FORMAT ERROR. FORMAT IS [a-z0-9]{4}[0-9]{3},(A|B|AB). LINE : " . $line . "\n");
+			$logger->warning("ARG FORMAT ERROR. FORMAT IS [a-z0-9]{4}[0-9]{3},(A|B|AB). LINE : " . $line);
 		}
 	}
 }
@@ -373,6 +375,9 @@ if(!empty($shop)){
 					fputs(STDERR,"SHOP_WORD RECORDS NOT FOUND ID:" . $shop[$freq_s]['ID'] . 
 							" MODE:CREATE" . 
 							" LINE:" . $shop[$freq_s]['ID'] . "," . $shop[$freq_s]['QUERY'] . "\n");
+							$logger->warning("SHOP_WORD RECORDS NOT FOUND ID:" . $shop[$freq_s]['ID'] . 
+							" MODE:CREATE" . 
+							" LINE:" . $shop[$freq_s]['ID'] . "," . $shop[$freq_s]['QUERY']);
 					
 				}
 				
