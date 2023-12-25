@@ -8,7 +8,7 @@ define('STDIN', fopen("php://stdin", "r"));
 define('STDERR', fopen('php://stderr', 'w'));
 
 define('MAIL_TO', 'develop-search@gnavi.co.jp');
-define('PRE_MAIL_SUBJECT','【テスト環境】[異常終了]');
+define('PRE_MAIL_SUBJECT','【テスト】[異常終了]');
 define('MAIL_SUBJECT_SQL_FAILD', PRE_MAIL_SUBJECT.'[DB問い合わせエラー][加盟店XML生成バッチ：');
 define('MAIL_SUBJECT_DB_CONNECTION_FAILD', PRE_MAIL_SUBJECT.'[DB接続エラー][加盟店XML生成バッチ：');
 define('MAIL_BODY', '表題のバッチ処理が異常終了しました。エラー内容を確認してください。');
