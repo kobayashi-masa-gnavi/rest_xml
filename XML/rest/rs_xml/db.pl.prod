@@ -43,7 +43,7 @@ sub open {
     my $passwd = $DB{$id}->{passwd} ? $DB{$id}->{passwd} : '';
     my $dbh = "";
     
-   $dbh = DBI->connect("dbi:$dbd:dbname=$dbname;host=$host;port=$port", $user, $passwd);
+   $dbh = DBI->connect("dbi:$dbd:dbname=$dbname;host=$host;port=$port", $user, $passwd) or die "$DBI::errstr";
 
     if ($dbd eq 'Pg') {
 		# エラーは即死。AutoCommitを操作しつつevalを使うべし。
