@@ -26,7 +26,6 @@ define('MAIL_SUBJECT_SQL_FAILD', PRE_MAIL_SUBJECT.'[DB問い合わせエラー][
 define('MAIL_SUBJECT_DB_CONNECTION_FAILD', PRE_MAIL_SUBJECT.'[DB接続エラー][加盟店XML生成バッチ：');
 define('MAIL_SUBJECT_FILEWRITE_FAILD', PRE_MAIL_SUBJECT.'[ファイル生成エラー][加盟店XML生成バッチ：');
 define('MAIL_SUBJECT_UNKNOWN_ERROR', PRE_MAIL_SUBJECT.'[原因不明エラー][加盟店XML生成バッチ：');
-define('MAIL_SUBJECT_RNK_ERROR', PRE_MAIL_SUBJECT.'[トレンドランキングデータエラー][加盟店XML生成バッチ：');
 
 set_include_path(XML_PHP_BASE_DIR . '/database');
 
