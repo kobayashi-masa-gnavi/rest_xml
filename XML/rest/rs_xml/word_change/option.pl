@@ -20,6 +20,7 @@ use Digest::MD5 qw(md5_hex);
 use Time::Local;
 
 require '/home/www/batch/bin/XML/rest/rs_xml/db.pl';
+require '/home/www/batch/bin/XML/rest/rs_xml/log/logger.pl';
 
 # [入出力関連] 出力の自動フラッシュ
 # 0 以外が代入されると出力をバッファリングしなくなります。
@@ -27,6 +28,9 @@ $| = 1;
 
 my $PNAME = "option.pl";
 my $XML_DIR = '/home/www/XML/parts/rest/rest/';
+my $SHNAME = $ENV{'pname'};
+my $logger = logger->new($SHNAME);
+my $mailer = '/home/www/batch/bin/XML/rest/rs_xml/pl_mail.php';
 
 # 会員種別に応じたシャッフルを行う場合：1
 # 会員種別を考慮しないシャッフルを行う場合：1以外
@@ -49,30 +53,38 @@ exit();
 sub main{
 
 	print STDERR "$PNAME: start\n";
+	eval{
+		my $restdb = db::open('restdb');
 	
-	my $restdb = db::open('restdb');
-	
-	my %shop = ();
-	my $n = 0;
-	
-	%shop = &getParam();
-	# 各テーブルのデータ変更をチェック
-	%shop = &createShinkiNum($restdb, %shop);
-	# 新着値の生成(新着システムリリースまで)
-	%shop = &createShinchakuNum($restdb, %shop);
-	%shop = &createMemberNum($restdb, %shop);
+		my %shop = ();
+		my $n = 0;
+		
+		%shop = &getParam();
+		# 各テーブルのデータ変更をチェック
+		%shop = &createShinkiNum($restdb, %shop);
+		# 新着値の生成(新着システムリリースまで)
+		%shop = &createShinchakuNum($restdb, %shop);
+		%shop = &createMemberNum($restdb, %shop);
 
-	# 会員毎にオーダーシャッフルする場合に使う
-	if($CAT_ORDER_RNK eq 1){
-		%shop = &createRandomNumCat($restdb,%shop);
+		# 会員毎にオーダーシャッフルする場合に使う
+		if($CAT_ORDER_RNK eq 1){
+			%shop = &createRandomNumCat($restdb,%shop);
+		}
+		%shop = &createRandomNum(%shop);
+
+
+		$n = &outputWord($restdb, %shop);
+		
+		$restdb->disconnect;
+		print STDERR "$PNAME: end (total $n shops)\n";
+		$logger->info("$PNAME: end (total $n shops)\n");
+	};
+	if($@){
+		print STDERR "$@\n";
+		$logger->error("$@\n");
+		my $command = "php $mailer $SHNAME";
+		system($command);
 	}
-	%shop = &createRandomNum(%shop);
-
-
-	$n = &outputWord($restdb, %shop);
-	
-	$restdb->disconnect;
-	print STDERR "$PNAME: end (total $n shops)\n";
 
 }
 
