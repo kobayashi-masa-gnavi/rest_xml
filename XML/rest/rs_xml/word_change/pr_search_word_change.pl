@@ -20,12 +20,16 @@ use Encode qw/decode encode/;
 use Digest::MD5 qw(md5_hex);
 use Time::Local;
 require '/home/www/batch/bin/XML/rest/rs_xml/db.pl';
+require '/home/www/batch/bin/XML/rest/rs_xml/log/logger.pl';
 
 # [入出力関連] 出力の自動フラッシュ
 # 0 以外が代入されると出力をバッファリングしなくなります。
 $| = 1;
 
 my $PNAME = "pr_search_word_change";
+my $SHNAME = $ENV{'pname'};
+my $logger = logger->new($SHNAME);
+my $mailer = '/home/www/batch/bin/XML/rest/rs_xml/pl_mail.php';
 
 my %WORDS = (
     'IAREA'     => {'WORD' => 'SVF080',   'PR_TYPE'=>2},
@@ -53,41 +57,49 @@ exit();
 #--------------------------------
 sub main{
 
-	print STDERR "$PNAME: start\n";
+	eval{
+		print STDERR "$PNAME: start\n";
 	
-	my $restdb = db::open('restdb');
-	
-	my $date = &getTime($restdb);
+		my $restdb = db::open('restdb');
+		
+		my $date = &getTime($restdb);
 
-	my %shop = ();
-	my %shopOrder = ();
-	my %shopResult = ();
-	my $n = 0;
-	# 各テーブルのデータ変更をチェック
-	%shop = &checkShopWord($restdb, $date);
-	%shop = &checkShop($restdb, $date, %shop);
-	%shop = &checkShopInfo($restdb, $date, %shop);
-	#%shop = &checkCoupon($restdb, $date, %shop); #旧クーポン検出廃止 20150616
-	%shop = &checkMode($restdb, $date, %shop);
+		my %shop = ();
+		my %shopOrder = ();
+		my %shopResult = ();
+		my $n = 0;
+		# 各テーブルのデータ変更をチェック
+		%shop = &checkShopWord($restdb, $date);
+		%shop = &checkShop($restdb, $date, %shop);
+		%shop = &checkShopInfo($restdb, $date, %shop);
+		#%shop = &checkCoupon($restdb, $date, %shop); #旧クーポン検出廃止 20150616
+		%shop = &checkMode($restdb, $date, %shop);
 
-#-----upperprの処理を追加<始>------
+	#-----upperprの処理を追加<始>------
 
-	%shop = &getXMLUpdateTarget($restdb, $date, %shop);
+		%shop = &getXMLUpdateTarget($restdb, $date, %shop);
 
-#	&outputTarget(%shop);
+	#	&outputTarget(%shop);
 
-#------upperprの処理を追加<終>-----
+	#------upperprの処理を追加<終>-----
 
 
-	$n = &outputWord($restdb, $date, %shop);
-	
-	# 更新時間の更新
-	&updateWord($restdb, $date, $n);
-	
+		$n = &outputWord($restdb, $date, %shop);
+		
+		# 更新時間の更新
+		&updateWord($restdb, $date, $n);
+		
 
-#	$premium_real->disconnect;						someya
-	$restdb->disconnect;
-	print STDERR "$PNAME: end (total $n shops)\n";
+	#	$premium_real->disconnect;						someya
+		$restdb->disconnect;
+		print STDERR "$PNAME: end (total $n shops)\n";
+	};
+	if($@){
+		print STDERR "$@\n";
+		$logger->error("$@\n");
+		my $command = "php $mailer $SHNAME";
+		system($command);
+	}
 
 }
 
@@ -605,6 +617,7 @@ sub updateWord{
 		# evalのエラーメッセージがあれば
 		if ($@) {
 			print STDERR "$PNAME: can't set updatedate = '$date2': $@\n";
+			$logger->error("$PNAME: can't set updatedate = '$date2': $@\n");
 		}
 	}
 
