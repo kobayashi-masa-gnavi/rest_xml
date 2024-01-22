@@ -378,7 +378,6 @@ if(!empty($shop)){
 							" MODE:CREATE" . 
 							" LINE:" . $shop[$freq_s]['ID'] . "," . $shop[$freq_s]['QUERY']);
 
-					
 				}
 				
 			}
@@ -540,7 +539,7 @@ function make_file($fname, $parts_data, $ftype, $ctype){
 }
 
 function unknown_error($errno, $errmsg, $file, $line, $context){
-	$pname = "undefined";
+    $pname = "undefined";
     if(getenv("pname")){
         $pname = getenv("pname");
     }
