@@ -8,7 +8,7 @@ define('STDIN', fopen("php://stdin", "r"));
 define('STDERR', fopen('php://stderr', 'w'));
 
 define('MAIL_TO', 'develop-search@gnavi.co.jp');
-define('PRE_MAIL_SUBJECT','【テスト環境】[異常終了]');
+define('PRE_MAIL_SUBJECT','【テスト】[異常終了]');
 define('MAIL_SUBJECT_SQL_FAILD', PRE_MAIL_SUBJECT.'[DB問い合わせエラー][加盟店XML生成バッチ：');
 define('MAIL_SUBJECT_DB_CONNECTION_FAILD', PRE_MAIL_SUBJECT.'[DB接続エラー][加盟店XML生成バッチ：');
 define('MAIL_BODY', '表題のバッチ処理が異常終了しました。エラー内容を確認してください。');
@@ -44,6 +44,7 @@ if(empty($xml_control)){
 			if($request[1] == '0' && $request[2] == '0' && $request[3] == '0' && $request[4] == '0' && $request[5] == '0' && $request[6] == '0' && $request[7] == '0' && $request[8] == 0 && $request[9] == 0 && $request[10] == 0 && $request[11] == 0 && $request[12] == 0 && $request[13] == 0){
 				
 				echo "commit:" . $request[0] . "\n";
+				$cmlf = 1;
 				
 			} else {
 				

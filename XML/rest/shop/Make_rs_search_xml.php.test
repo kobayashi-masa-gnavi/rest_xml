@@ -9,7 +9,7 @@ define('STDERR', fopen('php://stderr', 'w'));
 
 define('MAIL_TO', 'develop-search@gnavi.co.jp');
 
-define('PRE_MAIL_SUBJECT','【テスト環境】');
+define('PRE_MAIL_SUBJECT','【テスト】');
 define('MAIL_SUBJECT_SQL_FAILD', PRE_MAIL_SUBJECT.'[DB問い合わせエラー][加盟店XML生成バッチ：');
 define('MAIL_SUBJECT_DB_CONNECTION_FAILD', PRE_MAIL_SUBJECT.'[DB接続エラー][加盟店XML生成バッチ：');
 define('MAIL_SUBJECT_FILEWRITE_FAILD', PRE_MAIL_SUBJECT.'[ファイル生成エラー][加盟店XML生成バッチ：');
@@ -339,7 +339,7 @@ if(!empty($create)){
         if($sqltree_error === false){
             fputs(STDERR,$body);
             $logger->error($body);
-            send_mail(MAIL_TO, MAIL_SUBJECT_SQL_FAILD, $body);
+            send_mail(MAIL_TO, MAIL_SUBJECT_SQL_FAILD . $pname . "][" .$hostname . "]", $body);
             exit;
         } else {
             $database4 = $tree4 -> getRes();
