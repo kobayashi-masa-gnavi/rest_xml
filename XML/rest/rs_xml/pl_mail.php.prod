@@ -1,5 +1,5 @@
 <?php
-// perl用テスト環境のmailモジュール
+// perl用本番環境mailモジュール
 mb_language('ja');
 mb_internal_encoding("utf-8");
 
