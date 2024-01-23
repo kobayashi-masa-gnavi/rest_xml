@@ -1,8 +1,5 @@
 <?php
-// perl用テスト環境のmailモジュール
-// （重要）最終的に：
-//  pl_mail.php.prodとpl_mail.php.test両方作成し、Jenkinsを改修する
-
+// perl用テスト環境mailモジュール
 mb_language('ja');
 mb_internal_encoding("utf-8");
 

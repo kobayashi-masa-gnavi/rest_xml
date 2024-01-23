@@ -377,7 +377,7 @@ if(!empty($shop)){
 					$logger->warning("SHOP_WORD RECORDS NOT FOUND ID:" . $shop[$freq_s]['ID'] . 
 							" MODE:CREATE" . 
 							" LINE:" . $shop[$freq_s]['ID'] . "," . $shop[$freq_s]['QUERY']);
-					
+
 				}
 				
 			}
