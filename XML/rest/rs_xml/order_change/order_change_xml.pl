@@ -21,12 +21,16 @@ use Time::Local;
 
 #require '/home/crossnet08/cron_xml/db.pl';
 require '/home/www/batch/bin/XML/rest/rs_xml/db.pl';
+require '/home/www/batch/bin/XML/rest/rs_xml/log/logger.pl';
 
 # [入出力関連] 出力の自動フラッシュ
 # 0 以外が代入されると出力をバッファリングしなくなります。
 $| = 1;
 
 my $PNAME = "order_change_xml";
+my $SHNAME = $ENV{'pname'};
+my $logger = logger->new($SHNAME);
+my $mailer = '/home/www/batch/bin/XML/rest/rs_xml/pl_mail.php';
 
 #会員種別ごとにシャッフルする場合：1
 #会員種別を考慮しない場合:1以外
@@ -49,45 +53,55 @@ exit();
 #--------------------------------
 sub main{
 
-	print STDERR "$PNAME: start\n";
+	eval{
+		print STDERR "$PNAME: start\n";
 	
-	my %svf_shop = ();
-	my %shop = ();
-	my $n = 0;
+		my %svf_shop = ();
+		my %shop = ();
+		my $n = 0;
 
-	my $restdb = db::open('restdb');
-	# SVF001,SVF002を落とす対象を取得
-	%svf_shop = &shop_SVF_target($restdb);
-	
-	# SVF001,SVF002を落とす対象を出力
-	$n = &output_SVF_target(%svf_shop);
-	
-	#print STDERR "$PNAME: end (svf_change total $n shops)\n";
-	$n = 0;
-	
-	# 有効な店舗を取得
-	%shop = &selectActiveShop($restdb);
-	
-	# シャッフルオーダーを設定
-	%shop = &setShuffleOrder(%shop);
+		my $restdb = db::open('restdb');
+		# SVF001,SVF002を落とす対象を取得
+		%svf_shop = &shop_SVF_target($restdb);
+		
+		# SVF001,SVF002を落とす対象を出力
+		$n = &output_SVF_target(%svf_shop);
+		
+		#print STDERR "$PNAME: end (svf_change total $n shops)\n";
+		$n = 0;
+		
+		# 有効な店舗を取得
+		%shop = &selectActiveShop($restdb);
+		
+		# シャッフルオーダーを設定
+		%shop = &setShuffleOrder(%shop);
 
-	# 新規順序作成部
-	%shop = &selectShinki($restdb,%shop);
+		# 新規順序作成部
+		%shop = &selectShinki($restdb,%shop);
 
-	# 新規オーダーを設定
-	%shop = &setShinkiOrder(%shop);
+		# 新規オーダーを設定
+		%shop = &setShinkiOrder(%shop);
 
-	# 会員毎にオーダーシャッフルする場合に使う
-	if($CAT_ORDER_RNK eq 1){
-		%shop = &createRandomNumCat($restdb,%shop);
+		# 会員毎にオーダーシャッフルする場合に使う
+		if($CAT_ORDER_RNK eq 1){
+			%shop = &createRandomNumCat($restdb,%shop);
+		}
+
+		
+		# シャッフル＆新規オーダー出力
+		$n = &output(%shop);
+
+		$restdb->disconnect;
+		print STDERR "$PNAME: end (total $n shops)\n";
+		$logger->info("$PNAME: end (total $n shops)\n");
+	};
+	# evalのエラーメッセージがあれば
+	if ($@) {
+		print STDERR "$@\n";
+		$logger->error("$@\n");
+		my $command = "php $mailer $SHNAME";
+		system($command);
 	}
-
-	
-	# シャッフル＆新規オーダー出力
-	$n = &output(%shop);
-
-	$restdb->disconnect;
-	print STDERR "$PNAME: end (total $n shops)\n";
 
 }
 

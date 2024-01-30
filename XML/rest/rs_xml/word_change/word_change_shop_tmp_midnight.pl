@@ -20,6 +20,7 @@ use Digest::MD5 qw(md5_hex);
 use Time::Local;
 
 require '/home/www/batch/bin/XML/rest/rs_xml/db.pl';
+require '/home/www/batch/bin/XML/rest/rs_xml/log/logger.pl';
 #require '/home/crossnet08/cron_xml/db.pl';
 
 # [入出力関連] 出力の自動フラッシュ
@@ -27,6 +28,9 @@ require '/home/www/batch/bin/XML/rest/rs_xml/db.pl';
 $| = 1;
 
 my $PNAME = "word_change_shop_tmp_midnight";
+my $SHNAME = $ENV{'pname'};
+my $logger = logger->new($SHNAME);
+my $mailer = '/home/www/batch/bin/XML/rest/rs_xml/pl_mail.php';
 
 
 #######################
@@ -47,21 +51,29 @@ exit();
 sub main{
 
 	print STDERR "$PNAME: start\n";
-	
-	my $restdb = db::open('restdb');
-	
-	my $date = &getTime();
+	eval{
+		my $restdb = db::open('restdb');
+		
+		my $date = &getTime();
 
-	my %shop = ();
-	my $n = 0;
-	
-	# 各テーブルのデータ変更をチェック
-	%shop = &checkShop_tmp($restdb, $date, %shop);
+		my %shop = ();
+		my $n = 0;
+		
+		# 各テーブルのデータ変更をチェック
+		%shop = &checkShop_tmp($restdb, $date, %shop);
 
-	$n = &outputWord($restdb, $date, %shop);
-	
-	$restdb->disconnect;
-	print STDERR "$PNAME: end (total $n shops)\n";
+		$n = &outputWord($restdb, $date, %shop);
+		
+		$restdb->disconnect;
+		print STDERR "$PNAME: end (total $n shops)\n";
+		$logger->info("$PNAME: end (total $n shops)\n");
+	};
+	if($@){
+		print STDERR "$@\n";
+		$logger->error("$@\n");
+		my $command = "php $mailer $SHNAME";
+		system($command);
+	}
 
 }
 

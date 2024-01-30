@@ -2,11 +2,11 @@
 
 PATH=/usr/local/bin:/bin:/usr/bin
 LANG=ja_JP.UTF-8
+pname=update_check.sh
 
-export PATH LANG
+export PATH LANG pname
 
 host=`/bin/hostname`
-pname=update_check.sh
 log=/home/www/batch/log/XML/rest/rs_xml/word_change/update_check
 old_log=$log/$pname.`/bin/date --date '7 days ago' "+%Y%m%d"`
 
