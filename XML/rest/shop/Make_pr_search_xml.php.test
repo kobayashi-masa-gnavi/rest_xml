@@ -21,11 +21,11 @@ define('STDERR', fopen('php://stderr', 'w'));
 
 define('MAIL_TO', 'develop-search@gnavi.co.jp');
 
-define('PRE_MAIL_SUBJECT','【テスト環境】');
-define('MAIL_SUBJECT_SQL_FAILD', PRE_MAIL_SUBJECT.'DB問い合わせエラー');
-define('MAIL_SUBJECT_DB_CONNECTION_FAILD', PRE_MAIL_SUBJECT.'DB接続エラー');
-define('MAIL_SUBJECT_FILEWRITE_FAILD', PRE_MAIL_SUBJECT.'ファイル生成エラー');
-define('MAIL_SUBJECT_UNKNOWN_ERROR', PRE_MAIL_SUBJECT.'原因不明エラー');
+define('PRE_MAIL_SUBJECT','【テスト】');
+define('MAIL_SUBJECT_SQL_FAILD', PRE_MAIL_SUBJECT.'[DB問い合わせエラー][加盟店XML生成バッチ：');
+define('MAIL_SUBJECT_DB_CONNECTION_FAILD', PRE_MAIL_SUBJECT.'[DB接続エラー][加盟店XML生成バッチ：');
+define('MAIL_SUBJECT_FILEWRITE_FAILD', PRE_MAIL_SUBJECT.'[ファイル生成エラー][加盟店XML生成バッチ：');
+define('MAIL_SUBJECT_UNKNOWN_ERROR', PRE_MAIL_SUBJECT.'[原因不明エラー][加盟店XML生成バッチ：');
 
 set_include_path(XML_PHP_BASE_DIR . '/database');
 
@@ -36,8 +36,16 @@ require_once( XML_PHP_BASE_DIR . "/config/constconfig.php");
 require_once( XML_PHP_BASE_DIR . "/classes/DbConnection.class.php");
 require_once( XML_PHP_BASE_DIR . "/classes/SqlTree.class.php");
 require_once( XML_PHP_BASE_DIR . "/classes/XmlTree.class.php");
+require_once('/home/www/batch/bin/XML/rest/rs_xml/log/Logger.php');
 
 set_error_handler('unknown_error');
+
+$pname = "undefined";
+if(getenv("pname")){
+    $pname = getenv("pname");
+}
+$logger = new Logger($pname);
+$hostname = php_uname ( 'n' );
 
 $error_gid_buffer = '';
 $fwite_error_gid_buffer = array();
@@ -64,6 +72,7 @@ if(!empty($argv[1])){
 			//店舗IDの体系変更 20071126
 			//fputs(STDERR,"ARG FORMAT ERROR. FORMAT IS [a-z0-9][0-9]{6},(A|B|AB). LINE : " . $line . "\n");
 			fputs(STDERR,"ARG FORMAT ERROR. FORMAT IS [a-z0-9]{4}[0-9]{3},(A|B|AB). LINE : " . $line . "\n");
+			$logger->warning("ARG FORMAT ERROR. FORMAT IS [a-z0-9]{4}[0-9]{3},(A|B|AB). LINE : " . $line);
 					
 		}
 	}
@@ -91,6 +100,7 @@ if(!empty($argv[1])){
 			//店舗IDの体系変更 20071126
 			//fputs(STDERR,"ARG FORMAT ERROR. FORMAT IS [a-z0-9][0-9]{6},(A|B|AB). LINE : " . $line . "\n");
 			fputs(STDERR,"ARG FORMAT ERROR. FORMAT IS [a-z0-9]{4}[0-9]{3},(A|B|AB). LINE : " . $line . "\n");
+			$logger->warning("ARG FORMAT ERROR. FORMAT IS [a-z0-9]{4}[0-9]{3},(A|B|AB). LINE : " . $line);
 		}
 	}
 }
@@ -106,7 +116,8 @@ if(!empty($shop)){
 		$body .= $error_gid_buffer;
 		$body .= "\n/////ここまで//////" . PHP_EOL;
 		fputs(STDERR,$body);
-		send_mail(MAIL_TO, MAIL_SUBJECT_DB_CONNECTION_FAILD, $body);
+		$logger->error($body);
+		send_mail(MAIL_TO, MAIL_SUBJECT_RNK_ERROR . $pname . "][" .$hostname . "]", $body);
 		exit;
 	}
 	$row = openCsvFile(SQL_DIR . "/" . "pr_sql.csv");
@@ -146,7 +157,8 @@ if(!empty($shop)){
 		$sqltree_error = $tree -> exeAllQuery($res);
 		if($sqltree_error === false){
 			fputs(STDERR,$body);
-			send_mail(MAIL_TO, MAIL_SUBJECT_SQL_FAILD, $body);
+			$logger->error($body);
+			send_mail(MAIL_TO, MAIL_SUBJECT_RNK_ERROR . $pname . "][" .$hostname . "]", $body);
 			exit;
 		} else {
 		    $database = $tree -> getRes();
@@ -362,7 +374,10 @@ if(!empty($shop)){
 					fputs(STDERR,"SHOP_WORD RECORDS NOT FOUND ID:" . $shop[$freq_s]['ID'] . 
 							" MODE:CREATE" . 
 							" LINE:" . $shop[$freq_s]['ID'] . "," . $shop[$freq_s]['QUERY'] . "\n");
-					
+					$logger->warning("SHOP_WORD RECORDS NOT FOUND ID:" . $shop[$freq_s]['ID'] . 
+							" MODE:CREATE" . 
+							" LINE:" . $shop[$freq_s]['ID'] . "," . $shop[$freq_s]['QUERY']);
+
 				}
 				
 			}
@@ -378,7 +393,8 @@ if(!empty($fwite_error_gid_buffer)){
 	}
 	$body .= "\n/////ここまで//////\n";
 	fputs(STDERR,$body);
-	send_mail(MAIL_TO, MAIL_SUBJECT_FILEWRITE_FAILD, $body);
+	$logger->error($body);
+	send_mail(MAIL_TO, MAIL_SUBJECT_RNK_ERROR . $pname . "][" .$hostname . "]", $body);
 }
 
 //XMLクラス用データ配列を作成する関数
@@ -523,6 +539,12 @@ function make_file($fname, $parts_data, $ftype, $ctype){
 }
 
 function unknown_error($errno, $errmsg, $file, $line, $context){
+    $pname = "undefined";
+    if(getenv("pname")){
+        $pname = getenv("pname");
+    }
+    $logger = new Logger($pname);
+    $hostname = php_uname ( 'n' );
 	
 	if($errno == E_ERROR){
 		$body  = "原因不明エラー\n\n";
@@ -533,7 +555,8 @@ function unknown_error($errno, $errmsg, $file, $line, $context){
 		$body .= "File : " . $file . "\n";
 		$body .= "Line : " . $line . "\n";
 		
-		send_mail(MAIL_TO, MAIL_SUBJECT_UNKNOWN_ERROR, $body);
+		$logger->error($body);
+		send_mail(MAIL_TO, MAIL_SUBJECT_RNK_ERROR . $pname . "][" .$hostname . "]", $body);
 	}
 	restore_error_handler();
 }

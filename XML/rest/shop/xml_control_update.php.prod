@@ -7,6 +7,12 @@ define('XML_PHP_BASE_DIR', '/home/www/batch/bin/XML/rest/shop');
 define('STDIN', fopen("php://stdin", "r"));
 define('STDERR', fopen('php://stderr', 'w'));
 
+define('MAIL_TO', 'develop-search@gnavi.co.jp');
+define('PRE_MAIL_SUBJECT','ã€æœ¬ç•ªã€‘[ç•°å¸¸çµ‚äº†]');
+define('MAIL_SUBJECT_SQL_FAILD', PRE_MAIL_SUBJECT.'[DBå•ã„åˆã‚ã›ã‚¨ãƒ©ãƒ¼][åŠ ç›Ÿåº—XMLç”Ÿæˆãƒãƒƒãƒï¼š');
+define('MAIL_SUBJECT_DB_CONNECTION_FAILD', PRE_MAIL_SUBJECT.'[DBæ¥ç¶šã‚¨ãƒ©ãƒ¼][åŠ ç›Ÿåº—XMLç”Ÿæˆãƒãƒƒãƒï¼š');
+define('MAIL_BODY', 'è¡¨é¡Œã®ãƒãƒƒãƒå‡¦ç†ãŒç•°å¸¸çµ‚äº†ã—ã¾ã—ãŸã€‚ã‚¨ãƒ©ãƒ¼å†…å®¹ã‚’ç¢ºèªã—ã¦ãã ã•ã„ã€‚');
+
 ini_set('default_mimetype','text/plain');
 
 set_time_limit(0);
@@ -15,9 +21,17 @@ set_include_path(XML_PHP_BASE_DIR . '/database');
 
 //include_once("DB.php");
 require_once( XML_PHP_BASE_DIR . "/config/constconfig.php");
+require_once('/home/www/batch/bin/XML/rest/rs_xml/log/Logger.php');
+require_once( XML_PHP_BASE_DIR . "/utils/mailUtil.php");
 $cmlf = 0;
+$pname = "undefined";
+if(getenv("pname")){
+    $pname = getenv("pname");
+}
+$logger = new Logger($pname);
+$hostname = php_uname ( 'n' );
 
-//ˆø”“™‚ğæ“¾‚µ$xml_control‚É“ü‚ê‚é
+//å¼•æ•°ç­‰ã‚’å–å¾—ã—$xml_controlã«å…¥ã‚Œã‚‹
 if(empty($xml_control)){
 	while(($line = fgets(STDIN))){
 		
@@ -26,7 +40,7 @@ if(empty($xml_control)){
 			
 			$request = explode(',', $line);
 			
-			//20070221C³“_
+			//20070221ä¿®æ­£ç‚¹
 			if($request[1] == '0' && $request[2] == '0' && $request[3] == '0' && $request[4] == '0' && $request[5] == '0' && $request[6] == '0' && $request[7] == '0' && $request[8] == 0 && $request[9] == 0 && $request[10] == 0 && $request[11] == 0 && $request[12] == 0 && $request[13] == 0){
 				
 				echo "commit:" . $request[0] . "\n";
@@ -52,7 +66,7 @@ if(empty($xml_control)){
 	}
 }
 
-//‚c‚aƒRƒlƒNƒVƒ‡ƒ“‚ğŒq‚°‚é
+//ï¼¤ï¼¢ã‚³ãƒã‚¯ã‚·ãƒ§ãƒ³ã‚’ç¹‹ã’ã‚‹
 $params = array(
     'dsn'     => 'mysql:host=bdb02;dbname=xml_control',
     'user'    => 'rs',
@@ -71,6 +85,8 @@ try{
     
 }catch (PDOException $e) {
     fputs(STDERR,"DB CONNECTION ERROR : " . $e->getMessage() . "\n");
+    $logger->error($e->getMessage());
+    send_mail(MAIL_TO, MAIL_SUBJECT_DB_CONNECTION_FAILD . $pname . "][" .$hostname . "]", MAIL_BODY);
     throw new Exception('Connection failed : '.$e->getMessage());
 }
 
@@ -83,17 +99,24 @@ if(!is_array($xml_control) && $cmlf == 0){
 	fputs(STDERR,"NO SYSTEM ARGC VALUE\n");
 } else {
 
-//$xml_control‚Ì’†g‚ğg—p‚µA‚f”Ô‚¸‚Â‚r‚p‚k‚ğì¬‚µ‚Ä‚¢‚­
+//$xml_controlã®ä¸­èº«ã‚’ä½¿ç”¨ã—ã€ï¼§ç•ªãšã¤ï¼³ï¼±ï¼¬ã‚’ä½œæˆã—ã¦ã„ã
 	if(!empty($xml_control)){
 		foreach($xml_control as $key => $value){
 			
-            $stmt = $db->prepare("select count(*) as count from xml_update_part_rest where gid = '" . $key . "'");
-            $stmt->execute();
+			try{
+				$stmt = $db->prepare("select count(*) as count from xml_update_part_rest where gid = '" . $key . "'");
+            	$stmt->execute();
+				$row = $stmt->fetch(PDO::FETCH_ASSOC);
+			}catch (PDOException $e) {
+				fputs(STDERR,"DB QUERY ERROR(".__LINE__.") :" . $e->getMessage() . "\n");
+				$logger->error($e->getMessage());
+				send_mail(MAIL_TO, MAIL_SUBJECT_SQL_FAILD . $pname . "][" .$hostname . "]", MAIL_BODY);
+				throw new Exception($e->getMessage());
+			} 
             
 			//$res =& $db -> query("select count(*) as count from xml_update_part_rest where gid = '" . $key . "'");
 			
 			//$row =& $res -> fetchRow(DB_FETCHMODE_ASSOC);
-			$row = $stmt->fetch(PDO::FETCH_ASSOC);
 			if($row['count'] > 0){
 			
 				$sql[$key] = "UPDATE xml_update_part_rest SET ";
@@ -132,10 +155,16 @@ if(!is_array($xml_control) && $cmlf == 0){
 			//$res_s =& $db -> query("select count(*) as count from xml_update_search_rest where gid = '" . $key . "'");
 			
 			//$row_s =& $res_s -> fetchRow(DB_FETCHMODE_ASSOC);
-			
-            $stmt_s = $db->prepare("select count(*) as count from xml_update_search_rest where gid = '" . $key . "'");
-            $stmt_s->execute();
-			$row_s = $stmt_s->fetch(PDO::FETCH_ASSOC);
+			try{
+				$stmt_s = $db->prepare("select count(*) as count from xml_update_search_rest where gid = '" . $key . "'");
+				$stmt_s->execute();
+				$row_s = $stmt_s->fetch(PDO::FETCH_ASSOC);
+			}catch (PDOException $e) {
+				fputs(STDERR,"DB QUERY ERROR(".__LINE__.") :" . $e->getMessage() . "\n");
+				$logger->error($e->getMessage());
+				send_mail(MAIL_TO, MAIL_SUBJECT_SQL_FAILD . $pname . "][" .$hostname . "]", MAIL_BODY);
+				throw new Exception($e->getMessage());
+			} 
 			
 			if($row_s['count'] > 0){
 			
@@ -157,7 +186,7 @@ if(!is_array($xml_control) && $cmlf == 0){
 
 
 
-//‚r‚p‚k•¶‚ğquery‚Åg—p‚µƒGƒ‰[ˆ—‚ğŠš‚Ü‚·
+//ï¼³ï¼±ï¼¬æ–‡ã‚’queryã§ä½¿ç”¨ã—ã‚¨ãƒ©ãƒ¼å‡¦ç†ã‚’å™›ã¾ã™
 	if(!empty($sql)){
 		foreach($sql as $key => $value){
 			
@@ -171,14 +200,17 @@ if(!is_array($xml_control) && $cmlf == 0){
             }catch (PDOException $e) {
                 $this -> error_flag = true;
                 fputs(STDERR,"DB QUERY ERROR(".__LINE__.") :" . $e->getMessage() . "\n");
+                $logger->error($e->getMessage());
+                send_mail(MAIL_TO, MAIL_SUBJECT_SQL_FAILD . $pname . "][" .$hostname . "]", MAIL_BODY . "\nXML_CONTROL COMMIT ERROR ID : " . $key);
                 $err = true;
             }
 
 			
 			if($err){
-				//ƒGƒ‰[ˆ—
+				//ã‚¨ãƒ©ãƒ¼å‡¦ç†
 				$db->rollBack();
 				fputs(STDERR,"XML_CONTROL COMMIT ERROR ID : " . $key . "\n");
+				$logger->error("XML_CONTROL COMMIT ERROR ID : " . $key . "\n");
 				//echo "Error    !! ID : " . $key . "\n";
 			} else {
 				
@@ -191,14 +223,17 @@ if(!is_array($xml_control) && $cmlf == 0){
                 }catch (PDOException $e) {
                     $err = true;
                     fputs(STDERR,"DB QUERY ERROR(".__LINE__.") :" . $e->getMessage() . "\n");
+                    $logger->error($e->getMessage());
+                    send_mail(MAIL_TO, MAIL_SUBJECT_SQL_FAILD . $pname . "][" .$hostname . "]", MAIL_BODY . "\nXML_CONTROL SEARCH COMMIT ERROR ID : " . $key);
                 }
 				if($err){
 					
 					fputs(STDERR,"XML_CONTROL SEARCH COMMIT ERROR ID : " . $key . "\n");
+					$logger->error("XML_CONTROL SEARCH COMMIT ERROR ID : " . $key . "\n");
 				    $db->rollBack();
 					
 				} else {
-					//ƒRƒ~ƒbƒg
+					//ã‚³ãƒŸãƒƒãƒˆ
 					$db->commit();
 					$commit_date .= "commit:" . $key . "\n";
 					

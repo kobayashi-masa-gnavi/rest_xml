@@ -2,7 +2,7 @@ package db;
 
 use DBI;
 
-my $RESTDB_RW_TEST  = '***';
+my $RESTDB_RW_TEST = '***';
 my $RESTDB_RW = '***';
 my $PREMIUM_REAL = 'rdb';
 my $XML_CTRL_TEST = 'test-db7';
@@ -42,8 +42,8 @@ sub open {
     my $user = $DB{$id}->{user};
     my $passwd = $DB{$id}->{passwd} ? $DB{$id}->{passwd} : '';
     my $dbh = "";
-    
-   $dbh = DBI->connect("dbi:$dbd:dbname=$dbname;host=$host;port=$port", $user, $passwd);
+
+   $dbh = DBI->connect("dbi:$dbd:dbname=$dbname;host=$host;port=$port", $user, $passwd) or die "$DBI::errstr";
 
     if ($dbd eq 'Pg') {
 		# エラーは即死。AutoCommitを操作しつつevalを使うべし。

@@ -2,6 +2,13 @@
 error_reporting(E_ALL|'E_STRICT');
 ini_set( 'date.timezone', 'Asia/Tokyo' );
 require_once('./config.php');
+require_once('/home/www/batch/bin/XML/rest/rs_xml/log/Logger.php');
+
+$pname = "undefined";
+if(getenv("pname")){
+    $pname = getenv("pname");
+}
+$logger = new Logger($pname);
 
 // どのファイルを対象とするか判定
 if(!empty($argv[1]) && array_key_exists($argv[1], $shNames)) {
@@ -10,11 +17,13 @@ if(!empty($argv[1]) && array_key_exists($argv[1], $shNames)) {
 
     if(!file_exists($filePath)) {
         echo "指定されたチェック対象ファイルが存在しません\n";
+        $logger->warning("指定されたチェック対象ファイルが存在しません");
         exit;
     }
 
 } else {
     echo "正しい引数を指定してください\n";
+    $logger->warning("正しい引数を指定してください");
     exit;
 }
 
@@ -76,6 +85,7 @@ if(!empty($lines)){
         foreach($checkList as $data) {
             $body .= sprintf(MAIL_BODY, $data[0],$data[1],$data[2]);
         }
+        $logger->warning($body);
         $mResult = mailTo(MAIL_TO, MAIL_TITLE, $body, MAIL_FROM);
     }
 
@@ -91,6 +101,7 @@ if(!empty($lines)){
 
 } else {
     echo $filePath."は空ファイルです\n";
+    $logger->warning($filePath."は空ファイルです");
 }
 
 
