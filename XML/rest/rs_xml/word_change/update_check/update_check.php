@@ -327,8 +327,10 @@ function getChangeShopWord($db, $between1, $between2){
         FROM
           COMMON.SHOP_WORD
         WHERE
-          UPDATEDATE  BETWEEN '$between1' AND '$between2' AND (WID = 'PVSTA048' OR WID NOT LIKE 'PVSTA%') AND
-          SID IN (SELECT SID FROM COMMON.SHOP_WORD WHERE WID ='CLT017')
+          UPDATEDATE  BETWEEN '$between1' AND '$between2'
+          AND STATE != 'X'
+          AND (WID = 'PVSTA048' OR WID NOT LIKE 'PVSTA%')
+          AND SID IN (SELECT SID FROM COMMON.SHOP_WORD WHERE WID ='CLT017')
       ";
     $res = $db -> query($sql);
     if (MDB2::isError($res)) {
