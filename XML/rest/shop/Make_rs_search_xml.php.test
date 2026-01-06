@@ -2651,11 +2651,14 @@ function make_file($fname, $parts_data, $ftype, $ctype){
     
     //内容書込みのため、念の為ロック
     flock($fp, LOCK_EX);
-    if(!fwrite($fp, $parts_data)){
-        flock($fp, LOCK_UN);
+    $write_result = fwrite($fp, $parts_data);
+    flock($fp, LOCK_UN);
+    
+    // 修正: === false で厳密に判定（0バイト書き込みもエラーにしない）
+    if($write_result === false){
+        fclose($fp);
         return $ctype . "_" .  $ftype . ",";
     }
-    flock($fp, LOCK_UN);
     fclose($fp);
     
     //本ファイル置き換え
