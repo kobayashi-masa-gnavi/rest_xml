@@ -327,8 +327,21 @@ function getChangeShopWord($db, $between1, $between2){
         FROM
           COMMON.SHOP_WORD
         WHERE
-          UPDATEDATE  BETWEEN '$between1' AND '$between2' AND (WID = 'PVSTA048' OR WID NOT LIKE 'PVSTA%') AND
-          SID IN (SELECT SID FROM COMMON.SHOP_WORD WHERE WID ='CLT017')
+          UPDATEDATE  BETWEEN '$between1' AND '$between2'
+          AND (WID = 'PVSTA048' OR WID NOT LIKE 'PVSTA%')
+          AND SID IN (SELECT SID FROM COMMON.SHOP_WORD WHERE WID = 'CLT017')
+          AND SID IN (
+            -- 有効な契約を1つでも持つ店舗のみを抽出
+            -- Make_rs_search_xml.phpでXMLが生成される条件
+            SELECT DISTINCT SID
+            FROM COMMON.SHOP_WORD
+            WHERE
+              (WID = 'CLT017' AND STATE = 'A')
+              OR (WID = 'SVF131' AND STATE IN ('A', 'X'))
+              OR (WID = 'SVF172' AND STATE = 'A')
+              OR (WID = 'SVF036' AND STATE = 'A')
+              OR (WID = 'SVF03603' AND STATE = 'A')
+          )
       ";
     $res = $db -> query($sql);
     if (MDB2::isError($res)) {
