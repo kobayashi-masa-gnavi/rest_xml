@@ -781,6 +781,8 @@ if(!empty($create)){
 						}
                         
                         //口コミ
+                        // 2017/6口コミクローズ済みのため、現在はrest_reviewを生成しない
+                        // todo: 口コミxml生成処理の削除
                         if($KUTIKOMI == 'A'){
                             $xml_entity['ADD1'] = 'rest_review';
                         }
