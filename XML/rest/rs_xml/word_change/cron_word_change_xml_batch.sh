@@ -11,8 +11,7 @@ log=/home/www/batch/log/XML/rest/rs_xml/word_change
 old_log=$log/$pname.`/bin/date --date '7 days ago' "+%Y%m%d"`
 
 # ADD 2008/03/17
-#PHP=/usr/local/php56/bin/php
-PHP=php
+PHP=/usr/local/bin/php
 PERL=/usr/bin/perl
 CURRENT_DIR=/home/www/batch/bin/XML/rest/shop
 LOCK=$log/$pname.lock
@@ -35,12 +34,12 @@ else
     	echo "-------- (`/bin/date "+%Y-%m-%d %H:%M"`)"
     	echo 'running'
     	createLog info 'running'
-	if [ ! -x "$PHP" ]; then
-	    echo "[ERROR] php executable not found: $PHP"
-	    createLog error "php executable not found: $PHP"
-	    /bin/rm -f $LOCK
-	    exit 1
-	fi
+		if [ ! -x "$PHP" ]; then
+			echo "[ERROR] php executable not found: $PHP"
+			createLog error "php executable not found: $PHP"
+			/bin/rm -f $LOCK
+			exit 1
+		fi
     	cd /home/www/batch/bin/XML/rest/rs_xml/word_change
     	./word_change_xml.pl | ./member_distinction.pl | /usr/bin/split -l 500 - $log/$pname.tmp.
     	CNT=1
