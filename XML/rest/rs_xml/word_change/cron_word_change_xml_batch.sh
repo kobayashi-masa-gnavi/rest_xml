@@ -11,7 +11,7 @@ log=/home/www/batch/log/XML/rest/rs_xml/word_change
 old_log=$log/$pname.`/bin/date --date '7 days ago' "+%Y%m%d"`
 
 # ADD 2008/03/17
-PHP=/usr/local/bin/php
+PHP=/usr/local/php56/bin/php
 PERL=/usr/bin/perl
 CURRENT_DIR=/home/www/batch/bin/XML/rest/shop
 LOCK=$log/$pname.lock
