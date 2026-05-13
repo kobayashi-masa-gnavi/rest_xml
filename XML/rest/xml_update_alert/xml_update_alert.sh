@@ -39,6 +39,12 @@ target_php=$1
 echo 'start' $target_php '(' $target ')'
 createLog info 'start' $target_php '(' $target ')'
 
+if [ ! -x "$PHP" ]; then
+  echo "[ERROR] php executable not found: $PHP" 1>&2
+  createLog error "php executable not found: $PHP"
+  exit 1
+fi
+
 cd ${LOG_DIR}
 
 if [ -f ${FILES[$target]} ]; then
@@ -55,12 +61,6 @@ fi
 
 echo 'end'
 createLog info 'end'
-
-if [ ! -x "$PHP" ]; then
-  echo "[ERROR] php executable not found: $PHP" 1>&2
-  createLog error "php executable not found: $PHP"
-  exit 1
-fi
 
 cd ${WORK_DIR}
 ${PHP} xmlbat_check.php $target_php
