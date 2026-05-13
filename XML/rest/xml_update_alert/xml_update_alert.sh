@@ -13,7 +13,6 @@ MESSAGES=('word_change_xml: end' 'word_change_shop_tmp_midnight: end' 'word_chan
 DATAFILES=(cron_word_change_xml_batch.sh.txt cron_shop_tmp_midnight.sh.txt cron_shop_tmp_early_morning.sh.txt cron_shop_tmp_morning.sh.txt)
 
 WORK_DIR=/home/www/batch/bin/XML/rest/xml_update_alert/
-PHP=/usr/local/php56/bin/php
 
 pname=xml_update_alert.sh
 export pname

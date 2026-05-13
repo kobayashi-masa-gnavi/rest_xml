@@ -12,7 +12,6 @@ log=/home/www/batch/log/XML/rest/rs_xml/word_change
 #log=/home/crossnet08/cron_xml/word_change
 
 old_log=$log/$pname.`date --date '7 days ago' "+%Y%m%d"`
-PHP=/usr/local/php56/bin/php
 
 source '/home/www/batch/bin/XML/rest/rs_xml/log/logger.sh'
 
