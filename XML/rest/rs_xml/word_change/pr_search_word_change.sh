@@ -20,6 +20,12 @@ start=`date "+%Y-%m-%d %H:%M"`
     echo "-------- (`date "+%Y-%m-%d %H:%M"`)"
     createLog info "running"
     if ln -s $pname $log/$pname.lock; then
+	if [ ! -x "$PHP" ]; then
+	    echo "[ERROR] php executable not found: $PHP"
+	    createLog error "php executable not found: $PHP"
+	    rm -f $log/$pname.lock
+	    exit 1
+	fi
 	perl ./pr_search_word_change.pl | split -l 1000 - $log/$pname.tmp.
 	if [ -f $log/$pname.tmp.aa ]; then
 	    count=0
@@ -32,10 +38,10 @@ start=`date "+%Y-%m-%d %H:%M"`
 	    i=0
 	    while (($i < $count))
 	    do
-	    	cat ${ARRAY[$i]} | php /home/www/batch/bin/XML/rest/shop/Make_pr_search_xml.php &
+	    	cat ${ARRAY[$i]} | $PHP /home/www/batch/bin/XML/rest/shop/Make_pr_search_xml.php &
 	    	j=`expr $i + 1`
 	    	if [ $j -lt $count ]; then
-	    		cat ${ARRAY[$j]} | php /home/www/batch/bin/XML/rest/shop/Make_pr_search_xml.php
+	    		cat ${ARRAY[$j]} | $PHP /home/www/batch/bin/XML/rest/shop/Make_pr_search_xml.php
 	    	fi
 	    	i=`expr $i + 2`
 	    	

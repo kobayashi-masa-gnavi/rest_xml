@@ -23,7 +23,13 @@ start=`date "+%Y-%m-%d %H:%M"`
     echo "-------- (`date "+%Y-%m-%d %H:%M"`)"
     createLog info "running"
     if ln -s $pname $log/$pname.lock; then
-	   perl ./word_change_shop_tmp_early_morning.pl | perl ./option.pl | php /home/www/batch/bin/XML/rest/shop/Make_rs_search_xml.php | php /home/www/batch/bin/XML/rest/shop/xml_control_update.php 
+       if [ ! -x "$PHP" ]; then
+           echo "[ERROR] php executable not found: $PHP"
+           createLog error "php executable not found: $PHP"
+           rm -f $log/$pname.lock
+           exit 1
+       fi
+       perl ./word_change_shop_tmp_early_morning.pl | perl ./option.pl | $PHP /home/www/batch/bin/XML/rest/shop/Make_rs_search_xml.php | $PHP /home/www/batch/bin/XML/rest/shop/xml_control_update.php 
 	rm -f $log/$pname.lock
     else
 	echo 'already running'
