@@ -20,11 +20,17 @@ start=`date "+%Y-%m-%d %H:%M"`
     echo "-------- (`date "+%Y-%m-%d %H:%M"`)"
     createLog info "running"
     if ln -s $pname $log/$pname.lock; then
+	if [ ! -x "$PHP" ]; then
+	    echo "[ERROR] php executable not found: $PHP"
+	    createLog error "php executable not found: $PHP"
+	    rm -f $log/$pname.lock
+	    exit 1
+	fi
 	./order_change_xml.pl | split -l 2000 - $log/$pname.tmp.
 	if [ -f $log/$pname.tmp.aa ]; then
 	    for i in $log/$pname.tmp.*
 	    do
-	      cat $i | php /home/www/batch/bin/XML/rest/shop/Make_rs_search_xml.php | php /home/www/batch/bin/XML/rest/shop/xml_control_update.php 
+	      cat $i | $PHP /home/www/batch/bin/XML/rest/shop/Make_rs_search_xml.php | $PHP /home/www/batch/bin/XML/rest/shop/xml_control_update.php 
 	    done
 	    rm -f $log/$pname.tmp.*
 	fi
@@ -41,7 +47,7 @@ do
     echo `date "+%Y-%m-%d %H:%M:%S "`"$host $msg" >> $log/$pname.`date "+%Y%m%d"`
 done
 
-php /home/www/batch/bin/XML/rest/rs_xml/order_change/end_mail.php
+$PHP /home/www/batch/bin/XML/rest/rs_xml/order_change/end_mail.php
 
 if [ -f $old_log ]; then
 	rm -f $old_log
